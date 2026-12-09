@@ -18,10 +18,10 @@ The workflow in `.github/workflows/deploy.yml` builds on every push to `main` an
 
 ## Adding photos
 
-Every photo slot is a single-colour block at its final shape until a file with its key appears in `public/img/`. The prompts for all 38 photos are in [`docs/image-prompts.md`](docs/image-prompts.md).
+Every photo slot is a single-colour block at its final shape until a file with its key appears in `public/img/`. The prompts for all 38 photos are in [`docs/image-prompts.md`](docs/image-prompts.md), and the 30 album covers are in [`docs/cover-prompts.md`](docs/cover-prompts.md).
 
 - Name files with their prompt number first, for example `1-shop-interior-at-dusk.jpg`. The number is ignored, so `shop-interior-at-dusk.jpg` also works.
-- Album covers are `cover-<album key>.jpg`, square, at least 1200 px. The full list of keys is at the end of the prompts file.
+- Album covers are `cover-<album key>.jpg` (for example `39-cover-luz-de-carburo.jpg`), square, at least 1200 px.
 - Rebuild (or restart `npm run dev`) after adding files.
 - Add `?keys` to the address to see every slot's key printed on the page.
 

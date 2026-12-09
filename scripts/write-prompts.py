@@ -294,12 +294,8 @@ for i, (key, title, used, ratio, size, crops, subject, comp, light, col, people)
               f"Output: {ratio}, {size} pixels, highest quality. {AVOID}")
     out += ["", f"### {i}. {key}", f"{title}. Used on: {used}. Generate at {ratio} ({size}).", "", "```text", prompt, "```"]
 
-out += ["", "---", "", "## Album covers (you supply these)",
-        "The 30 albums are fictional, so their covers are yours to make or source. Each is square, at least 1200 x 1200 pixels, saved in `public/img/` as `cover-` plus the album key. Until a cover exists, the case shows a single colour with the title on it; once the file is there, the title disappears and the cover shows.", ""]
-import re
-src = Path(__file__).resolve().parent.parent / 'src' / 'data.ts'
-for slug, title, artist in re.findall(r"slug: '([a-z0-9-]+)', title: '([^']+)', artist: '((?:[^'\\]|\\.)+)'", src.read_text()):
-    out.append(f"- `cover-{slug}.jpg`: {title}, {artist}")
+out += ["", "---", "", "## Album covers",
+        "The 30 album covers have their own prompts in [cover-prompts.md](cover-prompts.md), numbered 39 to 68 so they continue from this file."]
 out.append("")
 dst = Path(__file__).resolve().parent.parent / 'docs' / 'image-prompts.md'
 dst.parent.mkdir(exist_ok=True)

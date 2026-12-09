@@ -70,10 +70,10 @@ function albumPage(slug: string) {
       <div class="b">
         <a class="mono link-u" href="#/coleccion/${c.slug}">${esc(c.name)}</a>
         <h1 data-split>${esc(a.title)}</h1>
-        <p class="by">${esc(a.artist)}, ${a.year}${a.used ? '<span class="used">Used, play-tested</span>' : ''}</p>
+        ${a.native ? `<p class="native" lang="ja">${esc(a.native)}</p>` : ''}<p class="by">${esc(a.artist)}, ${a.year}${a.used ? '<span class="used">Used, play-tested</span>' : ''}</p>
         <div class="buy-row"><span class="pr">${euro(a.price)}</span><button class="btn" data-add="${a.slug}" data-magnetic>${roll('Add to bag')}</button><a class="btn ghost" href="#/casa/sala-descolta">${roll('Hear it in a booth')}</a></div>
         <ol class="tracklist" data-r="up">${a.tracks.map((t) => `<li><span>${esc(t[0])}</span><span class="d">${t[1]}</span></li>`).join('')}${a.hidden ? `<li class="hid"><span>${esc(a.hidden.split('~')[0])}</span><span class="d">${a.hidden.split('~')[1].trim()}</span></li>` : ''}</ol>
-        <p class="mono muted" style="margin-top:14px">${a.tracks.length} tracks, ${Math.floor(total / 60)} min. ${esc(a.label)}.</p>
+        <p class="mono muted" style="margin-top:14px">${a.tracks.length} tracks, ${Math.floor(total / 60)} min. ${esc(a.label)}. ${a.lang === 'Instrumental' ? 'Instrumental' : `Sung in ${esc(a.lang)}`}.</p>
         <div class="staff-note" data-r="up"><p>${esc(a.note)}</p><span class="mono">${esc(by.name)}, ${esc(by.role.split(',')[0].toLowerCase())}</span></div>
         <h2 class="h3" style="margin:56px 0 24px">More from ${esc(c.name)}</h2>
         <div class="shop-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${more.map((m) => albumCard(m.slug)).join('')}</div>

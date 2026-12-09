@@ -338,36 +338,5 @@ A pair of CD jewel cases leaning against each other on the shop counter with rac
 
 ---
 
-## Album covers (you supply these)
-The 30 albums are fictional, so their covers are yours to make or source. Each is square, at least 1200 x 1200 pixels, saved in `public/img/` as `cover-` plus the album key. Until a cover exists, the case shows a single colour with the title on it; once the file is there, the title disappears and the cover shows.
-
-- `cover-luz-de-carburo.jpg`: Luz de Carburo, Remedios Lucena
-- `cover-rumba-del-parallel.jpg`: Rumba del Paral·lel, Los Primos Clotet
-- `cover-solea-para-un-patio-vacio.jpg`: Soleá para un patio vacío, Agustín Moreno "El Brasa"
-- `cover-bulerias-en-la-azotea.jpg`: Bulerías en la azotea, Carmen Escudero Trío
-- `cover-copla-de-madrugada.jpg`: Copla de madrugada, Pilar Ordóñez
-- `cover-palmas.jpg`: Palmas, Colectivo Sant Pau
-- `cover-calor-de-agosto.jpg`: Calor de Agosto, Mar Brava
-- `cover-platja-del-bogatell-540.jpg`: Platja del Bogatell, 5:40, Nuria Sabaté
-- `cover-ventilador.jpg`: Ventilador, Hidroavión
-- `cover-sargantana.jpg`: Sargantana, Ferran Coll
-- `cover-tarde-larga-en-formentera.jpg`: Tarde larga en Formentera, Balneario Sound System
-- `cover-aire-acondicionado.jpg`: Aire Acondicionado, Pol Soler & Les Persianes
-- `cover-night-ferry-to-palma.jpg`: Night Ferry to Palma, Abel Mirandés Quartet
-- `cover-slow-tiles.jpg`: Slow Tiles, Rosalind Achterberg
-- `cover-modal-weather.jpg`: Modal Weather, The Ellery Fant Sextet
-- `cover-carrer-blai-3am.jpg`: Carrer Blai, 3 a.m., Joan Fité Trio
-- `cover-psalms-for-low-brass.jpg`: Psalms for Low Brass, Okonjo Brass Choir
-- `cover-second-set-unreleased.jpg`: Second Set, Unreleased, Marta Elias
-- `cover-midnight-expressway.jpg`: Midnight Expressway, Yoko Hanazawa
-- `cover-sea-breeze-telephone.jpg`: Sea Breeze Telephone, Akira Tomita & The Coastline
-- `cover-pool-side-memory.jpg`: Pool Side Memory, Kaori Minase
-- `cover-neon-typhoon.jpg`: Neon Typhoon, Shibuya Twilight Orchestra
-- `cover-summer-letter.jpg`: Summer Letter, Junko Aoyagi
-- `cover-ferris-wheel-radio.jpg`: Ferris Wheel Radio, Plastic Sakura
-- `cover-montserrat-vespers.jpg`: Montserrat Vespers, Escolania Nova
-- `cover-sonatas-for-a-small-room.jpg`: Sonatas for a Small Room, Elisenda Grau
-- `cover-goldberg-in-gracia.jpg`: Goldberg in Gràcia, Pau Riera
-- `cover-cant-dels-ocells-variations.jpg`: Cant dels Ocells, Variations, Quartet Collserola
-- `cover-requiem-for-brass-and-rain.jpg`: Requiem for Brass and Rain, Orquestra Montjuïc
-- `cover-lieder-at-dusk.jpg`: Lieder at Dusk, Anna Vilaró
+## Album covers
+The 30 album covers have their own prompts in [cover-prompts.md](cover-prompts.md), numbered 39 to 68 so they continue from this file.
