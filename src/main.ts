@@ -77,11 +77,11 @@ function toggleMenu(on: boolean) {
     head.style.zIndex = '71';
     gsap.fromTo(menu, { clipPath: `circle(0px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)` }, { clipPath: `circle(150% at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`, duration: env.reduced ? 0 : 0.9, ease: 'architect' });
     gsap.from(menu.querySelectorAll('.line-mask > span'), { yPercent: 110, duration: env.reduced ? 0 : 0.9, ease: 'settle', stagger: 0.06, delay: 0.25 });
-    (menu.querySelector('a') as HTMLElement).focus();
+    (menu.querySelector('a') as HTMLElement).focus({ preventScroll: true });
   } else {
     gsap.to(menu, { clipPath: `circle(0px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`, duration: env.reduced ? 0 : 0.7, ease: 'architect', onComplete: () => { gsap.set(menu, { visibility: 'hidden' }); head.style.color = ''; head.style.zIndex = ''; } });
     lenis?.start();
-    menuBtn.focus();
+    menuBtn.focus({ preventScroll: true });
   }
 }
 menuBtn.addEventListener('click', () => toggleMenu(!menuOpen));
@@ -116,8 +116,8 @@ function openBag(on: boolean) {
   drawer.classList.toggle('on', on);
   scrim.classList.toggle('on', on);
   drawer.setAttribute('aria-hidden', String(!on));
-  if (on) { bagReturn = document.activeElement as HTMLElement; lenis?.stop(); (document.getElementById('bag-close') as HTMLElement).focus(); }
-  else { if (!document.getElementById('sheet')!.classList.contains('on')) lenis?.start(); bagReturn?.focus(); }
+  if (on) { bagReturn = document.activeElement as HTMLElement; lenis?.stop(); (document.getElementById('bag-close') as HTMLElement).focus({ preventScroll: true }); }
+  else { if (!document.getElementById('sheet')!.classList.contains('on')) lenis?.start(); bagReturn?.focus({ preventScroll: true }); }
 }
 renderBag();
 bagBtn.addEventListener('click', () => openBag(true));

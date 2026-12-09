@@ -266,7 +266,6 @@ async function hide() {
   content().innerHTML = '';
   document.documentElement.style.overflow = '';
   pageLenis?.start();
-  ScrollTrigger.refresh();
   returnFocus?.focus({ preventScroll: true });
 }
 
