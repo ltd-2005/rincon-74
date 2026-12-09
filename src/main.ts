@@ -1,6 +1,6 @@
 import { numbers } from './charts';
 import './styles.css';
-import { gsap, ScrollTrigger, env, startLenis, lenis, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
+import { gsap, ScrollTrigger, env, startLenis, lenis, lockScroll, unlockScroll, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
 import { page } from './render';
 import * as home from './home';
 import { initSheet, trap } from './sheet';
@@ -62,6 +62,7 @@ document.addEventListener('click', (e) => {
 const menu = document.getElementById('menu')!;
 const menuBtn = document.getElementById('menu-btn')!;
 function toggleMenu(on: boolean) {
+  if (on === menuOpen) return;
   menuOpen = on;
   menuBtn.setAttribute('aria-expanded', String(on));
   menuBtn.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
@@ -71,7 +72,7 @@ function toggleMenu(on: boolean) {
   menu.style.setProperty('--my', `${r.top + r.height / 2}px`);
   const head = document.getElementById('head')!;
   if (on) {
-    lenis?.stop();
+    lockScroll();
     gsap.set(menu, { visibility: 'visible' });
     head.style.color = 'var(--on-plum)';
     head.style.zIndex = '71';
@@ -80,7 +81,7 @@ function toggleMenu(on: boolean) {
     (menu.querySelector('a') as HTMLElement).focus({ preventScroll: true });
   } else {
     gsap.to(menu, { clipPath: `circle(0px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`, duration: env.reduced ? 0 : 0.7, ease: 'architect', onComplete: () => { gsap.set(menu, { visibility: 'hidden' }); head.style.color = ''; head.style.zIndex = ''; } });
-    lenis?.start();
+    unlockScroll();
     menuBtn.focus({ preventScroll: true });
   }
 }
@@ -112,12 +113,15 @@ function renderBag() {
       <div class="qty"><button data-q="-1" data-k="${k}" aria-label="One fewer ${esc(a.title)}">${icon.minus}</button><span>${q}</span><button data-q="1" data-k="${k}" aria-label="One more ${esc(a.title)}">${icon.plus}</button></div></div>`;
   }).join('') : `<p class="empty">Your bag is empty. Add a disc from the new arrivals or any collection.</p>`;
 }
+let bagOpen = false;
 function openBag(on: boolean) {
+  if (on === bagOpen) return;
+  bagOpen = on;
   drawer.classList.toggle('on', on);
   scrim.classList.toggle('on', on);
   drawer.setAttribute('aria-hidden', String(!on));
-  if (on) { bagReturn = document.activeElement as HTMLElement; lenis?.stop(); (document.getElementById('bag-close') as HTMLElement).focus({ preventScroll: true }); }
-  else { if (!document.getElementById('sheet')!.classList.contains('on')) lenis?.start(); bagReturn?.focus({ preventScroll: true }); }
+  if (on) { bagReturn = document.activeElement as HTMLElement; lockScroll(); (document.getElementById('bag-close') as HTMLElement).focus({ preventScroll: true }); }
+  else { unlockScroll(); bagReturn?.focus({ preventScroll: true }); }
 }
 renderBag();
 bagBtn.addEventListener('click', () => openBag(true));
@@ -203,13 +207,13 @@ async function intro() {
     return;
   }
   sessionStorage.setItem('rincon74-intro', '1');
-  lenis?.stop();
+  lockScroll();
   const t = document.getElementById('loader-t')!;
   const prog = { v: 0 };
   const count = gsap.to(prog, { v: 1, duration: 1.3, ease: 'quiet', onUpdate: () => { t.textContent = `Track ${String(Math.max(1, Math.round(prog.v * 12))).padStart(2, '0')}`; gsap.set('#loader-bar', { scaleX: prog.v }); } });
   await Promise.all([fonts, count]);
   mountHome();
-  gsap.timeline({ onComplete: () => { loader.remove(); lenis?.start(); ScrollTrigger.refresh(); } })
+  gsap.timeline({ onComplete: () => { loader.remove(); unlockScroll(); ScrollTrigger.refresh(); } })
     .to('.loader-in', { y: -40, opacity: 0, duration: 0.5, ease: 'quiet' })
     .to(loader, { yPercent: -118, duration: 1.15, ease: 'architect' }, 0.25)
     .add(home.heroIntro(), 0.6);

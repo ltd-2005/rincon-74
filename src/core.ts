@@ -36,6 +36,32 @@ export function startLenis() {
   return lenis;
 }
 
+/* Scroll lock that never hides the scrollbar: the page keeps its scrollbar, wheel and touch
+   on the page are ignored, and any other scroll (keys, dragging the bar) is put back. */
+let locks = 0, lockY = 0;
+const holdScroll = () => { if (locks && Math.abs(scrollY - lockY) > 0.5) scrollTo(0, lockY); };
+const blockScroll = (e: Event) => {
+  if (!locks) return;
+  const t = e.target as HTMLElement | null;
+  if (t?.closest?.('.sheet-scroll, .drawer .items')) return;
+  e.preventDefault();
+};
+export function lockScroll() {
+  if (locks++ > 0) return;
+  lockY = scrollY;
+  lenis?.stop();
+  addEventListener('scroll', holdScroll);
+  addEventListener('wheel', blockScroll, { passive: false });
+  addEventListener('touchmove', blockScroll, { passive: false });
+}
+export function unlockScroll() {
+  if (locks === 0 || --locks > 0) return;
+  removeEventListener('scroll', holdScroll);
+  removeEventListener('wheel', blockScroll);
+  removeEventListener('touchmove', blockScroll);
+  lenis?.start();
+}
+
 export function scrollToTarget(target: string | HTMLElement | number, offset = 0) {
   const el = typeof target === 'string' ? document.getElementById(target) : target;
   if (el === null) return;
