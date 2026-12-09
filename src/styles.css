@@ -17,6 +17,7 @@
   --accent: #dd6a35;      /* butano orange */
   --accent-ink: #1d1a21;
   --btn-shadow: #1d1a21;
+  --map-street: #faf8f4; --map-block: #ebe6dd; --map-main: #fffdf9; --map-park: #cfdbc8;
   --scrim: rgb(20 16 22 / .58);
 
   --f-display: 'Anybody Variable', 'Arial Narrow', sans-serif;
@@ -38,13 +39,13 @@
   :root:not([data-theme='light']) {
     --bg: #18161b; --bg-2: #1f1c23; --surface: #252129; --ink: #e6e0d6; --ink-2: #aaa2ab;
     --line: rgb(230 224 214 / .14); --sage: #56644f; --sage-ink: #e8eee2; --plum: #2a2130; --plum-2: #362b3c;
-    --on-plum: #ece5dc; --scrim: rgb(10 8 12 / .62); color-scheme: dark; --btn-shadow: #0b090d;
+    --on-plum: #ece5dc; --scrim: rgb(10 8 12 / .62); color-scheme: dark; --btn-shadow: #0b090d; --map-street: #2e2a33; --map-block: #3a353f; --map-main: #36313c; --map-park: #45523f;
   }
 }
 :root[data-theme='dark'] {
   --bg: #18161b; --bg-2: #1f1c23; --surface: #252129; --ink: #e6e0d6; --ink-2: #aaa2ab;
   --line: rgb(230 224 214 / .14); --sage: #56644f; --sage-ink: #e8eee2; --plum: #2a2130; --plum-2: #362b3c;
-  --on-plum: #ece5dc; --scrim: rgb(10 8 12 / .62); color-scheme: dark; --btn-shadow: #0b090d;
+  --on-plum: #ece5dc; --scrim: rgb(10 8 12 / .62); color-scheme: dark; --btn-shadow: #0b090d; --map-street: #2e2a33; --map-block: #3a353f; --map-main: #36313c; --map-park: #45523f;
 }
 
 /* ---------- Base ---------- */
@@ -57,7 +58,7 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 clamp(16px, 1.05vw + 8px, 18px)/1.62 var(--f-body);
   font-style: normal; overflow-x: clip;
-  transition: background-color .6s var(--e-quiet), color .6s var(--e-quiet);
+  transition: color .6s var(--e-quiet);
 }
 em, i, cite, address { font-style: normal; }
 img { display: block; max-width: 100%; }
@@ -72,9 +73,7 @@ ul, ol { list-style: none; }
 .skip:focus { top: 12px; }
 
 /* grain: baked once to a data URL in main.ts */
-.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .055; mix-blend-mode: multiply; background-size: 180px; }
-:root[data-theme='dark'] .grain { mix-blend-mode: screen; opacity: .05; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .grain { mix-blend-mode: screen; opacity: .05; } }
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5; background-size: 180px; transform: translateZ(0); will-change: transform; }
 
 /* ---------- Type ---------- */
 .display {
@@ -89,6 +88,8 @@ ul, ol { list-style: none; }
 .muted { color: var(--ink-2); }
 .line-mask { display: block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; }
 .line-mask > span { display: block; }
+/* SplitText line masks: room for accents above and descenders below, without changing line spacing */
+.ln-mask { padding: .16em 0 .18em; margin: -.16em 0 -.18em; }
 
 /* ---------- Layout ---------- */
 .wrap { padding-inline: calc(var(--m) + env(safe-area-inset-left)) calc(var(--m) + env(safe-area-inset-right)); }
@@ -377,7 +378,10 @@ section { position: relative; }
 .toast { transition: transform .6s var(--e-settle), visibility .6s; }
 
 /* ---------- Sessions (inverted block, programme list) ---------- */
-body.inverted { background: var(--plum); color: var(--on-plum); }
+body.inverted { color: var(--on-plum); }
+/* the plum band fades in as its own composited layer, so nothing large repaints */
+.invert-bg { position: fixed; inset: 0; z-index: -1; background: var(--plum); opacity: 0; transition: opacity .6s var(--e-quiet); will-change: opacity; pointer-events: none; }
+body.inverted .invert-bg { opacity: 1; }
 .sessions { color: inherit; }
 .sessions .head { margin-bottom: clamp(40px, 7vh, 72px); }
 .sessions .head p { color: inherit; opacity: .75; margin-top: 18px; }
@@ -452,15 +456,16 @@ body.inverted { background: var(--plum); color: var(--on-plum); }
 .visit-head { grid-column: 1 / span 6; }
 .visit-map { grid-column: 1 / span 7; position: relative; border-radius: var(--r-panel); background: var(--surface); overflow: hidden; aspect-ratio: 7/5; }
 .visit-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.visit-map .map-bg { fill: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
-.visit-map .blocks path { fill: color-mix(in srgb, var(--ink) 9%, var(--surface)); stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
-.visit-map .st { fill: none; stroke: var(--surface); stroke-linecap: butt; }
-.visit-map .st.main { stroke: color-mix(in srgb, var(--surface) 80%, var(--bg)); }
-.visit-map .st.ped { stroke: color-mix(in srgb, var(--sage) 22%, var(--surface)); }
-.visit-map .park { fill: var(--sage); opacity: .5; }
+.visit-map { background: var(--map-street); }
+.visit-map .map-bg { fill: var(--map-street); }
+.visit-map .blocks path { fill: var(--map-block); stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 1; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.visit-map .st { fill: none; stroke: var(--map-street); stroke-linecap: butt; }
+.visit-map .st.main { stroke: var(--map-main); }
+.visit-map .st.ped { stroke: color-mix(in srgb, var(--sage) 22%, var(--map-street)); }
+.visit-map .park { fill: var(--map-park); }
 .visit-map .contour { fill: none; stroke: var(--sage-ink); stroke-opacity: .16; stroke-width: 1; }
 .visit-map .trail { fill: none; stroke: var(--sage-ink); stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
-.visit-map .plaza { fill: color-mix(in srgb, var(--sage) 45%, var(--surface)); }
+.visit-map .plaza { fill: var(--map-park); }
 .visit-map .tree { fill: var(--sage); stroke: color-mix(in srgb, var(--sage-ink) 30%, transparent); stroke-width: 1; }
 .visit-map .fountain { fill: #b9c9d6; stroke: var(--surface); stroke-width: 2; }
 .visit-map .route { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 10; }
@@ -502,8 +507,7 @@ body.inverted { background: var(--plum); color: var(--on-plum); }
 }
 
 /* ---------- Footer curtain ---------- */
-main { position: relative; z-index: 2; background: var(--bg); transition: background-color .6s var(--e-quiet); border-radius: 0 0 var(--r-panel) var(--r-panel); }
-body.inverted main { background: var(--plum); }
+main { position: relative; z-index: 2; isolation: isolate; background: var(--bg); border-radius: 0 0 var(--r-panel) var(--r-panel); }
 .site-foot { position: sticky; bottom: 0; z-index: 1; background: var(--plum); color: var(--on-plum); margin-top: calc(-1 * var(--r-panel)); padding: calc(clamp(72px, 12vh, 120px) + var(--r-panel)) 0 0; overflow: hidden; }
 .foot-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 36px; }
 .foot-grid > div { grid-column: span 3; }

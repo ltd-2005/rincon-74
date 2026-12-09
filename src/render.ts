@@ -324,7 +324,7 @@ export function footer() {
 
 export function page() {
   return `${header()}
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1"><div class="invert-bg" aria-hidden="true"></div>
     ${hero()}${manifesto()}${collectionsSec()}${house()}${shopSec()}${numbersSec()}${sessionsSec()}${magazine()}${peopleSec()}${visit()}
   </main>
   ${footer()}
