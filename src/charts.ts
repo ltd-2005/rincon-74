@@ -57,7 +57,7 @@ function lineChart() {
 }
 
 function donut() {
-  const R = 70, C = 2 * Math.PI * R;
+  const R = 80, C = 2 * Math.PI * R;
   let acc = 0;
   const segs = langs.map((l, i) => {
     const len = (l.v / 100) * C;
@@ -169,9 +169,9 @@ export function numbers() {
   // donut: each slice sweeps in after the one before; the legend lights its slice
   const segs = sec.querySelectorAll<SVGCircleElement>('.seg');
   if (!env.reduced) {
-    segs.forEach((s) => gsap.set(s, { attr: { 'stroke-dasharray': `0 ${2 * Math.PI * 70}` } }));
+    segs.forEach((s) => gsap.set(s, { attr: { 'stroke-dasharray': `0 ${2 * Math.PI * 80}` } }));
     once(sec.querySelector('.ch-donut')!, () => {
-      segs.forEach((s, i) => gsap.to(s, { attr: { 'stroke-dasharray': `${s.style.getPropertyValue('--len')} ${2 * Math.PI * 70}` }, duration: 0.9, ease: 'power3.out', delay: 0.15 + i * 0.14 }));
+      segs.forEach((s, i) => gsap.to(s, { attr: { 'stroke-dasharray': `${s.style.getPropertyValue('--len')} ${2 * Math.PI * 80}` }, duration: 0.9, ease: 'power3.out', delay: 0.15 + i * 0.14 }));
     });
   }
   sec.querySelectorAll<HTMLElement>('.legend li').forEach((li) => {
