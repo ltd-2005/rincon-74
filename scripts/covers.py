@@ -11,7 +11,7 @@ for m in re.finditer(r"\{ slug: '([a-z0-9-]+)', title: '((?:[^'\\]|\\.)+)',(?: n
     slug, title, native, artist, year, tone, ink, lang = m.groups()
     ALB[slug] = dict(title=title.replace("\\'", "'"), native=native, artist=artist.replace("\\'", "'"), year=int(year), tone=tone, ink=ink, lang=lang)
 
-FIRST = 39  # numbering continues after the 38 site photos
+FIRST = 41  # numbering continues after the 40 site photos
 
 EDGE = ("EDGE TO EDGE: the artwork fills the whole square canvas to all four edges. No border, white frame, mat, rounded corners, drop shadow, "
         "jewel case, CD, vinyl sleeve or mock-up around it, no photo of a printed cover, no watermark or corner logo.")

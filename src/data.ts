@@ -340,6 +340,7 @@ export const articles: Article[] = [
       'Start on the Paral·lel, where the old theatres and dance halls once kept the street awake until morning. Walk up Carrer de Blai and listen: on a warm evening someone is usually playing a guitar with the ventilador strum, the quick down-up that drives a rumba.',
       'Turn onto Carrer de Margarit, then into Carrer del Roser. Los Primos Clotet rehearsed in a first-floor flat at number 18 for most of the nineties. The neighbours complained, then started coming to the weddings.',
       { quote: 'Every rumba record we sell was played at a wedding on this street at least once.', who: 'Quim Arrebola' },
+      { img: 'roser-balcony-guitar-and-laundry', cap: 'Carrer del Roser on a Saturday, where the nineties rehearsals spilled onto the balconies.', tone: '#7A4A38', ratio: '3/2' },
       'Finish at the shop. Ask for the rumba box under the counter and we will play the whole walk back to you in order.',
     ],
   },
@@ -361,6 +362,7 @@ export const articles: Article[] = [
     body: [
       'Nuria Sabaté went to the Bogatell beach at 5:40 every morning for a year with two microphones and a flask of coffee. The result is one of the best-selling discs in Nit Elèctrica, which surprised everyone, including her.',
       { quote: 'At 5:40 the city has not decided what kind of day it is yet. I wanted to keep that moment.', who: 'Nuria Sabaté' },
+      { img: 'nuria-recording-at-the-waterline', cap: 'Two microphones, a flask and the same patch of sand, every morning for a year.', tone: '#8FA3AE', ratio: '3/2' },
       'She builds each piece from the raw recording, slowing gulls and street sweepers down until they turn into chords. Nothing on the record is a synthesiser, though almost everyone assumes it is.',
       'On 17 December she will play a new piece in the listening room, made from the sound of the shop itself during one Saturday. We have been told not to sweep beforehand.',
     ],

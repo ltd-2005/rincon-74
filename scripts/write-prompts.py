@@ -266,6 +266,18 @@ S = [
   "Low three-quarter view, the cases right of centre, uneven and slightly crooked.",
   "Warm lamp light with a cool window edge.",
   ("#4a3a3c", "#2c2330"), None),
+ ("roser-balcony-guitar-and-laundry", "Balconies on Carrer del Roser", "Inside the rumba walk story, full-width picture (3:2)", "3:2", "6000 x 4000",
+  "the full 3:2 frame",
+  "Looking up at first- and second-floor balconies on a narrow Poble-sec street: wrought-iron railings with peeling green paint, laundry on a line, potted geraniums, a Spanish guitar leaning against a balcony door left half open, a folding chair beside it, a rolled-up blind.",
+  "From the pavement on the opposite side, looking up at about 35 degrees, the guitar balcony just right of centre and cut by nothing, the building edge running off the left side at a slant.",
+  "Late Saturday afternoon sun raking across the facade, warm on the stone, the street below in shade.",
+  ("#7a4a38", "#4e3228"), None),
+ ("nuria-recording-at-the-waterline", "Recording at the waterline", "Inside the Nuria Sabaté interview, full-width picture (3:2)", "3:2", "6000 x 4000",
+  "the full 3:2 frame",
+  "A woman sitting on the sand of Bogatell beach in Barcelona before sunrise, wearing a thick jumper and big closed-back headphones, a small stereo pair of microphones on a low stand in front of her, a steel coffee flask and a canvas bag beside her, calm sea, a street sweeper's lights far along the promenade.",
+  "From behind and to her left at a distance of a few metres, low near the sand, her shoulders and the microphones slightly left of centre, the horizon a little above the middle and tilted by nothing.",
+  "Pale blue pre-dawn light with the first thin warm band on the horizon, no direct sun yet.",
+  ("#8fa3ae", "#b8b4a8"), "one woman seen from behind at a few metres, the back of her head, headphones and shoulders only.")
 ]
 
 PEOPLE = [i for i, x in enumerate(S, 1) if x[-1]]
@@ -286,7 +298,7 @@ out = ["# Rincón 74: image prompts", "",
        "## File names",
        f"Save each file in `public/img/` as its number, a hyphen and its slot key, for example `1-shop-interior-at-dusk.jpg` or `{FIRST}-cover-luz-de-carburo.jpg`. "
        f"Numbers run 1 to {TOTAL} with no gaps, in the order of this file, so you can tick them off as you go. The site ignores the number, so "
-       "`shop-interior-at-dusk.jpg` works too. JPG, WebP, PNG or AVIF are all fine. Once a cover is in place, the title printed on the plain coloured case disappears and the cover shows instead.",
+       "`shop-interior-at-dusk.jpg` works too. JPG, WebP, PNG or AVIF are all fine. The covers were numbered 39 to 68 in the first version of this file; any you already saved under those numbers still work, because the site ignores the number. Once a cover is in place, the title printed on the plain coloured case disappears and the cover shows instead.",
        "",
        "## How the pictures are cropped",
        "- The hero (1) is full screen and darkened, with very large text and floating CD cases over its centre. On phones only the middle quarter of the width shows.",
@@ -294,7 +306,7 @@ out = ["# Rincón 74: image prompts", "",
        "- Collection pictures (4-8) show as 4:5 cards on the main page (the middle 53% of the width) and as a page header 78% of the screen tall: about 2:1 on desktop, and a tall 3:5 on phones that keeps only the middle 40% of the width.",
        "- The house pictures (9, 11, 13, 15, 17, 19) show as a tall sticky picture on desktop (about 6:7, the middle 57% of the width), the full 3:2 on phones, and the same page header as the collections. Their second pictures (10, 12, 14, 16, 18, 20) are used whole at 4:5.",
        "- Session pictures (21-24) are 4:3 cards.",
-       "- Pista Oculta: the feature (25) is 3:2 on the main page and 16:9 as its story header; the other stories (26-30) only appear as 16:9 story headers; 31 and 32 are 3:2 pictures inside stories.",
+       "- Pista Oculta: the feature (25) is 3:2 on the main page and 16:9 as its story header; the other stories (26-30) only appear as 16:9 story headers; 31, 32, 39 and 40 are 3:2 pictures inside stories.",
        "- The team (33-37) is a row of five 4:5 tiles, about 250 pixels wide each on desktop.",
        f"- Covers ({FIRST}-{TOTAL}) are square, shown from 54 pixels up to about 500 pixels, with about 5% trimmed from the top and bottom inside the jewel case.",
        "",
