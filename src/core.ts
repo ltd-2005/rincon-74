@@ -1,0 +1,111 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { Flip } from 'gsap/Flip';
+import { CustomEase } from 'gsap/CustomEase';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip, CustomEase);
+gsap.config({ force3D: true });
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+CustomEase.create('architect', '.76,0,.24,1');
+CustomEase.create('settle', '.16,1,.3,1');
+CustomEase.create('quiet', '.45,0,.55,1');
+
+const mq = (q: string) => window.matchMedia(q).matches;
+const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+
+export const env = {
+  reduced: mq('(prefers-reduced-motion: reduce)'),
+  fine: mq('(hover: hover) and (pointer: fine) and (min-width: 1024px)'),
+  lowPower: (navigator.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4 || !!nav.connection?.saveData,
+  get desktop() { return mq('(min-width: 768px)'); },
+};
+
+export { gsap, ScrollTrigger, SplitText, Flip };
+
+export let lenis: Lenis | null = null;
+
+export function startLenis() {
+  if (env.reduced) return null;
+  lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis?.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  return lenis;
+}
+
+export function scrollToTarget(target: string | HTMLElement | number, offset = 0) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (el === null) return;
+  if (lenis) lenis.scrollTo(el as HTMLElement | number, { offset, duration: 2.0, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
+  else if (typeof el === 'number') window.scrollTo({ top: el });
+  else el.scrollIntoView({ behavior: env.reduced ? 'auto' : 'smooth' });
+}
+
+/** Masked line reveal for headings marked data-split. */
+export function splitHeads(root: ParentNode, scroller?: Element) {
+  root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+    if (env.reduced) return;
+    const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
+    gsap.set(el, { visibility: 'visible' });
+    const ems = el.querySelectorAll('em');
+    if (ems.length) gsap.set(ems, { color: 'currentColor' });
+    gsap.from(s.lines, {
+      yPercent: 115, rotate: 3, transformOrigin: '0 100%', duration: 1.15, ease: 'settle', stagger: 0.09,
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true, scroller },
+      onComplete: () => { if (ems.length) gsap.to(ems, { color: 'var(--accent)', duration: 0.8, ease: 'quiet' }); },
+    });
+  });
+}
+
+/** Declarative reveals: data-r="up | clipUp | left | right | grow". */
+export function reveals(root: ParentNode, scroller?: Element) {
+  const els = gsap.utils.toArray<HTMLElement>(root.querySelectorAll('[data-r]'));
+  if (env.reduced) { gsap.set(els, { visibility: 'visible' }); return; }
+  ScrollTrigger.batch(els, {
+    start: 'top 90%', once: true, scroller,
+    onEnter: (batch) => {
+      (batch as HTMLElement[]).forEach((el, i) => {
+        const kind = el.dataset.r;
+        const d = i * 0.09;
+        gsap.set(el, { visibility: 'visible' });
+        if (kind === 'clipUp') {
+          gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'architect', delay: d, clearProps: 'clipPath' });
+          const inner = el.querySelector('.ph-in');
+          if (inner) gsap.fromTo(inner, { scale: 1.3 }, { scale: 1, duration: 1.7, ease: 'settle', delay: d });
+        } else if (kind === 'left' || kind === 'right') {
+          gsap.from(el, { x: kind === 'left' ? -60 : 60, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
+        } else if (kind === 'grow') {
+          gsap.from(el, { scale: 0.86, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
+        } else {
+          gsap.from(el, { y: 44, opacity: 0, filter: env.lowPower ? 'none' : 'blur(6px)', duration: 1.05, ease: 'settle', delay: d, clearProps: 'filter' });
+        }
+      });
+    },
+  });
+}
+
+/** Photos drift inside their frames while scrolling. */
+export function parallax(root: ParentNode, scroller?: Element) {
+  if (env.reduced) return;
+  root.querySelectorAll<HTMLElement>('.ph-in.over').forEach((el) => {
+    if (el.closest('.hero-bg, .house-media, .mag-float, .stack-card')) return;
+    gsap.fromTo(el, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, scroller } });
+  });
+}
+
+let toastT = 0;
+export function toast(msg: string) {
+  const t = document.getElementById('toast')!;
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = window.setTimeout(() => t.classList.remove('on'), 3800);
+}
+
+export function announce(msg: string) {
+  const a = document.getElementById('announce');
+  if (a) a.textContent = msg;
+}
