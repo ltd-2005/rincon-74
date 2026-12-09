@@ -164,17 +164,14 @@ export function sessionsSec() {
   <section class="sec wrap sessions" id="sesiones" aria-labelledby="ses-h" data-invert>
     <div class="head"><h2 class="display h2" id="ses-h" data-split>On Thursdays the racks move to the <em>walls</em></h2>
     <p class="lead" data-r="up" style="color:inherit">Concerts and listening clubs for about 60 people, between 20:00 and 22:30. Reserve at the counter or by phone.</p></div>
-    <div class="stack" id="stack">
-      ${sessions.map((s) => `<article class="stack-card">
-        <div class="media">${ph(s.img, s.tone, '4/3', { over: true, alt: s.kind })}</div>
-        <div class="body">
-          <div class="date">${s.day}<small>${s.month}, Thursday</small></div>
-          <div><h3>${esc(s.title)}</h3><p class="who">${esc(s.who)}</p></div>
-          <dl><dt>Format</dt><dd>${esc(s.kind)}</dd><dt>Starts</dt><dd>${s.time}, doors 20:00</dd><dt>Entry</dt><dd>${esc(s.price)}</dd></dl>
-        </div>
-        <div class="veil"></div>
-      </article>`).join('')}
-    </div>
+    <ol class="ses-list" id="ses-list">
+      ${sessions.map((s) => `<li class="ses-row" data-r="up">
+        <div class="date">${s.day}<small>${s.month}, Thursday</small></div>
+        <div class="media">${ph(s.img, s.tone, '4/3', { alt: s.kind })}</div>
+        <div class="txt"><h3>${esc(s.title)}</h3><p class="who">${esc(s.who)}</p></div>
+        <dl><dt>Format</dt><dd>${esc(s.kind)}</dd><dt>Starts</dt><dd>${s.time}, doors 20:00</dd><dt>Entry</dt><dd>${esc(s.price)}</dd></dl>
+      </li>`).join('')}
+    </ol>
   </section>`;
 }
 
@@ -199,9 +196,6 @@ export function magazine() {
         <span class="mono">${a.kind}</span><h3>${esc(a.title)}</h3><span class="who muted">${esc(a.by)}</span><span class="mono rt">${a.read}</span>
       </a>`).join('')}
     </div>
-    <div class="mag-float" id="mag-float" aria-hidden="true">
-      <div class="ph" style="--r:4/5;--c:transparent">${rest.map((a, i) => `<div class="slot" data-slot="${i}">${ph(a.img, a.tone, '4/5')}</div>`).join('')}</div>
-    </div>
   </section>`;
 }
 
@@ -210,20 +204,15 @@ export function peopleSec() {
   <section class="sec wrap" id="gente" aria-labelledby="ppl-h">
     <h2 class="display h2" id="ppl-h" data-split>Five people, one <em>counter</em></h2>
     <div class="people" id="people">
-      ${people.map((p, i) => {
+      ${people.map((p) => {
         const pick = albumBy(p.pick);
-        return `<div class="person${i === 0 ? ' on' : ''}" data-person="${i}" tabindex="0" role="button" aria-expanded="${i === 0}">
-          ${ph(p.img, p.tone, '3/4', { over: true, alt: p.role })}
-          <span class="vert mono">${p.since}</span>
-          <div class="in">
-            <div class="nm">${esc(p.name)}</div>
-            <div class="role mono">${esc(p.role)}, since ${p.since}</div>
-            <div class="more"><div>
-              <p>${esc(p.bio)}</p>
-              <a class="pick" href="#/disco/${pick.slug}" data-open="disco/${pick.slug}" tabindex="-1">${jewel(pick, { back: false, title: false })}<span><span class="mono" style="opacity:.7">This month</span><br>${esc(pick.title)}</span></a>
-            </div></div>
-          </div>
-        </div>`;
+        return `<article class="person" data-r="up">
+          <div class="frame">${ph(p.img, p.tone, '4/5', { alt: p.role })}</div>
+          <div class="nm">${esc(p.name)}</div>
+          <div class="role mono">${esc(p.role)}, since ${p.since}</div>
+          <p>${esc(p.bio)}</p>
+          <a class="pick" href="#/disco/${pick.slug}" data-open="disco/${pick.slug}">${jewel(pick, { back: false, title: false })}<span><span class="mono muted">This month</span><br>${esc(pick.title)}</span></a>
+        </article>`;
       }).join('')}
     </div>
   </section>`;
