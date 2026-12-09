@@ -50,12 +50,9 @@ export function splitHeads(root: ParentNode, scroller?: Element) {
     if (env.reduced) return;
     const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
     gsap.set(el, { visibility: 'visible' });
-    const ems = el.querySelectorAll('em');
-    if (ems.length) gsap.set(ems, { color: 'currentColor' });
     gsap.from(s.lines, {
       yPercent: 115, rotate: 3, transformOrigin: '0 100%', duration: 1.15, ease: 'settle', stagger: 0.09,
       scrollTrigger: { trigger: el, start: 'top 88%', once: true, scroller },
-      onComplete: () => { if (ems.length) gsap.to(ems, { color: 'var(--accent)', duration: 0.8, ease: 'quiet' }); },
     });
   });
 }

@@ -656,14 +656,14 @@ body.inverted main { background: var(--plum); }
 .tip.flip { transform: translate(calc(-100% - 14px), -50%); }
 .tip.on { opacity: 1; }
 .tip .k-used::before { background: var(--bg); }
-.donut-wrap { position: relative; width: min(100%, 260px); margin-inline: auto; }
+.donut-wrap { position: relative; width: min(100%, 260px); margin-inline: auto; container-type: inline-size; }
 .ch-donut { width: 100%; display: block; }
-.ch-donut .seg { fill: none; stroke-width: 26; transition: opacity .35s, stroke-width .35s cubic-bezier(.22, 1, .36, 1); }
+.ch-donut .seg { fill: none; stroke-width: 16; transition: opacity .35s, stroke-width .35s cubic-bezier(.22, 1, .36, 1); }
 .ch-donut[data-hl] .seg { opacity: .25; }
-.ch-donut[data-hl="0"] .seg[data-i="0"], .ch-donut[data-hl="1"] .seg[data-i="1"], .ch-donut[data-hl="2"] .seg[data-i="2"], .ch-donut[data-hl="3"] .seg[data-i="3"], .ch-donut[data-hl="4"] .seg[data-i="4"], .ch-donut[data-hl="5"] .seg[data-i="5"], .ch-donut[data-hl="6"] .seg[data-i="6"] { opacity: 1; stroke-width: 32; }
+.ch-donut[data-hl="0"] .seg[data-i="0"], .ch-donut[data-hl="1"] .seg[data-i="1"], .ch-donut[data-hl="2"] .seg[data-i="2"], .ch-donut[data-hl="3"] .seg[data-i="3"], .ch-donut[data-hl="4"] .seg[data-i="4"], .ch-donut[data-hl="5"] .seg[data-i="5"], .ch-donut[data-hl="6"] .seg[data-i="6"] { opacity: 1; stroke-width: 22; }
 .donut-mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.donut-mid b { font: 720 clamp(26px, 2.4vw, 36px)/1 var(--f-display); font-stretch: 115%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.donut-mid span { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+.donut-mid b { font: 720 10.5cqw/1 var(--f-display); font-stretch: 100%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.donut-mid span { font-size: clamp(11px, 5cqw, 13.5px); color: var(--ink-2); margin-top: 6px; }
 .legend { list-style: none; display: grid; gap: 4px; font-size: 15px; }
 .legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 10px; padding: 4px 0; cursor: default; }
 .legend i { width: 12px; height: 12px; border-radius: 3px; }
