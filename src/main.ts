@@ -26,7 +26,8 @@ startLenis();
   c.width = c.height = 180;
   const x = c.getContext('2d')!;
   const d = x.createImageData(180, 180);
-  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  // dark and light specks with their own alpha, so the layer needs no blend mode
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random(); const c = v < 0.5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = c; d.data[i + 3] = Math.round(Math.abs(v - 0.5) * 2 * 26); }
   x.putImageData(d, 0, 0);
   document.getElementById('grain')!.style.backgroundImage = `url(${c.toDataURL()})`;
 })();
