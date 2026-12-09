@@ -1,19 +1,20 @@
-import Lenis from 'lenis';
-import { gsap, ScrollTrigger, env, lockScroll, unlockScroll, splitHeads, reveals, parallax, announce } from './core';
+import { gsap, ScrollTrigger, env, lenis as pageLenis, splitHeads, reveals, parallax, announce } from './core';
 import { collections, albums, albumBy, services, articles, personBy, type Album } from './data';
 import { ph, jewel, icon, euro, roll, esc } from './ui';
 import { albumCard } from './render';
 import { tiltCases } from './home';
 
 const sheet = () => document.getElementById('sheet')!;
-const scroller = () => document.getElementById('sheet-scroll')!;
+// detail pages scroll the window itself, so the site keeps one scrollbar everywhere
+const scroller = (): Element | undefined => undefined;
 const content = () => document.getElementById('sheet-content')!;
 
 let open = false;
 let lastOrigin: DOMRect | null = null;
 let returnFocus: HTMLElement | null = null;
 let ctx: gsap.Context | null = null;
-let sLenis: Lenis | null = null;
+let homeY = 0;
+let homeTriggers: ScrollTrigger[] = [];
 
 /* ---------------- Page templates ---------------- */
 function bar(crumbs: [string, string?][]) {
@@ -204,14 +205,37 @@ function mountPage() {
       gsap.from(f.children, { y: 20, opacity: 0, duration: 0.8, ease: 'settle', stagger: 0.08 });
     }));
   }, root);
-  ScrollTrigger.refresh();
+  // measure only this page's triggers; the home page's stay frozen while it is hidden
+  ScrollTrigger.getAll().filter((t) => root.contains(t.trigger as Node)).forEach((t) => t.refresh());
 }
 
-function setupSheetLenis() {
-  if (env.reduced || sLenis) return;
-  sLenis = new Lenis({ wrapper: scroller(), content: content(), lerp: 0.09, smoothWheel: true });
-  sLenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => sLenis?.raf(t * 1000));
+const jumpTo = (y: number) => {
+  scrollTo(0, y);
+  // Lenis caches the page height, so measure again before jumping
+  // and drop any glide still running from the last wheel
+  if (pageLenis) { pageLenis.resize(); pageLenis.reset(); pageLenis.scrollTo(y, { immediate: true, force: true }); }
+};
+
+/* Opening: the home page is pinned in place behind, the detail page becomes the document. */
+function enterFlow() {
+  homeY = scrollY;
+  homeTriggers = ScrollTrigger.getAll().filter((t) => !sheet().contains(t.trigger as Node));
+  homeTriggers.forEach((t) => t.disable(false));
+  document.body.style.setProperty('--home-y', `${-homeY}px`);
+  document.body.classList.add('sheet-flow');
+  jumpTo(0);
+}
+/* Closing: the detail page is pinned in place, the home page returns to where it was. */
+function leaveFlow() {
+  const el = sheet();
+  const sy = scrollY;
+  el.classList.add('closing');
+  content().style.transform = `translateY(${-sy}px)`;
+  document.body.classList.remove('sheet-flow');
+  jumpTo(homeY);
+  homeTriggers.forEach((t) => t.enable(false, false));
+  homeTriggers = [];
+  ScrollTrigger.update();
 }
 
 async function show(page: { title: string; html: string }) {
@@ -221,20 +245,18 @@ async function show(page: { title: string; html: string }) {
   announce(`${page.title} opened`);
   if (!open) {
     open = true;
-    lockScroll();
     root.innerHTML = page.html;
-    scroller().scrollTop = 0;
+    const r = lastOrigin;
+    enterFlow();
     el.classList.add('on');
     mountPage();
-    setupSheetLenis();
-    sLenis?.scrollTo(0, { immediate: true });
-    const r = lastOrigin;
+    const H = el.offsetHeight;
     const from = r && !env.reduced
-      ? `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 6px)`
-      : 'inset(100% 0% 0% 0% round 0px)';
-    if (env.reduced) { gsap.set(el, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }); gsap.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.2 }); }
+      ? `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, H - r.bottom)}px ${Math.max(0, r.left)}px round 6px)`
+      : `inset(0px 0px ${H}px 0px round 0px)`;
+    if (env.reduced) { gsap.set(el, { clipPath: 'none' }); gsap.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.2 }); }
     else {
-      gsap.fromTo(el, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1.05, ease: 'architect' });
+      gsap.fromTo(el, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1.05, ease: 'architect', onComplete: () => { gsap.set(el, { clipPath: 'none' }); } });
       gsap.from(root.querySelector('.sheet-hero h1, .album-page, .article-head') ?? root, { y: 60, opacity: 0, duration: 1.1, ease: 'settle', delay: 0.5 });
       const heroImg = root.querySelector('[data-hero] .ph-in');
       if (heroImg) gsap.from(heroImg, { scale: 1.3, duration: 1.6, ease: 'settle' });
@@ -242,13 +264,14 @@ async function show(page: { title: string; html: string }) {
     lastOrigin = null;
     (el.querySelector('.close-btn') as HTMLElement)?.focus({ preventScroll: true });
   } else {
-    // swap pages inside the open sheet with a wipe
-    if (env.reduced) { root.innerHTML = page.html; scroller().scrollTop = 0; mountPage(); return; }
+    // swap pages inside the open sheet
+    if (env.reduced) { root.innerHTML = page.html; jumpTo(0); mountPage(); return; }
     await gsap.to(root, { y: -40, opacity: 0, duration: 0.45, ease: 'quiet' });
+    ctx?.revert(); ctx = null;
     root.innerHTML = page.html;
-    sLenis ? sLenis.scrollTo(0, { immediate: true }) : (scroller().scrollTop = 0);
+    jumpTo(0);
     mountPage();
-    gsap.fromTo(root, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'settle' });
+    gsap.fromTo(root, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'settle', clearProps: 'transform' });
     (el.querySelector('.close-btn') as HTMLElement)?.focus({ preventScroll: true });
   }
 }
@@ -259,11 +282,13 @@ async function hide() {
   const el = sheet();
   document.title = 'Rincón 74 | CDs, listening room and repairs in Poble-sec, Barcelona';
   announce('Returned to the main page');
-  if (!env.reduced) await gsap.to(el, { clipPath: 'inset(0% 0% 100% 0% round 0px)', duration: 0.9, ease: 'architect' });
-  el.classList.remove('on');
   ctx?.revert(); ctx = null;
+  leaveFlow();
+  if (!env.reduced) await gsap.fromTo(el, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 0% 100% 0% round 0px)', duration: 0.9, ease: 'architect' });
+  el.classList.remove('on', 'closing');
+  gsap.set(el, { clearProps: 'clipPath' });
   content().innerHTML = '';
-  unlockScroll();
+  content().style.transform = '';
   returnFocus?.focus({ preventScroll: true });
 }
 
