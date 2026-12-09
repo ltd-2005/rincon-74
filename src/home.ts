@@ -35,7 +35,6 @@ export function heroIntro() {
   if (env.reduced) { gsap.set(['.hero-word', '.hero-foot', ...cases], { opacity: 1 }); return tl; }
   tl.from('#hero-bg', { scale: 1.18, duration: 2.2, ease: 'settle' }, 0)
     .from(chars, { yPercent: 115, rotate: 8, transformOrigin: '0 100%', duration: 1.3, ease: 'settle', stagger: 0.055 }, 0.1)
-    .from('.hero-word .sub', { y: 20, opacity: 0, duration: 1, ease: 'settle' }, 0.4)
     .from(cases, {
       y: () => innerHeight * 0.9, rotate: () => gsap.utils.random(-40, 40), opacity: 0,
       duration: 1.6, ease: 'back.out(1.1)', stagger: { each: 0.08, from: 'random' },
@@ -153,52 +152,30 @@ export function manifesto() {
 
 /* ---------------- Collections: pinned horizontal track ---------------- */
 export function collections() {
-  const pin = $('#coll-pin');
-  const track = $('#coll-track');
-  const cards = $$('.coll-card', track);
-  const rail = $('#coll-rail');
-  const odo = $('#coll-odo');
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    let centres: number[] = [];
-    const measure = () => { centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); };
-    measure();
-    let last = -1;
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const qs = cards.map((c) => ({ s: gsap.quickSetter(c, 'scale'), o: gsap.quickSetter(c, 'opacity'), r: gsap.quickSetter(c, 'rotationY', 'deg'), img: gsap.quickSetter(c.querySelector('.ph-in')!, 'xPercent') }));
-    const update = (x: number) => {
-      const mid = innerWidth / 2 - x;
-      let best = 0, bd = Infinity;
-      centres.forEach((cx, i) => {
-        const d = (cx - mid) / innerWidth;
-        const a = Math.min(1, Math.abs(d) * 1.3);
-        qs[i].s(1 - a * 0.1); qs[i].o(1 - a * 0.45); qs[i].r(-d * 10); qs[i].img(-d * 10);
-        if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
-      });
-      if (best !== last) {
-        last = best;
-        const s = document.createElement('span');
-        s.textContent = String(best + 1).padStart(2, '0');
-        odo.appendChild(s);
-        const old = odo.firstElementChild as HTMLElement;
-        if (old !== s) gsap.fromTo([old, s], { yPercent: 0 }, { yPercent: -100, duration: 0.6, ease: 'settle', onComplete: () => { if (old.parentNode && odo.children.length > 1) old.remove(); gsap.set(s, { yPercent: 0 }); } });
-      }
-    };
-    gsap.set(track, { x: 0 });
-    const tw = gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: pin, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true,
-        onRefresh: measure,
-        onUpdate: (s) => { gsap.set(rail, { scaleX: s.progress }); update(gsap.getProperty(track, 'x') as number); },
-      },
+  const items = $$('.ci');
+  if (env.reduced) return;
+  // each block drifts at its own speed, so the scatter shifts gently as you scroll
+  gsap.matchMedia().add('(min-width: 1100px)', () => {
+    items.forEach((it) => {
+      const s = parseFloat(it.dataset.speed || '0');
+      gsap.fromTo(it, { y: 60 * s }, { y: -60 * s, ease: 'none', scrollTrigger: { trigger: it, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    update(0);
-    // cards come in from the right as the section arrives
-    gsap.from(cards, { x: () => innerWidth * 0.3, opacity: 0, rotate: 4, duration: 1.3, ease: 'settle', stagger: 0.08, scrollTrigger: { trigger: pin, start: 'top 75%', once: true } });
-    return () => { tw.scrollTrigger?.kill(); };
   });
-  mm.add('(max-width: 767px), (prefers-reduced-motion: reduce)', () => { gsap.set(cards, { clearProps: 'all' }); });
+  if (!env.fine) return;
+  // very soft 3D tilt with a glare that follows the pointer
+  items.forEach((it) => {
+    const f = it.querySelector<HTMLElement>('.frame')!;
+    gsap.set(f, { transformPerspective: 1100 });
+    const rx = gsap.quickTo(f, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+    const ry = gsap.quickTo(f, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    f.addEventListener('pointermove', (e) => {
+      const r = f.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+      rx((0.5 - ny) * 7); ry((nx - 0.5) * 9);
+      f.style.setProperty('--gx', `${nx * 100}%`); f.style.setProperty('--gy', `${ny * 100}%`);
+    });
+    f.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
 }
 
 /* ---------------- Marquee driven by scroll velocity ---------------- */
@@ -343,6 +320,7 @@ export function visit() {
       walker.setAttribute('cx', String(p.x)); walker.setAttribute('cy', String(p.y));
     },
   });
+  gsap.from('.visit-map .blocks path, .visit-map .plaza, .visit-map .tree', { scale: 0.6, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: { each: 0.008, from: 'random' }, scrollTrigger: { trigger: '.visit-map', start: 'top 80%', once: true } });
   gsap.from('#shop-pin', { scale: 0, transformOrigin: '222px 248px', duration: 0.9, ease: 'back.out(2.5)', scrollTrigger: { trigger: '.visit-map', start: 'center 55%', once: true } });
 
   const form = $<HTMLFormElement>('#news');

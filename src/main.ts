@@ -1,3 +1,4 @@
+import { numbers } from './charts';
 import './styles.css';
 import { gsap, ScrollTrigger, env, startLenis, lenis, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
 import { page } from './render';
@@ -152,7 +153,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------------- Cursor, magnetic buttons, fill from the entry point ---------------- */
+/* ---------------- Cursor ---------------- */
 if (env.fine && !env.reduced) {
   const cur = document.getElementById('cursor')!;
   const label = cur.querySelector('.disc span')!;
@@ -169,23 +170,6 @@ if (env.fine && !env.reduced) {
   });
   document.addEventListener('pointerleave', () => cur.classList.remove('big'));
 }
-document.addEventListener('pointerover', (e) => {
-  const b = (e.target as HTMLElement).closest<HTMLElement>('.btn');
-  if (!b) return;
-  const r = b.getBoundingClientRect();
-  b.style.setProperty('--x', `${(e as PointerEvent).clientX - r.left}px`);
-  b.style.setProperty('--y', `${(e as PointerEvent).clientY - r.top}px`);
-});
-function magnetic(scope: ParentNode) {
-  if (!env.fine || env.reduced) return;
-  scope.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    const x = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
-    const y = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
-    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.4); });
-    el.addEventListener('pointerleave', () => { gsap.to(el, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.35)' }); });
-  });
-}
-
 /* ---------------- Boot ---------------- */
 function mountHome() {
   const main = document.getElementById('main')!;
@@ -198,12 +182,11 @@ function mountHome() {
   home.marquee();
   home.house();
   home.shopGrid();
+  numbers();
   home.sessions();
   home.visit();
   home.chrome();
-  magnetic(document);
   initSheet((id) => goto(id));
-  new MutationObserver(() => magnetic(document.getElementById('sheet-content')!)).observe(document.getElementById('sheet-content')!, { childList: true });
 }
 
 async function intro() {

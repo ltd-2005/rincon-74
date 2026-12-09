@@ -1,3 +1,4 @@
+import { numbersSec } from './charts';
 import { shop, collections, albums, albumBy, heroCases, arrivals, alsoRacked, services, sessions, people, articles, nav } from './data';
 import { ph, jewel, icon, brandMark, euro, roll, splitChars, esc } from './ui';
 
@@ -35,7 +36,7 @@ export function hero() {
     const p = heroPos[i];
     const a = albumBy(slug);
     return `<div class="hc${p.mob ? '' : ' nomob'}" data-i="${i}" data-depth="${(0.35 + i * 0.11).toFixed(2)}" data-rz="${p.rz}" data-front="${p.front}" style="--x:${p.x}%;--y:${p.y}%;--sz:clamp(${Math.round(p.s * 8.4)}px, ${p.s}vw, ${Math.round(p.s * 22)}px)">
-      <button type="button" data-open="disco/${a.slug}" data-cursor="Open case" aria-label="${esc(a.title)} by ${esc(a.artist)}, open album">${jewel(a, { back: false })}</button>
+      <button type="button" data-open="disco/${a.slug}" aria-label="${esc(a.title)} by ${esc(a.artist)}, open album">${jewel(a, { back: false })}</button>
     </div>`;
   });
   const back = cases.filter((_, i) => !heroPos[i].front).join('');
@@ -47,7 +48,6 @@ export function hero() {
     <div class="hero-stage" id="hero-stage">
       <div class="hero-cases back">${back}</div>
       <div class="hero-word" id="hero-word">
-        <span class="sub">Compact discs since ${shop.since}, ${shop.area}, Barcelona</span>
         <h1 aria-label="Rincón 74">${splitChars('Rincón 74')}</h1>
       </div>
       <div class="hero-cases front">${front}</div>
@@ -83,29 +83,23 @@ export function collectionsSec() {
       <h2 class="display h2" id="coll-h" data-split>Five rooms we know <em>best</em></h2>
       <p class="lead" data-r="up">About 31,000 discs fill the shop, across every genre we can find. These five are where we go deepest, with a curator for each.</p>
     </div>
-    <div class="coll-pin" id="coll-pin">
-      <div class="coll-track" id="coll-track">
-        ${collections.map((c, i) => {
-          const minis = albums.filter((a) => a.coll === c.slug).slice(0, 3);
-          return `<article class="coll-card" data-i="${i}">
-            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" data-cursor="Enter" class="frame" aria-label="${esc(c.name)}, ${esc(c.sub)}">
-              ${ph(c.img, c.tone, '4/5', { over: true, alt: c.sub })}
-              <div class="stack">${minis.map((m) => `<div class="mini">${jewel(m, { back: false, title: false })}</div>`).join('')}</div>
-              <div class="tag"><h3 class="h3">${esc(c.name)}</h3><span class="mono">${c.titles.toLocaleString('en')} titles</span></div>
+    <div class="wrap"><div class="coll-field" id="coll-field">
+      ${collections.map((c, i) => {
+        const pos = [[0, 0, 30, 'r'], [64, 6, 17, 'r'], [10, 44, 22, 'r'], [58, 34, 22, 'r'], [42, 80, 30, 'l']][i];
+        return `<article class="ci ci-${pos[3]}" style="--x:${pos[0]};--y:${pos[1]};--w:${pos[2]}" data-speed="${[0.6, -0.8, 0.3, -0.5, 0.9][i]}" data-r="up">
+            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" class="frame" aria-label="${esc(c.name)}, ${esc(c.sub)}">
+              ${ph(c.img, c.tone, '4/5', { over: true, alt: c.sub })}<span class="glare" aria-hidden="true"></span>
             </a>
-            <p>${esc(c.lead)}</p>
-            <div class="coll-meta mono"><span>${esc(c.genres)}</span><span>${esc(c.rack.split(',')[0])}</span></div>
+            <div class="txt">
+              <h3 class="h3"><a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}">${esc(c.name)}</a></h3>
+              <p>${esc(c.lead)}</p>
+              <p class="meta">${esc(c.genres)}<br>${c.titles.toLocaleString('en')} titles, ${esc(c.rack.split(',')[0].toLowerCase())}</p>
+            </div>
           </article>`;
-        }).join('')}
-      </div>
-      <div class="coll-progress" aria-hidden="true">
-        <span class="mono odo" id="coll-odo"><span>01</span></span><span class="mono">/ 05</span>
-        <span class="rail"><i id="coll-rail"></i></span>
-      </div>
-    </div>
+      }).join('')}
+    </div></div>
   </section>
   <section class="band" aria-label="Also in the racks">
-    <span class="mono">Also in the racks</span>
     <div class="marquee" id="marquee">${[0, 1].map((k) => `<div style="display:flex" ${k ? 'aria-hidden="true"' : ''}>${alsoRacked.map((g) => `<span>${esc(g)}<i></i></span>`).join('')}</div>`).join('')}</div>
   </section>`;
 }
@@ -121,8 +115,8 @@ export function house() {
       <div class="house-list">
         ${services.map((s, i) => `<article class="house-item${i === 0 ? ' on' : ''}" data-item="${i}">
           <div class="mob">${ph(s.img, s.tone, '3/2', { alt: s.en })}</div>
-          <span class="es">${esc(s.en)}</span>
           <h3>${esc(s.name)}</h3>
+          <span class="es">${esc(s.en)}</span>
           <p>${esc(s.short)}</p>
           <p class="price">${esc(s.price)}</p>
           <a class="btn ghost more" href="#/casa/${s.slug}" data-open="casa/${s.slug}" data-magnetic>${roll('How it works')}</a>
@@ -135,7 +129,7 @@ export function house() {
 export function albumCard(slug: string) {
   const a = albumBy(slug);
   return `<article class="album-card" data-coll="${a.coll}">
-    <a class="open-link" href="#/disco/${a.slug}" data-open="disco/${a.slug}" data-cursor="Open case" aria-label="${esc(a.title)} by ${esc(a.artist)}">${jewel(a)}</a>
+    <a class="open-link" href="#/disco/${a.slug}" data-open="disco/${a.slug}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${jewel(a)}</a>
     <div>
       <div class="t">${esc(a.title)}${a.used ? '<span class="used">Used</span>' : ''}</div>
       <div class="a">${esc(a.artist)}, ${a.year}</div>
@@ -180,13 +174,13 @@ export function magazine() {
   return `
   <section class="sec wrap" id="revista" aria-labelledby="mag-h">
     <div class="mag-top">
-      <div class="mag-title"><h2 class="display h2" id="mag-h" data-split>Pista <em>Oculta</em></h2><span class="mono muted" data-r="up">The shop magazine, every other Wednesday</span></div>
+      <div class="mag-title"><h2 class="display h2" id="mag-h" data-split>Pista <em>Oculta</em></h2><p class="muted" data-r="up">The shop magazine, every other Wednesday.</p></div>
       <a class="mag-feature" href="#/revista/${f.slug}" data-open="revista/${f.slug}" data-cursor="Read">
         <div class="frame" data-r="clipUp">${ph(f.img, f.tone, '3/2', { over: true, alt: f.title })}</div>
       </a>
       <div class="mag-feature-text">
-        <span class="mono muted">${f.kind}, ${f.read}</span>
         <h3>${esc(f.title)}</h3>
+        <p class="muted meta-line">${f.kind}, ${f.read}</p>
         <p>${esc(f.dek)}</p>
         <a class="btn ghost" style="margin-top:24px" href="#/revista/${f.slug}" data-open="revista/${f.slug}" data-magnetic>${roll('Read the story')}</a>
       </div>
@@ -211,7 +205,7 @@ export function peopleSec() {
           <div class="nm">${esc(p.name)}</div>
           <div class="role mono">${esc(p.role)}, since ${p.since}</div>
           <p>${esc(p.bio)}</p>
-          <a class="pick" href="#/disco/${pick.slug}" data-open="disco/${pick.slug}">${jewel(pick, { back: false, title: false })}<span><span class="mono muted">This month</span><br>${esc(pick.title)}</span></a>
+          <a class="pick" href="#/disco/${pick.slug}" data-open="disco/${pick.slug}">${jewel(pick, { back: false, title: false })}<span>${esc(pick.title)}<br><span class="muted">Pick of the month</span></span></a>
         </article>`;
       }).join('')}
     </div>
@@ -228,21 +222,70 @@ export function visit() {
       </div>
       <div class="visit-map" data-r="clipUp">
         <svg viewBox="0 0 700 500" role="img" aria-label="Map: from Poble Sec metro on Avinguda del Paral·lel, up Carrer de Blai, left on Carrer de Margarit, to Carrer del Roser 31">
-          <path class="park" d="M-10 -10 L330 -10 C300 60 210 90 150 140 C100 180 40 170 -10 200 Z"/>
-          <text class="lbl" x="40" y="60">Montjuïc</text>
-          <g class="street" stroke-width="10">
-            <path class="street main" stroke-width="22" d="M-20 470 L720 360"/>
-            <path d="M420 440 L380 40"/><path d="M250 470 L200 120"/><path d="M560 410 L540 60"/>
-            <path d="M60 300 L700 210"/><path d="M80 210 L700 120"/><path d="M120 380 L700 290"/>
-          </g>
-          <text class="lbl" x="470" y="395" transform="rotate(-8.5 470 395)">Av. del Paral·lel</text>
-          <text class="lbl" x="398" y="150" transform="rotate(-84 398 150)">Carrer de Blai</text>
-          <text class="lbl" x="520" y="172" transform="rotate(-8 520 172)">C. de Margarit</text>
-          <text class="lbl" x="214" y="170" transform="rotate(-82 214 170)">C. del Roser</text>
+          <rect class="map-bg" x="-20" y="-20" width="740" height="540"/>
+          <path class="park" d="M-10 -10 L330 -10 C300 60 210 90 150 140 C100 180 40 170 -10 205 Z"/>
+          <path class="contour" d="M-10 150 C40 140 90 120.0 130.0 95.0 C180.0 60.0 250 35.0 300.0 -10"/>
+          <path class="contour" d="M-10 124 C40 114 90 96.6 119.6 76.8 C172.2 44.4 224 24.6 268.8 -10"/>
+          <path class="contour" d="M-10 98 C40 88 90 73.19999999999999 109.2 58.6 C164.4 28.8 198 14.2 237.6 -10"/>
+          <path class="contour" d="M-10 72 C40 62 90 49.8 98.8 40.400000000000006 C156.6 13.200000000000003 172 3.799999999999997 206.4 -10"/>
+          <path class="trail" d="M20 175 C60 150 80 120 120 110 C160 100 170 70 210 52 C240 38 260 20 300 4"/>
+          <g class="blocks"><path d="M26.8 -74.9 L175.8 -97.3 L183.1 -27.1 L34.1 -4.7 Z"/><path d="M-136.8 40.1 L17.2 17.0 L24.5 86.7 L-129.5 109.8 Z"/><path d="M381.2 -37.6 L524.3 -59.0 L531.6 10.7 L388.4 32.1 Z"/><path d="M543.1 -61.9 L681.9 -82.7 L689.1 -13.0 L550.4 7.8 Z"/><path d="M-127.6 128.7 L26.4 105.6 L33.7 175.3 L-120.3 198.4 Z"/><path d="M214.1 77.5 L368.6 54.3 L375.8 124.0 L221.4 147.2 Z"/><path d="M390.4 51.1 L533.5 29.6 L540.8 99.3 L397.6 120.8 Z"/><path d="M552.3 26.8 L691.1 5.9 L698.3 75.6 L559.6 96.5 Z"/><path d="M-118.3 217.4 L35.7 194.3 L43.0 264.4 L-111.0 287.5 Z"/><path d="M54.5 191.4 L203.5 169.1 L210.8 239.3 L61.8 261.6 Z"/><path d="M223.3 166.1 L377.8 142.9 L385.1 213.1 L230.6 236.3 Z"/><path d="M399.6 139.7 L542.7 118.2 L550.0 188.4 L406.9 209.9 Z"/><path d="M561.6 115.4 L700.3 94.6 L707.6 164.8 L568.8 185.6 Z"/><path d="M-109.0 307.5 L45.0 284.4 L52.6 357.5 L-101.4 380.6 Z"/><path d="M63.8 281.5 L212.9 259.2 L220.5 332.3 L71.4 354.7 Z"/><path d="M232.7 256.2 L387.2 233.0 L394.8 306.2 L240.3 329.3 Z"/><path d="M570.9 205.5 L709.7 184.7 L717.3 257.8 L578.5 278.6 Z"/><path d="M-99.4 399.5 L54.6 376.4 L61.3 440.6 L-92.7 463.7 Z"/><path d="M73.4 373.6 L222.5 351.2 L229.2 415.4 L80.1 437.8 Z"/><path d="M242.3 348.3 L396.8 325.1 L403.4 389.3 L249.0 412.5 Z"/><path d="M418.5 321.8 L561.7 300.4 L568.4 364.6 L425.2 386.0 Z"/><path d="M580.5 297.5 L719.2 276.7 L725.9 340.9 L587.2 361.7 Z"/><path d="M-89.2 497.6 L64.8 474.5 L71.6 539.7 L-82.4 562.8 Z"/><path d="M83.6 471.6 L232.7 449.3 L239.5 514.5 L90.4 536.8 Z"/><path d="M252.5 446.3 L406.9 423.1 L413.7 488.3 L259.3 511.5 Z"/><path d="M428.7 419.9 L571.9 398.4 L578.7 463.6 L435.5 485.1 Z"/><path d="M590.7 395.6 L729.4 374.8 L736.2 440.0 L597.5 460.8 Z"/></g>
+          <path class="plaza" d="M409.0 229.8 L552.1 208.3 L559.7 281.4 L416.6 302.9 Z"/>
+          <circle class="tree" cx="510.3" cy="255.6" r="5"/>
+          <circle class="tree" cx="500.5" cy="268.1" r="5"/>
+          <circle class="tree" cx="478.6" cy="271.2" r="5"/>
+          <circle class="tree" cx="460.9" cy="262.5" r="5"/>
+          <circle class="tree" cx="460.9" cy="248.7" r="5"/>
+          <circle class="tree" cx="478.6" cy="240.0" r="5"/>
+          <circle class="tree" cx="500.5" cy="243.1" r="5"/>
+          <circle class="fountain" cx="484.3" cy="255.6" r="6"/>
+          <text class="lbl sm" x="484.3" y="291.6" text-anchor="middle">Pl. del Sortidor</text>
+          <path class="st" stroke-width="8" d="M-402.0 -19.7 L878.0 -211.7"/>
+          <path class="st" stroke-width="9" d="M-392.8 68.9 L887.2 -123.1"/>
+          <path class="st" stroke-width="9" d="M-383.6 157.5 L896.4 -34.5"/>
+          <path class="st" stroke-width="9" d="M-374.4 246.2 L905.6 54.2"/>
+          <path class="st" stroke-width="10" d="M-365.1 335.8 L915.0 143.8"/>
+          <path class="st" stroke-width="9" d="M-355.5 428.3 L924.6 236.3"/>
+          <path class="st main" stroke-width="24" d="M-346.0 518.9 L934.0 326.9"/>
+          <path class="st" stroke-width="9" d="M-336.5 610.5 L943.5 418.5"/>
+          <path class="st" stroke-width="8" d="M-160.4 -100.0 L-87.6 600.0"/>
+          <path class="st" stroke-width="9" d="M14.6 -100.0 L87.4 600.0"/>
+          <path class="st" stroke-width="10" d="M185.6 -100.0 L258.4 600.0"/>
+          <path class="st ped" stroke-width="12" d="M363.6 -100.0 L436.4 600.0"/>
+          <path class="st" stroke-width="9" d="M529.6 -100.0 L602.4 600.0"/>
+          <path class="st" stroke-width="9" d="M689.6 -100.0 L762.4 600.0"/>
+          <circle class="tree sm" cx="389.2" cy="40" r="3.2"/>
+          <circle class="tree sm" cx="392.7" cy="74" r="3.2"/>
+          <circle class="tree sm" cx="396.2" cy="108" r="3.2"/>
+          <circle class="tree sm" cx="399.8" cy="142" r="3.2"/>
+          <circle class="tree sm" cx="403.3" cy="176" r="3.2"/>
+          <circle class="tree sm" cx="406.8" cy="210" r="3.2"/>
+          <circle class="tree sm" cx="410.4" cy="244" r="3.2"/>
+          <circle class="tree sm" cx="413.9" cy="278" r="3.2"/>
+          <circle class="tree sm" cx="417.4" cy="312" r="3.2"/>
+          <circle class="tree sm" cx="421.0" cy="346" r="3.2"/>
+          <circle class="tree sm" cx="424.5" cy="380" r="3.2"/>
+          <circle class="tree sm" cx="428.1" cy="414" r="3.2"/>
+          <text class="lbl" x="520" y="-64.0" text-anchor="middle" transform="rotate(-8.5 520 -68.0)">C. del Poeta Cabanyes</text>
+          <text class="lbl" x="560" y="20.0" text-anchor="middle" transform="rotate(-8.5 560 16.0)">C. de Tapioles</text>
+          <text class="lbl" x="590" y="105.5" text-anchor="middle" transform="rotate(-8.5 590 101.5)">C. de Blesa</text>
+          <text class="lbl" x="470" y="214.5" text-anchor="middle" transform="rotate(-8.5 470 210.5)">C. de Margarit</text>
+          <text class="lbl" x="600" y="289.0" text-anchor="middle" transform="rotate(-8.5 600 285.0)">C. de Salvà</text>
+          <text class="lbl" x="520" y="393.0" text-anchor="middle" transform="rotate(-8.5 520 389.0)">Av. del Paral·lel</text>
+          <text class="lbl" x="37.5" y="124" text-anchor="middle" transform="rotate(-84 37.5 120)">C. de Elkano</text>
+          <text class="lbl" x="211.6" y="154" text-anchor="middle" transform="rotate(-84 211.6 150)">C. del Roser</text>
+          <text class="lbl" x="386.5" y="124" text-anchor="middle" transform="rotate(-84 386.5 120)">C. de Blai</text>
+          <text class="lbl" x="562.4" y="219" text-anchor="middle" transform="rotate(-84 562.4 215)">C. de la Font Honrada</text>
+          <text class="lbl park-lbl" x="46" y="70">Montjuïc</text>
+          <text class="lbl sm" x="150" y="44" transform="rotate(-24 150 44)">Jardins del Mirador</text>
+          <g class="mk" transform="translate(262 226)"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text x="12" y="4" class="lbl sm">Bicing</text></g>
+          <g class="mk bus" transform="translate(612 392)"><rect x="-7" y="-7" width="14" height="14" rx="3"/><text x="0" y="22" class="lbl sm" text-anchor="middle">Bus V11</text></g>
+          <g class="compass" transform="translate(652 52)"><circle r="20"/><path d="M0 -14 L5 4 L0 0 L-5 4 Z"/><text y="-24" text-anchor="middle" class="lbl sm">N</text></g>
+          <g class="scale" transform="translate(560 482)"><path d="M0 0 H100 M0 -5 V5 M50 -3 V3 M100 -5 V5"/><text x="50" y="-9" text-anchor="middle" class="lbl sm">100 m</text></g>
           <path class="route" id="route" d="M418 420 L408 330 L399 238 Q396 222 380 224 L228 247"/>
-          <circle class="pin" cx="418" cy="420" r="7"/><text class="lbl" x="432" y="440">Metro L3</text>
+          <g class="metro" transform="translate(418 420)"><circle r="11"/><text y="4" text-anchor="middle">M</text></g><text class="lbl" x="436" y="440">Poble Sec, L3</text>
           <g id="shop-pin"><circle cx="222" cy="248" r="16" fill="var(--accent)"/><circle cx="222" cy="248" r="5" fill="var(--ink)"/></g>
-          <text class="lbl" x="120" y="285" style="fill:var(--ink);font-weight:600">Rincón 74, no. 31</text>
+          <text class="lbl strong" x="104" y="290">Rincón 74, no. 31</text>
           <circle id="walker" r="6" fill="var(--ink)" cx="418" cy="420"/>
         </svg>
       </div>
@@ -282,7 +325,7 @@ export function footer() {
 export function page() {
   return `${header()}
   <main id="main" tabindex="-1">
-    ${hero()}${manifesto()}${collectionsSec()}${house()}${shopSec()}${sessionsSec()}${magazine()}${peopleSec()}${visit()}
+    ${hero()}${manifesto()}${collectionsSec()}${house()}${shopSec()}${numbersSec()}${sessionsSec()}${magazine()}${peopleSec()}${visit()}
   </main>
   ${footer()}
   <div class="scrim" id="scrim"></div>

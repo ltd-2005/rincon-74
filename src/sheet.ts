@@ -34,7 +34,7 @@ function collectionPage(slug: string) {
     title: c.name,
     html: `${bar([['Collections', '#/'], [c.name]])}
     <header class="sheet-hero" data-hero>${ph(c.img, c.tone, '16/9', { over: true, alt: c.sub })}
-      <div class="in"><span class="mono">${esc(c.sub)}</span><h1>${esc(c.name)}</h1><p class="sub">${esc(c.lead)}</p></div>
+      <div class="in"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.sub)}. ${esc(c.lead)}</p></div>
     </header>
     <div class="sheet-body wrap"><div class="grid">
       <dl class="facts l" data-r="up">
@@ -50,7 +50,7 @@ function collectionPage(slug: string) {
       <div class="shop-grid">${list.map((a) => albumCard(a.slug)).join('')}</div>
     </section>
     <a class="next-story wrap" href="#/coleccion/${next.slug}" style="display:block;margin:0 var(--m) clamp(48px,8vh,96px)" data-hold>
-      <span class="mono" style="opacity:.7">Next room</span><p class="h3">${esc(next.name)}, ${esc(next.sub.toLowerCase())}</p><span class="fillbar"></span>
+      <p class="h3">Next room: ${esc(next.name)}, ${esc(next.sub.toLowerCase())}</p><span class="fillbar"></span>
     </a>`,
   };
 }
@@ -68,9 +68,8 @@ function albumPage(slug: string) {
     <div class="album-page wrap"><div class="sheet-split">
       <div class="a"><div class="album-stage" data-stage>${jewel(a)}</div></div>
       <div class="b">
-        <a class="mono link-u" href="#/coleccion/${c.slug}">${esc(c.name)}</a>
         <h1 data-split>${esc(a.title)}</h1>
-        ${a.native ? `<p class="native" lang="ja">${esc(a.native)}</p>` : ''}<p class="by">${esc(a.artist)}, ${a.year}${a.used ? '<span class="used">Used, play-tested</span>' : ''}</p>
+        ${a.native ? `<p class="native" lang="ja">${esc(a.native)}</p>` : ''}<p class="by">${esc(a.artist)}, ${a.year}, <a class="link-u" href="#/coleccion/${c.slug}">${esc(c.name)}</a>${a.used ? '<span class="used">Used, play-tested</span>' : ''}</p>
         <div class="buy-row"><span class="pr">${euro(a.price)}</span><button class="btn" data-add="${a.slug}" data-magnetic>${roll('Add to bag')}</button><a class="btn ghost" href="#/casa/sala-descolta">${roll('Hear it in a booth')}</a></div>
         <ol class="tracklist" data-r="up">${a.tracks.map((t) => `<li><span>${esc(t[0])}</span><span class="d">${t[1]}</span></li>`).join('')}${a.hidden ? `<li class="hid"><span>${esc(a.hidden.split('~')[0])}</span><span class="d">${a.hidden.split('~')[1].trim()}</span></li>` : ''}</ol>
         <p class="mono muted" style="margin-top:14px">${a.tracks.length} tracks, ${Math.floor(total / 60)} min. ${esc(a.label)}. ${a.lang === 'Instrumental' ? 'Instrumental' : `Sung in ${esc(a.lang)}`}.</p>
@@ -103,7 +102,7 @@ function servicePage(slug: string) {
     title: s.name,
     html: `${bar([['The house', '#/'], [s.name]])}
     <header class="sheet-hero" data-hero>${ph(s.img, s.tone, '16/9', { over: true, alt: s.en })}
-      <div class="in"><span class="mono">${esc(s.en)}</span><h1>${esc(s.name)}</h1><p class="sub">${esc(s.price)}</p></div>
+      <div class="in"><h1>${esc(s.name)}</h1><p class="sub">${esc(s.en)}. ${esc(s.price)}</p></div>
     </header>
     <div class="sheet-body wrap"><div class="grid">
       <dl class="facts l" data-r="up">${s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -136,11 +135,11 @@ function articlePage(slug: string) {
     title: a.title,
     html: `${bar([['Pista Oculta', '#/'], [a.kind]])}
     <article class="article wrap">
-      <header class="article-head"><span class="mono muted">Pista Oculta, ${esc(a.kind)}</span><h1 data-split>${esc(a.title)}</h1><p class="dek" data-r="up">${esc(a.dek)}</p>
-        <div class="meta mono" data-r="up"><span>By ${esc(a.by)}</span><span>${a.date}</span><span>${a.read} read</span></div></header>
+      <header class="article-head"><h1 data-split>${esc(a.title)}</h1><p class="dek" data-r="up">${esc(a.dek)}</p>
+        <div class="meta mono" data-r="up"><span>Pista Oculta, ${esc(a.kind)}</span><span>By ${esc(a.by)}</span><span>${a.date}</span><span>${a.read} read</span></div></header>
       <div class="article-hero" data-r="clipUp">${ph(a.img, a.tone, '16/9', { over: true, alt: a.title })}</div>
       <div class="article-body">${body}</div>
-      <a class="next-story" href="#/revista/${next.slug}" data-hold><span class="mono" style="opacity:.7">Next story, ${esc(next.kind.toLowerCase())}</span><p class="h3">${esc(next.title)}</p><span class="fillbar"></span></a>
+      <a class="next-story" href="#/revista/${next.slug}" data-hold><p class="h3">Next story: ${esc(next.title)}</p><span class="fillbar"></span></a>
     </article>`,
   };
 }
