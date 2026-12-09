@@ -1,5 +1,5 @@
-"""Writes docs/cover-prompts.md: one diffusion prompt per album cover.
-Run: python3 scripts/write-cover-prompts.py"""
+"""Album cover data and prompt builder, used by write-prompts.py.
+The covers are written into docs/image-prompts.md after the site photos."""
 import re
 from pathlib import Path
 
@@ -205,41 +205,49 @@ C = {
   None),
 }
 
-out = ["# Rincón 74: album cover prompts", "",
-       f"{len(C)} prompts for the fictional albums sold on the site, written for a diffusion model (Midjourney, Flux, Ideogram, Imagen, SDXL and similar). "
-       "Each one stands alone. They span 1980 to 2023 and six languages, and each asks for the design language of its own year and country, so the covers look like they came from different labels and decades rather than one generator.",
-       "",
-       "## File names",
-       f"Numbers continue from the photo prompts, so the covers run {FIRST} to {FIRST + len(C) - 1}. Save each one in `public/img/` as its number, a hyphen and `cover-` plus the album key, for example `{FIRST}-cover-luz-de-carburo.jpg`. The site ignores the number. Once a cover is in place, the title printed on the plain coloured case disappears and the cover shows instead.",
-       "",
-       "## Size and crop",
-       "Square, 3000 x 3000 pixels, saved as JPG or WebP. Covers appear as small as 54 pixels on collection cards and as large as about 500 pixels on album pages, so each prompt asks for one strong shape that still reads tiny.",
-       "",
-       "## Lettering",
-       "Real covers carry their title, so every prompt includes exact lettering, always upright (never italic). Text models such as Ideogram, Imagen, Flux and Midjourney v7 usually spell it right; check every letter, accent, the Catalan middle dot (l·l) and the Japanese characters before saving. " + NOTEXT,
-       "",
-       "## People and faces",
-       "No faces anywhere, as with the site photos. " + f"{sum(1 for v in C.values() if v[4])} covers include people, always from behind, cropped or far away.",
-       "",
-       "| No. | File name | Album | Year | Language |",
-       "| --- | --- | --- | --- | --- |"]
-order = [s for s in ALB if s in C]
-for i, slug in enumerate(order, FIRST):
-    a = ALB[slug]
-    out.append(f"| {i} | `{i}-cover-{slug}.jpg` | {a['title']}, {a['artist']} | {a['year']} | {a['lang']} |")
-out += ["", "---"]
-for i, slug in enumerate(order, FIRST):
-    a = ALB[slug]
-    era, image, comp, typ, people = C[slug]
-    ppl = (f"PEOPLE: {people} No face is visible at all, not even in profile, and never a blurred face." if people else "PEOPLE: no people anywhere.")
-    prompt = (f"Square album cover artwork for \"{a['title']}\" by {a['artist']}, released in {a['year']}. DESIGN LANGUAGE: {era} "
-              f"IMAGE: {image} COMPOSITION: {comp} Off-axis and unevenly balanced, with small real imperfections (a crooked object, uneven light, a worn edge). "
-              f"COLOUR: led by {a['tone']} with {a['ink']} for the lettering and highlights; keep the palette to three or four colours. "
-              f"TYPE: {typ} The lettering is crisp, correctly spelt, upright and set like professional record-sleeve typography. "
-              f"{ppl} {EDGE} Output: 1:1, 3000 x 3000 pixels, highest quality, believable as a real printed CD booklet front from {a['year']}. {AVOID}")
-    out += ["", f"### {i}. cover-{slug}", f"{a['title']}, {a['artist']}, {a['year']}. Language: {a['lang']}. Generate at 1:1 (3000 x 3000). Midjourney: add `--ar 1:1 --style raw`.", "", "```text", prompt, "```"]
-out.append("")
-dst = ROOT / 'docs' / 'cover-prompts.md'
-dst.write_text("\n".join(out))
-missing = [s for s in ALB if s not in C]
-print(dst, len(order), 'missing:', missing, 'unknown:', [s for s in C if s not in ALB])
+COVER_REAL = ("REALISM: it must look like a real scan of a printed CD booklet front from {year}, made by a real designer and photographer of that time: "
+              "any photographic element is a real photograph with natural lens character, real depth-of-field falloff and true film or sensor grain; "
+              "any illustration looks hand-made with real paint, ink, airbrush or print texture; a faint, even paper and print texture of the period "
+              "(fine offset grain or halftone) across the whole surface. No plastic or waxy surfaces, no over-smoothed gradients, no CGI sheen, "
+              "no oversharpening halos, no HDR glow, no warped straight lines, no melted or duplicated objects.")
+COVER_Q = ("QUALITY: high resolution, crisp detail that holds up at 100% zoom, clean edges on the lettering, no upscaling artefacts, "
+           "no compression blocks, no banding in gradients. It must still read as one strong shape when shown as small as 54 pixels.")
+
+
+def order():
+    return [s for s in ALB if s in C]
+
+
+def people_count():
+    return sum(1 for v in C.values() if v[4])
+
+
+def table_rows(first):
+    rows = []
+    for i, slug in enumerate(order(), first):
+        a = ALB[slug]
+        rows.append(f"| {i} | `{i}-cover-{slug}.jpg` | {a['title']}, {a['artist']} | {a['year']} | {a['lang']} |")
+    return rows
+
+
+def sections(first):
+    out = []
+    for i, slug in enumerate(order(), first):
+        a = ALB[slug]
+        era, image, comp, typ, people = C[slug]
+        ppl = (f"PEOPLE: {people} No face is visible at all, not even in profile, and never a blurred face." if people else "PEOPLE: no people anywhere.")
+        native = f" (Japanese title {a['native']})" if a['native'] else ""
+        prompt = (f"A square 1:1 album cover, 3000 x 3000 pixels, for \"{a['title']}\"{native} by {a['artist']}, released in {a['year']}. "
+                  f"DESIGN LANGUAGE: {era} IMAGE: {image} COMPOSITION: {comp} Off-axis and unevenly balanced, never mirrored, "
+                  f"with small real imperfections (a crooked object, uneven light, a worn edge). "
+                  f"COLOUR: led by {a['tone']} with {a['ink']} for the lettering and highlights; keep the palette to three or four colours. "
+                  f"TYPE: {typ} The lettering is crisp, correctly spelt, upright (never italic) and set like professional record-sleeve typography. "
+                  f"{ppl} {COVER_REAL.format(year=a['year'])} {COVER_Q} {EDGE} "
+                  f"Output: aspect ratio 1:1, 3000 x 3000 pixels, highest quality, believable as a real printed CD booklet front from {a['year']}. {AVOID}")
+        out += ["", f"### {i}. cover-{slug}",
+                f"{a['title']}, {a['artist']}, {a['year']}. Language: {a['lang']}. Generate at 1:1 (3000 x 3000). Midjourney: add `--ar 1:1 --style raw`.",
+                "", "```text", prompt, "```"]
+    return out
+
+
+assert not [s for s in ALB if s not in C] and not [s for s in C if s not in ALB], 'cover list out of step with src/data.ts'
