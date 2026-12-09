@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, env, lenis as pageLenis, splitHeads, reveals, parallax, announce } from './core';
+import { gsap, ScrollTrigger, env, lockScroll, unlockScroll, splitHeads, reveals, parallax, announce } from './core';
 import { collections, albums, albumBy, services, articles, personBy, type Album } from './data';
 import { ph, jewel, icon, euro, roll, esc } from './ui';
 import { albumCard } from './render';
@@ -221,8 +221,7 @@ async function show(page: { title: string; html: string }) {
   announce(`${page.title} opened`);
   if (!open) {
     open = true;
-    pageLenis?.stop();
-    document.documentElement.style.overflow = 'hidden';
+    lockScroll();
     root.innerHTML = page.html;
     scroller().scrollTop = 0;
     el.classList.add('on');
@@ -264,8 +263,7 @@ async function hide() {
   el.classList.remove('on');
   ctx?.revert(); ctx = null;
   content().innerHTML = '';
-  document.documentElement.style.overflow = '';
-  pageLenis?.start();
+  unlockScroll();
   returnFocus?.focus({ preventScroll: true });
 }
 

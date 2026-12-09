@@ -51,10 +51,9 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 /* keep the scrollbar's space even while scrolling is locked, so nothing moves when panels open or close */
-html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; overflow-y: scroll !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 clamp(16px, 1.05vw + 8px, 18px)/1.62 var(--f-body);
