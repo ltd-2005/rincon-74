@@ -292,63 +292,13 @@ export function tiltCases(root: ParentNode) {
   });
 }
 
-/* ---------------- Sessions: inverted block and sticky stack ---------------- */
+/* ---------------- Sessions: inverted block, plain programme list ---------------- */
 export function sessions() {
   const sec = $('#sesiones');
   ScrollTrigger.create({
     trigger: sec, start: 'top 55%', end: 'bottom 45%',
     onToggle: (s) => document.body.classList.toggle('inverted', s.isActive),
   });
-  const cards = $$('.stack-card', sec);
-  if (env.reduced) return;
-  cards.forEach((c, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    gsap.to(c, { scale: 0.9, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top+=120', scrub: true } });
-    gsap.to(c.querySelector('.veil'), { opacity: 0.55, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top+=120', scrub: true } });
-  });
-  cards.forEach((c) => {
-    gsap.from(c.querySelector('.date'), { yPercent: 40, opacity: 0, duration: 1.1, ease: 'settle', scrollTrigger: { trigger: c, start: 'top 70%', once: true } });
-    gsap.fromTo(c.querySelector('.ph-in'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top top', scrub: true } });
-  });
-}
-
-/* ---------------- Magazine: floating preview follows the pointer ---------------- */
-export function magazine() {
-  const list = $('#mag-list');
-  const float = $('#mag-float');
-  if (!list || !env.fine || env.reduced) return;
-  const slots = $$('.slot', float);
-  const x = gsap.quickTo(float, 'x', { duration: 0.7, ease: 'power3.out' });
-  const y = gsap.quickTo(float, 'y', { duration: 0.7, ease: 'power3.out' });
-  const r = gsap.quickTo(float, 'rotation', { duration: 0.9, ease: 'power3.out' });
-  let lastX = 0;
-  list.addEventListener('pointerenter', () => gsap.to(float, { opacity: 1, scale: 1, duration: 0.5, ease: 'settle' }));
-  list.addEventListener('pointerleave', () => gsap.to(float, { opacity: 0, scale: 0.7, duration: 0.4, ease: 'quiet' }));
-  list.addEventListener('pointermove', (e) => {
-    x(e.clientX + 40); y(e.clientY - 180);
-    r(gsap.utils.clamp(-12, 12, (e.clientX - lastX) * 0.6)); lastX = e.clientX;
-  });
-  $$('.mag-row', list).forEach((row) => row.addEventListener('pointerenter', () => {
-    slots.forEach((s) => s.classList.toggle('on', s.dataset.slot === row.dataset.prev));
-  }));
-}
-
-/* ---------------- People: accordion ---------------- */
-export function people() {
-  const ps = $$('.person');
-  const set = (i: number) => ps.forEach((p, k) => {
-    const on = k === i;
-    p.classList.toggle('on', on);
-    p.setAttribute('aria-expanded', String(on));
-    p.querySelector('.pick')?.setAttribute('tabindex', on ? '0' : '-1');
-  });
-  ps.forEach((p, i) => {
-    if (env.fine) p.addEventListener('pointerenter', () => set(i));
-    p.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.pick')) set(i); });
-    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(i); } });
-  });
-  if (!env.reduced) gsap.from(ps, { yPercent: 18, opacity: 0, duration: 1.2, ease: 'settle', stagger: 0.08, scrollTrigger: { trigger: '#people', start: 'top 85%', once: true } });
 }
 
 /* ---------------- Visit: route draws, walker follows, live hours ---------------- */

@@ -199,8 +199,6 @@ function mountHome() {
   home.house();
   home.shopGrid();
   home.sessions();
-  home.magazine();
-  home.people();
   home.visit();
   home.chrome();
   magnetic(document);
