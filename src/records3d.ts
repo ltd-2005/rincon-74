@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import images from 'virtual:images';
+import { bestUrl } from './ahead';
 import { albumBy, type Album } from './data';
 
 export type Kind = 'case' | 'cd' | 'vinyl';
@@ -42,6 +43,9 @@ function colorTex(c: HTMLCanvasElement) {
   return t;
 }
 
+// Cases can fill a third of a big screen, so sharp screens get the 1024 px cover.
+const coverTexW = innerWidth * Math.min(devicePixelRatio, 2) > 2000 ? 1024 : 512;
+
 // Placeholder cover: the album tone with its title, like the flat placeholders elsewhere.
 function coverTexture(a: Album, aniso: number) {
   const [c, x] = canvas(512);
@@ -57,8 +61,7 @@ function coverTexture(a: Album, aniso: number) {
   x.globalAlpha = 0.8; x.font = `600 21px ${bodyFace}`;
   x.fillText(a.artist.toUpperCase(), 36, 470);
   const t = colorTex(c); t.anisotropy = aniso;
-  const src = images[`cover-${a.slug}`];
-  if (src) new THREE.TextureLoader().load(src, (img) => { img.colorSpace = THREE.SRGBColorSpace; img.anisotropy = aniso; (t as THREE.Texture).image = img.image; t.needsUpdate = true; texLoaded(); });
+  if (images[`cover-${a.slug}`]) bestUrl(`cover-${a.slug}`, coverTexW).then((src) => src && new THREE.TextureLoader().load(src, (img) => { img.colorSpace = THREE.SRGBColorSpace; img.anisotropy = aniso; (t as THREE.Texture).image = img.image; t.needsUpdate = true; texLoaded(); }));
   return t;
 }
 

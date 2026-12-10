@@ -1,5 +1,6 @@
-import images from 'virtual:images';
+import images, { type ImgEntry } from 'virtual:images';
 import { albumBy, type Album } from './data';
+import { capSizes } from './sizes';
 import bag from '@phosphor-icons/core/assets/regular/tote.svg?raw';
 import sun from '@phosphor-icons/core/assets/regular/sun.svg?raw';
 import moon from '@phosphor-icons/core/assets/regular/moon.svg?raw';
@@ -18,16 +19,33 @@ export const brandMark = `<svg viewBox="0 0 32 32" aria-hidden="true"><g class="
 
 export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
+/** AVIF and WebP width lists for a slot ("img/1-slug-640.avif 640w, ..."). */
+export const srcset = (e: ImgEntry, ext: 'avif' | 'webp') => e.w!.map((w) => `${e.base}-${w}.${ext} ${w}w`).join(', ');
+
 /**
  * A photo slot. Unicolour block at its exact ratio until a file named after
- * the key (optionally prefixed by its prompt number) is dropped in public/img.
+ * the key (optionally prefixed by its prompt number) is in public/img.
+ * Built photos come as <picture> with AVIF and WebP at several widths and a JPG
+ * fallback, over a tiny blurred preview. `sizes` is fixed for slots whose
+ * width is known up front (detail pages, so they can be fetched before they
+ * open); otherwise loadAhead() measures the slot and sets it.
  */
-export function ph(key: string, color: string, ratio = '4/5', opts: { over?: boolean; alt?: string; eager?: boolean } = {}) {
-  const src = images[key];
+export function ph(key: string, color: string, ratio = '4/5', opts: { over?: boolean; alt?: string; eager?: boolean; sizes?: string } = {}) {
+  const e = images[key];
   const alt = esc(opts.alt ?? '');
-  const img = src ? `<img src="${src}" alt="${alt}" ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="this.classList.add('on')">` : '';
-  const role = src ? '' : (alt ? ` role="img" aria-label="${alt}"` : ' aria-hidden="true"');
-  return `<span class="ph" data-key="${key}" style="--r:${ratio};--c:${color}"${role}><span class="ph-in${opts.over ? ' over' : ''}">${img}</span><span class="ph-key">${key}</span></span>`;
+  let img = '';
+  if (e) {
+    const load = opts.eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    const tag = `<img src="${e.src}" alt="${alt}" ${load} decoding="async" onload="this.classList.add('on')" onerror="this.classList.add('on')">`;
+    if (e.w) {
+      const sz = esc(opts.eager ? opts.sizes ?? '100vw' : capSizes(opts.sizes ?? '100vw')); // the eager hero matches its preload in index.html
+      const fixed = opts.sizes ? ' data-sized' : '';
+      img = `<picture${fixed}><source type="image/avif" srcset="${srcset(e, 'avif')}" sizes="${sz}"><source type="image/webp" srcset="${srcset(e, 'webp')}" sizes="${sz}">${tag}</picture>`;
+    } else img = tag;
+  }
+  const role = e ? '' : (alt ? ` role="img" aria-label="${alt}"` : ' aria-hidden="true"');
+  const lq = e?.lq ? `;--lq:url(${e.lq})` : '';
+  return `<span class="ph" data-key="${key}" style="--r:${ratio};--c:${color}${lq}"${role}><span class="ph-in${opts.over ? ' over' : ''}">${img}</span><span class="ph-key">${key}</span></span>`;
 }
 
 export const coverKey = (a: Album) => `cover-${a.slug}`;

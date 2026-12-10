@@ -7,6 +7,7 @@ import * as home from './home';
 import { initSheet, trap } from './sheet';
 import { albumBy } from './data';
 import { ph, icon, euro, coverKey, esc } from './ui';
+import { loadAhead, warmPages } from './ahead';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -19,6 +20,8 @@ const saved = localStorage.getItem('rincon74-theme');
 if (saved) root.dataset.theme = saved;
 
 document.getElementById('app')!.innerHTML = page();
+loadAhead(document.getElementById('app')!);
+warmPages();
 startLenis();
 customScrollbar();
 
@@ -111,7 +114,7 @@ function renderBag() {
   document.getElementById('bag-total')!.textContent = euro(total);
   items.innerHTML = count ? [...bag.entries()].map(([k, q]) => {
     const a = albumBy(k);
-    return `<div class="it">${ph(coverKey(a), a.tone, '1/1')}<div><b>${esc(a.title)}</b><small>${esc(a.artist)}, ${euro(a.price)}</small></div>
+    return `<div class="it">${ph(coverKey(a), a.tone, '1/1', { sizes: '64px' })}<div><b>${esc(a.title)}</b><small>${esc(a.artist)}, ${euro(a.price)}</small></div>
       <div class="qty"><button data-q="-1" data-k="${k}" aria-label="One fewer ${esc(a.title)}">${icon.minus}</button><span>${q}</span><button data-q="1" data-k="${k}" aria-label="One more ${esc(a.title)}">${icon.plus}</button></div></div>`;
   }).join('') : `<p class="empty">Your bag is empty. Add a disc from the new arrivals or any collection.</p>`;
 }
