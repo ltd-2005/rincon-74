@@ -57,7 +57,7 @@ export async function mountFloaters(main: HTMLElement) {
   opener.type = 'button'; opener.tabIndex = -1; opener.className = 'float-open'; opener.setAttribute('aria-hidden', 'true');
   main.append(opener);
 
-  main.querySelector('.invert-bg')!.after(renderer.domElement);
+  main.appendChild(renderer.domElement); // last of the z -1 layers: above the plum wash and the halftone moons
 
   /* sizing */
   let W = 1, H = 1, k = 1;
