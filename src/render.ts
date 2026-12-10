@@ -1,4 +1,5 @@
 import { numbersSec } from './charts';
+import { HERO_SIZES } from './sizes';
 import { shop, collections, albums, albumBy, arrivals, alsoRacked, services, sessions, people, articles, nav } from './data';
 import { ph, jewel, icon, brandMark, euro, roll, splitChars, esc } from './ui';
 
@@ -24,7 +25,7 @@ export function header() {
 export function hero() {
   return `
   <section class="hero" id="top" aria-label="Rincón 74">
-    <div class="hero-bg" id="hero-bg">${ph('shop-interior-at-dusk', '#4a3a3c', '16/9', { over: true, eager: true, alt: 'Inside Rincón 74 at dusk, racks of CDs under warm lamps' })}</div>
+    <div class="hero-bg" id="hero-bg">${ph('shop-interior-at-dusk', '#4a3a3c', '16/9', { over: true, eager: true, sizes: HERO_SIZES, alt: 'Inside Rincón 74 at dusk, racks of CDs under warm lamps' })}</div>
     <div class="hero-light" id="hero-light"></div>
     <div class="hero-stage" id="hero-stage">
       <div class="hero-word" id="hero-word">

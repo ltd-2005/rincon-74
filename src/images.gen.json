@@ -1,0 +1,1153 @@
+{
+ "shop-interior-at-dusk": {
+  "num": 1,
+  "base": "img/1-shop-interior-at-dusk",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/1-shop-interior-at-dusk.jpg",
+  "lq": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1kqk4ppaQiMAgBMB2JYwCdMoACWxtCoeqX2BEDVAD+0bVEEuts7TSszXNLAL1KnCeOYaAkaRhfKyodPfkzCsrMCkxtjxooEfuEOTzUBg/igDSfE1zU1kvcumtfj97dwEdFt8hFYKWwjCHxgAA="
+ },
+ "storefront-carrer-del-roser": {
+  "num": 2,
+  "base": "img/2-storefront-carrer-del-roser",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/2-storefront-carrer-del-roser.jpg",
+  "lq": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JQAAKLYv/8VanXnTQ1NsawAD+vHmbZtSWpKtn2jiNjrNutyj46FeTMFNRiPE1rFov26gonq661vrdd7gf2uqiNZzP+v8hV3urUZrkbg3efQzewAA="
+ },
+ "open-jewel-case-on-counter": {
+  "num": 3,
+  "base": "img/3-open-jewel-case-on-counter",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/3-open-jewel-case-on-counter.jpg",
+  "lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYABAAPu1kqU4ppaOiMAgBMB2JQBOmUABlfdMBRKHtrGdB8AD+x2s5s70yUTZ4GmZMHa9NourlbpObiULMCJ4o6hTaKAM1Vo8i0zZtQEIp+Lq+0rF+RFhyt3DOz9GvqBI/oKZrzPyLltoCoSGChEHabUTNh4c5xnHUAAAA"
+ },
+ "duende-rack-by-the-door": {
+  "num": 4,
+  "base": "img/4-duende-rack-by-the-door",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/4-duende-rack-by-the-door.jpg",
+  "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUABp0kHsbwYBwTy5w4AA/rtelyDAbwyQRsc1m3e9V1P58YhrHXmQMB+EnyTIAycjb1G25UpgqcXD58iRxbwrxSHRt0y1wjMAzndBz05b68iM6JTfw5JD8zFacgNmktdwcMAAAA=="
+ },
+ "nit-electrica-booth-at-night": {
+  "num": 5,
+  "base": "img/5-nit-electrica-booth-at-night",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/5-nit-electrica-booth-at-night.jpg",
+  "lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JQBOmUABWimWyG7KMfHlcAP7kzjNvUoX3IpiIPgh17Xj1dS95biMAICXhXnOeYmsKsCH2Gz48NMkl7yOe9lpchrrQAA=="
+ },
+ "hora-azul-back-wall-racks": {
+  "num": 6,
+  "base": "img/6-hora-azul-back-wall-racks",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 64,
+   "webp": 80
+  },
+  "jpg": "img/6-hora-azul-back-wall-racks.jpg",
+  "lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCdACKZ764LyY1Jtl5vxAD+uXJhsY4+Jnty88FiKW0htXJvabSLt00dJXN3Tp/5EevRpbCRvDHZ6+8oAA=="
+ },
+ "importacion-glass-cabinet": {
+  "num": 7,
+  "base": "img/7-importacion-glass-cabinet",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 89
+  },
+  "jpg": "img/7-importacion-glass-cabinet.jpg",
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JQBOgA3KKQn6wHkWBXBzKhcAA/s7i6AfYndy74n7jaoagQYwpjz45v59Bpisoe2m7BGGQMeg4HuU9iWgfZjYJ9dMjAtPYPgZHhdvK6WOsSvckjkp1vzC4IfF5ZsTsIVEeMAAA"
+ },
+ "camara-quiet-room-upstairs": {
+  "num": 8,
+  "base": "img/8-camara-quiet-room-upstairs",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/8-camara-quiet-room-upstairs.jpg",
+  "lq": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdABxuAvRSe0rcqch4sAD9ZWyasrK7aXnKnuNUuhII9VWcKlsFpDvsSKP/tkFFR0M22fK3P4XvxvO2p3kU8R+rrIqxE/WDUgi8dir4if3bSFvQAA=="
+ },
+ "listening-booths-afternoon": {
+  "num": 9,
+  "base": "img/9-listening-booths-afternoon",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/9-listening-booths-afternoon.jpg",
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdABuHByq6m0aj2PLlUAD+6U5g4xakto9/yGOUxKs+QqJCjNaBm0ikOwhzZJZnWucjrbFWJmTiUu/mioudTLKyyvb3UXAnhvAW9x/vyJbZPHiYJuL2eWLht7WYQ/DUAAAA"
+ },
+ "cafe-counter-cortado": {
+  "num": 10,
+  "base": "img/10-cafe-counter-cortado",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/10-cafe-counter-cortado.jpg",
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBQCdASoYAB4APu1irVAppSQisBgIATAdiWMAt7gMnFcNNzmKYYXNeAooONQgtEB/1y/dfSOdgADOL530wpPvbEsyUUyTmgyeGnWs/StmLqvhbXIlP2M46mcJeyhe7mVYjmyUVWvHvZly3IW/CTxEpi5WamoUcRfB6FRD3AYpdVcGX4VpDlF10SSgM01vborpW3Uii3JKJAXm6UXQ/6Rf+kFICYOOtmybUpDAOkcF6FGzZFBbm/V5eCBXBPFwAAA="
+ },
+ "repair-bench-open-player": {
+  "num": 11,
+  "base": "img/11-repair-bench-open-player",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/11-repair-bench-open-player.jpg",
+  "lq": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCdMoAB3h0V1nUBAXVdAAD+3ecxOXga8xGp2znInTkaO73nttvNr+tPBWXeSXCZsxbeq/RPgjKkztldWCe1zr+uJUFRyUDXonRB+TshUk5LNu2ZU0NGTpLhQAAA"
+ },
+ "disc-resurfacing-machine": {
+  "num": 12,
+  "base": "img/12-disc-resurfacing-machine",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/12-disc-resurfacing-machine.jpg",
+  "lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBQCdASoYAB4APu1iqE2ppaOiMAgBMB2JZQDGQCIgabxOO/E7JGiPR4chBGAtFKqJtMbAAM2k9S7aodutcfB5mVckuGYVC1XwRU8Fyiz1MMidvazhTk6Y4FcUFdE1ksEMRTtI2StEGW1EuWrZ0pm7e6u+P3T+EVCzfc0rXinLNfRWGFgZkzvG79tqkeeHp+YKBqdduXFdbZ0yAQAAAA=="
+ },
+ "archive-shelves-with-drives": {
+  "num": 13,
+  "base": "img/13-archive-shelves-with-drives",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/13-archive-shelves-with-drives.jpg",
+  "lq": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdABXCaylqohpbmQAA/pGh+zlkUu3nw6K6dmOBiegOWsgx49OqmpkjTqRUltU8boDmaVs+YmqtF96eWPdCDpeKkBLvlWJYsGkxo1fA6hRRArrgeHjhwMEjJBWvEckAAA=="
+ },
+ "booklet-scanning-desk": {
+  "num": 14,
+  "base": "img/14-booklet-scanning-desk",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/14-booklet-scanning-desk.jpg",
+  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASoYAB4APu1gp02ppSMiMAgBMB2JYwC/7BuZgH49XlCIbbySSjzvRNV4cWtpTcXXbcAA/unrYY9odI/v239uQQeD3y58uYYGx+osBwn+MJqQ2nui5lNMJwAxVTY8HWHbC1bO4zyrhs7G5zuwqppsSC8MA82/WfJe7W0c5xjIMPk1rxyUyhz833GjEhl/zpFPmdSGpGoqnSFgOgPsBicujUvr7kZrAki3keynhiTmDyN7MTtrU+sBBSfMvFtzsjYPkj0TLkHunrpyqG4Ojd+buBrsLj/QE27m1MYVvDJgAAA="
+ },
+ "trade-in-boxes-on-counter": {
+  "num": 15,
+  "base": "img/15-trade-in-boxes-on-counter",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/15-trade-in-boxes-on-counter.jpg",
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUDX/wGRno7e4X0wff0gAAP7XST+RyJ7ue1bjylB7C7yPVVsdldM3++NSwdVxxclI9n9/td2Vu7yxsV4c1MFsGzW2UV6kYl2QZcQl5wl2xaKLR+974PCpfyuKJ26AAyYh61ykgzS2TZZB1yOxWJwAAA=="
+ },
+ "sorting-used-discs": {
+  "num": 16,
+  "base": "img/16-sorting-used-discs",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/16-sorting-used-discs.jpg",
+  "lq": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBgCdASoYAB4APu1qq08ppiOiMBgIATAdiWUAriAIAI398Pk1jc8mmtqowNtS/L/hnO89cr9/sMAA/sP+v4GoEGSdnZOaPJc9xEjIYxeGhttlgSrwnc3jo/8MPyVHNCxg09xIfvcLXRzALFznA0+6GeoXOeCohX+Pc2MgF8Hvhvx6ZCehpDscvrtHlGFV+9Pin14UXa0y+OuFsqn2ZpZi1Zh6trqDBVi3TGsqtKP8+BGYStEUdGS2D5krPFDa3fbxBP9vKWlaKsJjPH0d68qPqoKBT+oEAAA="
+ },
+ "monthly-box-wrapped": {
+  "num": 17,
+  "base": "img/17-monthly-box-wrapped",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 89
+  },
+  "jpg": "img/17-monthly-box-wrapped.jpg",
+  "lq": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOggQAr7i4g/ff5XnTMaoAA/LARRExbcESGRg6fC2IEUZCJGptpB3t8v1zxHn6wyHBqlRYYygsYzMU1Xq77k68JetGkUzOLzXoCbi9T5KxcGdep/4t/wBojmHEAAAA="
+ },
+ "handwritten-cards-on-table": {
+  "num": 18,
+  "base": "img/18-handwritten-cards-on-table",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/18-handwritten-cards-on-table.jpg",
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBQCdASoYAB4APulipE2pJaMiMAwBIB0JYwCnFAykD4oIWkJm8eKJltxY8ACaEmLQfYAA/un1lSCtGUsvh79xxaSsajpjgL5JPgWlGRTBVf+vdjBDrDIfzAdfIECxJ/zv38hUulK5nqAOXNIrNoWOrOlkJ501cqwtwa+4q1SCm+v9On6GMjV/geSUqlbbHW1Fqb/ITou4/joFZuCrIAoWVwjsSpA5JAAAAA=="
+ },
+ "thursday-session-crowd": {
+  "num": 19,
+  "base": "img/19-thursday-session-crowd",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/19-thursday-session-crowd.jpg",
+  "lq": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOmUABVJnlHqTHRT94gAP7o8C9O5+ZQOObYiOghuyxVYVAjLcntip2EzvE1LG5FcadOUQnck/DTp8bYswdl8fzZ+9kjUDJrUPRhwQAAAA=="
+ },
+ "small-stage-after-show": {
+  "num": 20,
+  "base": "img/20-small-stage-after-show",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 92
+  },
+  "jpg": "img/20-small-stage-after-show.jpg",
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQBACdASoYAB4APt1ao02opSMiN/qoARAbiWMAAFtq33QVHd1LYrobjgJtTUmRAAD+8p4pYQyQc/y4lYP0FrgKnUDVReK0bNvAIUS9H3aWYcfASuJ0D4T35/JkbQf3cLVeVh4Fax4Db8I2UJ42fYMLSahlTEvvNnRwAAAA"
+ },
+ "session-flamenco-trio-between-racks": {
+  "num": 21,
+  "base": "img/21-session-flamenco-trio-between-racks",
+  "ratio": "2336/1752",
+  "w": [
+   640,
+   1024,
+   1600,
+   2336
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/21-session-flamenco-trio-between-racks.jpg",
+  "lq": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYABIAPu1oqVAppiOiqA1RMB2JYwCuHBGGQPMjlc8TA21+HeULs3N9zOcgAP6EfOp+aZAA6yOvZY9sgujA0n05GlMe91HdSpM9GFldi8qqwZsmGoqE8G66GuNwKllMo3I0lkGNLvDgJKiNPt7piVgQ9WIG9kQgG/WcV6VV2DVt9hknQAA="
+ },
+ "session-ambient-set-low-light": {
+  "num": 22,
+  "base": "img/22-session-ambient-set-low-light",
+  "ratio": "2336/1752",
+  "w": [
+   640,
+   1024,
+   1600,
+   2336
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/22-session-ambient-set-low-light.jpg",
+  "lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoYABIAPu1cqk4ppKQiMBgMATAdiWUAuwARSj/FnYu9q6T2K4jtwMJArPWZnAAA/u8+iibYM8xoHBhlp1ZvbuLGad6ccf584sanHo5huWWejlJqSXfBqCFyKNfWWoWXCn+y85CzOI6vj0PIDOAAAA=="
+ },
+ "session-piano-trio-upright": {
+  "num": 23,
+  "base": "img/23-session-piano-trio-upright",
+  "ratio": "2336/1752",
+  "w": [
+   640,
+   1024,
+   1600,
+   2336
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/23-session-piano-trio-upright.jpg",
+  "lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBACdASoYABIAPu1srVCppaQiqAqpMB2JZQC2yApsHxRu5j0HKjA/fjjAAAD+nwjk0QiCjFCzqz9si6qfqkiNvH1SrNDIQmf11IWLpvBawB/l3BnK/XB5BDb/zYHWRco0VnWRgG990dhviivJMgxeAAA="
+ },
+ "session-listening-club-chairs": {
+  "num": 24,
+  "base": "img/24-session-listening-club-chairs",
+  "ratio": "2336/1752",
+  "w": [
+   640,
+   1024,
+   1600,
+   2336
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/24-session-listening-club-chairs.jpg",
+  "lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBACdASoYABIAPu1kqk+ppSOiMBgIATAdiWUAACES41AIkPLZcldxmh8UQAD+oMwKItzdJF2R+5Vn2KIlk+th5XMgFYgQdfuT9L32yd6OK30USI4i6m+I8ULU/OkfsQbZbnzLfLjUvl7bubuykZgAAAA="
+ },
+ "feature-laia-bench-from-street": {
+  "num": 25,
+  "base": "img/25-feature-laia-bench-from-street",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/25-feature-laia-bench-from-street.jpg",
+  "lq": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQC2yBJeLREuuIerAAD+I+cs4NwzXy8LHvrsZlBmXlN8Ry4V/P8jrA+cmUvo3IGEVuBFWo2iy1139yMZmWn17mvDKlamZI3shQAA"
+ },
+ "hidden-tracks-stack-of-discs": {
+  "num": 26,
+  "base": "img/26-hidden-tracks-stack-of-discs",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/26-hidden-tracks-stack-of-discs.jpg",
+  "lq": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoYAA4APu1kqk4ppaQiMAgBMB2JZQC7AB58O6p5bYn0uWJRMAAA/vK0IpBTbBhKD3IH546F4hG/kyWUwMjCBRwOIv0q1cgBKFedbaM3XLXwJ7EASnmDAAAA"
+ },
+ "obi-strips-fanned-out": {
+  "num": 27,
+  "base": "img/27-obi-strips-fanned-out",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/27-obi-strips-fanned-out.jpg",
+  "lq": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JYwCdABwo3V/RQzfGgUAA/tHW5MnD86FhkgJQV1rRMi6Pl1TEj9fuWtveVfKhONg8RvJmruXifjbwHdjxVwi5eZd6m13mgmzfq8RYqhMbAAAA"
+ },
+ "poble-sec-street-evening": {
+  "num": 28,
+  "base": "img/28-poble-sec-street-evening",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 86
+  },
+  "jpg": "img/28-poble-sec-street-evening.jpg",
+  "lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYAA4APu1iqk4ppaQiMAgBMB2JZQCdABho/jgvYEiQpz1HIAD+6SBvW2dRfD0xbrpp+Fk38UhfXIs/uJ7i44apRyP3c21D2cuRS99jmdVTRxmAAAA="
+ },
+ "cleaning-a-disc-microfibre": {
+  "num": 29,
+  "base": "img/29-cleaning-a-disc-microfibre",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 89
+  },
+  "jpg": "img/29-cleaning-a-disc-microfibre.jpg",
+  "lq": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCdABWkslZ0S4bVaBIAAPukWES4wC2XY6URRiqQkrB5meygyHIobMJQ98azTtyfPAR07KWDRto5OfqS8Y5v6PWP2LocSV8zQOHtwGLj1DTXnxiaIOcmDJq2lmNLCoAAAA=="
+ },
+ "bogatell-beach-dawn": {
+  "num": 30,
+  "base": "img/30-bogatell-beach-dawn",
+  "ratio": "2720/1530",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/30-bogatell-beach-dawn.jpg",
+  "lq": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoYAA4APu1qrU8ppiQiMAgBMB2JYwCdMvIC+yp0z7jwiiuQAPcnDFCAlKwpinYfL82eTw0FpjgmPIm1OVTdVSIyheSpmA4roAA="
+ },
+ "feature-drawers-of-salvaged-parts": {
+  "num": 31,
+  "base": "img/31-feature-drawers-of-salvaged-parts",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/31-feature-drawers-of-salvaged-parts.jpg",
+  "lq": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUBDORH9MjOsPGumZ+0wgAPly7QrUntTA90w6Zx3GVCDNrTMLAMQ3wDDuhVFbTo1zkwVjAfBVwLSmnDL5BZiXjwD03wF4A4fREwtuLDVk3E53i1Rn/rIuwAAA"
+ },
+ "obi-strip-detail-on-spine": {
+  "num": 32,
+  "base": "img/32-obi-strip-detail-on-spine",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/32-obi-strip-detail-on-spine.jpg",
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JYwCdABTr7xvMlf1abijwwAD7blDJ3ZvFS7nWj2Ud9ZoUOWhDicEsuL/LsdbJcuC6DBwbf6rAJwQ149Cs7b7xwjDtboDzcFHyiMJLdhmLWqv7Ze0BbePs8RYz3hQkbstT3IAA"
+ },
+ "montse-jazz-wall-with-ladder": {
+  "num": 33,
+  "base": "img/33-montse-jazz-wall-with-ladder",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 83
+  },
+  "jpg": "img/33-montse-jazz-wall-with-ladder.jpg",
+  "lq": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoYAB4APu1qrlCppaQiqAqpMB2JZQC3uBFB1Wn0wj0PcQ6TnpaKthPKBgyxAXncAAD+43tY3/C6AfLYdBcX4nviHVeOTFMuiYgXWnMXmkIR54EEehUDTsk9sotsHrcAOfSXHmd5lb8GiBadWIIEGUJb6tArwokBKuWvewy+BAA="
+ },
+ "quim-counter-with-ledger": {
+  "num": 34,
+  "base": "img/34-quim-counter-with-ledger",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/34-quim-counter-with-ledger.jpg",
+  "lq": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASoYAB4APu1epk2ppKMiMAgBMB2JYwCsB3rAiwwWknV30WGUYsqjBEsag0MC5g7AAP0lZoPXLzHVYpQlWlx5AjO2oS/VDb0xujGQcEw4Z8s4PT4cNBv45WK+s/7JNWCX/C4BbtYgP8G+J8igh2LOMx4l77yF65W2vq7bMt2NRtNv+7PQZjQg+z4LbRGmE/yGsmQQjGGYWU+qW+ncBhLnNlTbqxk3pFnZfovDEixLE+d1L7eWnoQzS/PGd6H8MAAA"
+ },
+ "laia-soldering-at-bench": {
+  "num": 35,
+  "base": "img/35-laia-soldering-at-bench",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/35-laia-soldering-at-bench.jpg",
+  "lq": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBQCdASoYAB4APu1srVEppiQiqAqpMB2JQBUegiOxM3f1Qgo8m4pBvZSiDDc8BDd8AAD+zrEwVuUSTNKYygl9G9bQjp1uchXHCmQkrXJu7XaaHNlzLKgMaVnnvjdWP/MjVwVb0gOW6iS7s2VdEYQRgWI/COwqcL1nucVHMcSoyMonnJ2u4NL955Ooxt/9NxaC24r+r8BuGhK0NfbqVcu+G34Ko+AA"
+ },
+ "bruno-espresso-machine-morning": {
+  "num": 36,
+  "base": "img/36-bruno-espresso-machine-morning",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 89
+  },
+  "jpg": "img/36-bruno-espresso-machine-morning.jpg",
+  "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoYAB4APu1iqlAppSOisBgIATAdiWMAp0eOxPggh5C7I9r97erARYOtbyPdfgAA/tKXYHtnEQY1IZYe2myitXfqh9EVlDvDuEUevkbBS7UefTuSz0aRtQuv7CuuyNfhgFky39fsXxpPR7RKsKCVaTM/aeuAnKmhhFsSyjZnl9QLCzeeNhZLspnZd5jerDzmdVRVDBPXYc23kh5uxnUJQM4IwAA="
+ },
+ "ines-writing-at-long-table": {
+  "num": 37,
+  "base": "img/37-ines-writing-at-long-table",
+  "ratio": "1817/2272",
+  "w": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/37-ines-writing-at-long-table.jpg",
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADQBQCdASoYAB4APu1mqk2ppaQiMAgBMB2JQBWEJvE/wGKiksoy499klunsULJRN4B1HqHkW8dgAP5spfZCOenXA7Ko/pr0+O1J+jSei7zXeG2tbvPHMBEinmw2TZNAcTbn7qkuyRXWZ7b0L+VQhfF50rrUMEk0E6/YIWgw37eJ1AuwEJcv+bokW4VIiRJbI1+S3a4RpJN52kr1HHeKe+iJVpolUwi5O0EcRtLbTSEP2gQTUAsBa68TcUC2ujH+swnMzAoAAAA="
+ },
+ "share-image": {
+  "num": 38,
+  "base": "img/38-share-image",
+  "ratio": "2400/1260",
+  "w": [],
+  "q": {},
+  "jpg": "img/38-share-image.jpg"
+ },
+ "roser-balcony-guitar-and-laundry": {
+  "num": 39,
+  "base": "img/39-roser-balcony-guitar-and-laundry",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/39-roser-balcony-guitar-and-laundry.jpg",
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgAtzehgU8acCQAAD+x2Hf3MDZWtl5WFc8fwZWCiKswMZRbRbgo0izbNjkY6tV9HFu7kSRAxNO4c0zZlqwuQf/QNdTUGo6WQOp99hC/7FdIbUcEfenH+9c6MV5u7hLueAA"
+ },
+ "nuria-recording-at-the-waterline": {
+  "num": 40,
+  "base": "img/40-nuria-recording-at-the-waterline",
+  "ratio": "2496/1664",
+  "w": [
+   640,
+   1024,
+   1600,
+   2400
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/40-nuria-recording-at-the-waterline.jpg",
+  "lq": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JZQCdACB/SKI0PvAbofiAAP6NOAPu82XlkOZx96oiu/0KqrdwtbKRcGiuaaNZe+yf9IIfYJ/XBvrVdKjEwfKElabRxvJ/A0AAAA=="
+ },
+ "cover-luz-de-carburo": {
+  "num": 41,
+  "base": "img/41-cover-luz-de-carburo",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/41-cover-luz-de-carburo.jpg",
+  "lq": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBQCdASoYABgAPu1eqE4ppKOiMBgMATAdiWUAyRAQ7/6rk3vaE3R10dVdoTXvfEMdOgAA/vQi8kwvEQsdjhlZBP8hyh9dFxogNZMODN3FxvqbSrGTIG/QuOqKRe1yId1KZgfwbDPOdItM17uWZRrvp2vkrVBoAAA="
+ },
+ "cover-rumba-del-parallel": {
+  "num": 42,
+  "base": "img/42-cover-rumba-del-parallel",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/42-cover-rumba-del-parallel.jpg",
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABQBgCdASoYABgAPu1urlIppiQiqAgBMB2JZACdMzQ5j+WYABPRU1a4KQ7U8wbnbUjT7mCkYalCUB+sAADghQ4+GFPOd5nKOFYKi5He3lDOfHlKnNBXgcOUSHE7TVKidJr9l0wO4c91Pna/ENAobdGhnHVcVJTHZY4XR8IE+ARlODkoNYDfSZPBMmQyP1YMYyGV6qNaugt/jpLZfL6csaJ6nCr37NHJEpJYWP+phNNfcg0znIXBFQ748lhI/aB8KgmOWtG7jOrOu4AAAAA="
+ },
+ "cover-solea-para-un-patio-vacio": {
+  "num": 43,
+  "base": "img/43-cover-solea-para-un-patio-vacio",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/43-cover-solea-para-un-patio-vacio.jpg",
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoYABgAPu1ur1IppiQiqAgBMB2JZwDKABEX6O3/0ZR93RmivNzUPnayGoAA/usll11gFu7fmtFTJ8AHzAV1Apb5+4praOSwz8Iplb9I5CDRGJBNwLKWF09ergBBfyJQVsi605jhQfCgtf7PNLAdeNnB2EJzJaxnWJV/z89oykxjeGKPorAAAA=="
+ },
+ "cover-bulerias-en-la-azotea": {
+  "num": 44,
+  "base": "img/44-cover-bulerias-en-la-azotea",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 86
+  },
+  "jpg": "img/44-cover-bulerias-en-la-azotea.jpg",
+  "lq": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYABgAPu1urVKppiQiqAgBMB2JQBdgAiOLPfz53nW3l37p75aabbwG4AD+xyYPkvD6mh3gRyrhkbTXLI3NCew+Z1wSYSqCH8IYSYZCuOOx6UGUWKe0BeG1CMVRL2+ZfWnm8UVw4aQlVnRdxw/sXKK7U6WnoE/lWquIHFJLjfF3YeiSTOgALAXDrvoy78wBDaPKHFv8qomxrQkr4LnRGN5FRV1iX1UwgAA="
+ },
+ "cover-copla-de-madrugada": {
+  "num": 45,
+  "base": "img/45-cover-copla-de-madrugada",
+  "ratio": "778/778",
+  "w": [
+   256,
+   512,
+   778
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/45-cover-copla-de-madrugada.jpg",
+  "lq": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBQCdASoYABgAPu1sqlGppaOiqAqpMB2JQBahJ3AxoZJSH4gDAHP9DNQK/ZSn+T4DmEAA/u6dML6xTQTjsS3TCgUO7s9a2i06U3T2LIGJn1FngBNLT/x0rI1trTDQd09ffR0rQYTAkJ4aMkpGvDMKvWEX56OAtd5NfEJM2zsyGeJZV8OcAAAA"
+ },
+ "cover-nuits-de-saint-jacques": {
+  "num": 46,
+  "base": "img/46-cover-nuits-de-saint-jacques",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/46-cover-nuits-de-saint-jacques.jpg",
+  "lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBQCdASoYABgAPu1kqE2ppaOiMBgMATAdiUATploP3AInuD4uA81zVHU8x/6NZbgsuaIlnrzIAP7ZWfcV7USoUThNH3l1cX+WspsTfBloPfXN4oS8HcgCOg/mPqHTNk2r8o4T3GOfHDENBw+0ekr0cqqkfuVm9HdsBMFBWqukF8XG/KsgK2c/xgVnKsVLIpITDYS17Bg7AAAA"
+ },
+ "cover-calor-de-agosto": {
+  "num": 47,
+  "base": "img/47-cover-calor-de-agosto",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 64,
+   "webp": 83
+  },
+  "jpg": "img/47-cover-calor-de-agosto.jpg",
+  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoYABgAPu1gp02ppSOiMAgBMB2JZgCxHyGDS+4ELG8NAq5/9+fADI5fqzxcAAD+7URYoGgDQqpeABLjlg3pAXQyRWZvDBl92j83mbfEiNevwy2rZuRdqKgIVcp6GEEqua8wC2UVrCasj1O9246ozuCB8a31r1/zITXq+vTF9NXxxqn2jB7mNt2gjBJdrqC3x1976p/AAAA="
+ },
+ "cover-platja-del-bogatell-540": {
+  "num": 48,
+  "base": "img/48-cover-platja-del-bogatell-540",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/48-cover-platja-del-bogatell-540.jpg",
+  "lq": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQBACdASoYABgAPtFWoU2oJSMiN+gBABoJZwC9WDJQmIcKHUZqCg1lc0RSeEMJgAD+83RP5dgP05U3duHoxhwayAPeAJ9HDQ71q9JCnOR+qjjO2dlpgAAA"
+ },
+ "cover-spiaggia-elettrica": {
+  "num": 49,
+  "base": "img/49-cover-spiaggia-elettrica",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/49-cover-spiaggia-elettrica.jpg",
+  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACwBQCdASoYABgAPu1oqU+ppiOiKA1RMB2JQBYj4Tg1Ba1yRLx7T/JR7OjWvNlu7OqYhdyqCoAA/vDUtiCqh25NXYSR8bF9m6Lo3GWjdiNdEhjvr3tDtacQq13iJhHpVU1PIk3ygBRKrjhfaT/QDY+on6HGOJl4I3Jta76iPILIgkDbYlSjmE4M8QgpgnKK6K5AJAxWz//RIx2QAAA="
+ },
+ "cover-sargantana": {
+  "num": 50,
+  "base": "img/50-cover-sargantana",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 60,
+   "webp": 74
+  },
+  "jpg": "img/50-cover-sargantana.jpg",
+  "lq": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoYABgAPu1wsFKppiSjqAgBMB2JZQAAPaq+AAD+6NwsF/SXS3LsDnDrnUr0wAAA"
+ },
+ "cover-tarde-larga-en-formentera": {
+  "num": 51,
+  "base": "img/51-cover-tarde-larga-en-formentera",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 83
+  },
+  "jpg": "img/51-cover-tarde-larga-en-formentera.jpg",
+  "lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBQCdASoYABgAPt1WpU2opKOiN/qoARAbiUAU4oQ7lnCmov9clVLaaj3e8WQDHffTUAD+WP582z6JeuTmF7JxCktMp17LWkQYZ1poK9ZOjXeILgLUBbJoXenf8cwiIiHocyiG4wA/sejORo5CR0bkX9fUy3QYhLOZ6unkDYDcwaAA"
+ },
+ "cover-aire-acondicionado": {
+  "num": 52,
+  "base": "img/52-cover-aire-acondicionado",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/52-cover-aire-acondicionado.jpg",
+  "lq": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoYABgAPu1kq06ppaQiKA1RMB2JZwDAKA9kJohsDneNoIHq5TDZHp3eonIn4AAA9XpFY7/tWrbIMSKqkBVYQv0vjs++a6T17VQDH3+6ifzREGpQYfzi76TpZr5iOrJE5pRXLlWWIk9nPRnk/M6jloE1BLHKNrtGfcPcqmze1dt6r1Zj3kQX0e4AAAA="
+ },
+ "cover-night-ferry-to-palma": {
+  "num": 53,
+  "base": "img/53-cover-night-ferry-to-palma",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/53-cover-night-ferry-to-palma.jpg",
+  "lq": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoYABgAPu1wsFIppiSiqAgBMB2JZwC/7A3y49l8Dl/BEYr/HAYjdup+voQEAAD+ugUICeaGofeixsgVWffKLbL6PuGUoc40agxgYhhW8Xb/JY4eX5frnV6KxqptveTAxu4j73VedZozsjavrwmp+YUWn4YY6+2P8bbv/esTRw/bYb8AAAA="
+ },
+ "cover-slow-tiles": {
+  "num": 54,
+  "base": "img/54-cover-slow-tiles",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/54-cover-slow-tiles.jpg",
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBgCdASoYABgAPu1wsFIppiSiqAgBMB2JZwDDx1/trM8GZZQOuKP096GmltV02A/pbtVoyyQdNMWTLIAA/mHPMlJkkccgm+U1szvhsskF+COKW1IzvRniL+CXoa0ARPsioCgF0NXYU0MX5DvjJMHsKbDN0V5woHIH0w2ipL2dUGf4YCHvIo3sjCdSAR3mb4SdI4BfcUvTKhSNI71Nw72G4Wwqmwa+GWhfACOwMGbR7u2FahyAOB3g5ve1+tMTlVL/cLMQtPDGYKsQAAA="
+ },
+ "cover-le-bleu-de-minuit": {
+  "num": 55,
+  "base": "img/55-cover-le-bleu-de-minuit",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/55-cover-le-bleu-de-minuit.jpg",
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADwBQCdASoYABgAPu1ur1IppiQiqAgBMB2JYwCxHwoONpAAmEHxWL4demJWU0zCDNWMWMYAhCPjEAD+a0zqkayfuCrkQbPkRqnCr3rpipRzi7bMIz2eoZs7nTI0NNzazTqDKLWCRAsZl/lu6gvEsbj1l+Ta5klpr6nHtJEfR3OeQVIHbgTuGDnbXiC8/iyDkIoY8w5GHKfeDGs7eM77qHsD+q7GL8sCVQdTmBcnMLnB58g20UNTJ7u3cdnbgFyfcRzkJFuRN6tVlRKK6pgAAA=="
+ },
+ "cover-carrer-blai-3am": {
+  "num": 56,
+  "base": "img/56-cover-carrer-blai-3am",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/56-cover-carrer-blai-3am.jpg",
+  "lq": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoYABgAPu1qrFEppaQiqAqpMB2JYwDKAA9P2hGAAigRJAgL8cJdT11xSRAGHgAA/uv7gOei9Vve/alMj8gSPOV9NkQ7Yql4UEKQ3Q25TQinlKjIog3lENFpQSeFB1hXbsleK0SFf9785YLMrxV0sRJHaEuTc0Wak8eSkECfkat4bTdiU4Lo0+0U6tZVNGCXXjwAAA=="
+ },
+ "cover-psalms-for-low-brass": {
+  "num": 57,
+  "base": "img/57-cover-psalms-for-low-brass",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 89
+  },
+  "jpg": "img/57-cover-psalms-for-low-brass.jpg",
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBQCdASoYABgAPu1urlKppiQiqAgBMB2JQBUegUtVXyyiB+8YVl2l9e5IMuoi7kAAAP5g9Y1JDOCkFIvsiFbQEebP9beyiC8Tlez6C0wiKjDenFAr/aaVO5ZGM2XZV6vRXchZcE2sIOXbmK/vH/6YIQqyRKYD+ZHE1gtZg+PQ5huQDpE5r8XU0Yfaye54frPH2vSlVk/9y8Ap2TD2oW9TAe59aPii1BHrMnkIVWsSw3SUgema0oWQPK+JF9OAAAA="
+ },
+ "cover-second-set-unreleased": {
+  "num": 58,
+  "base": "img/58-cover-second-set-unreleased",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 92
+  },
+  "jpg": "img/58-cover-second-set-unreleased.jpg",
+  "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBQCdASoYABgAPuFUpU2opCOiN/qoARAcCWIAnTMhg0KqoLnI21POi+kq/P16nTgQYAAA/g07WdCEp1Z37hA4ex4L5VG9QBt87ntxhr4RcxLeGD9sFyfgmtGvniXJDPKr9tFcTe5/WpCSCGhw9xwfdcO/A5GlpN5cElUoKAAAAA=="
+ },
+ "cover-midnight-expressway": {
+  "num": 59,
+  "base": "img/59-cover-midnight-expressway",
+  "ratio": "774/774",
+  "w": [
+   256,
+   512,
+   774
+  ],
+  "q": {
+   "avif": 64,
+   "webp": 83
+  },
+  "jpg": "img/59-cover-midnight-expressway.jpg",
+  "lq": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBQCdASoYABgAPu1qqVAppiOiqA1RMB2JQBOmYdA1pWE+jNBJ9E6vPX3z/gh1pw+Ytj4AAP7c9D0Sh1SYHGEB2znWS7ssBsUtK+Z6K3RZePEQIKey0fLXnfvfcPnmS/2XRMcvbWLKfQ9SheVw17ZFSk4/v+v7zTMZCDyg4qNj4G4CoR/5vjzAFKBbqJbJS50KnIy6AAA="
+ },
+ "cover-sea-breeze-telephone": {
+  "num": 60,
+  "base": "img/60-cover-sea-breeze-telephone",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/60-cover-sea-breeze-telephone.jpg",
+  "lq": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoYABgAPt1apU2opSOiN/qoARAbiUAToAQ8AizYHVARXNUCBctLH1gcAAD+tp+rFD7E5fUSUd3VOB3jiK/0t8Oju8M1BPr2Mv54sU59aJWaErgraebAZp2sovNYh6pJylyZifl833CbKiQ36d0Iw1hOQnugfYBDrprGPtyXqysgmEkAAAA="
+ },
+ "cover-pool-side-memory": {
+  "num": 61,
+  "base": "img/61-cover-pool-side-memory",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/61-cover-pool-side-memory.jpg",
+  "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoYABgAPu1gq1AppKOisBgIATAdiWYAsR6AAcUHdfn3qdLggtDbpvmxOoL1W8wAAP6PbhlTo7lDbA7+ckyV7cPKuop8gldBTQOVNIlQrliFUOMVESiAFxw2YS8wleAKaUBXaoMrL4OPHvVE6roSsriXjgqWopgv6jy1QNA+PJIIqyaZZkMyUh0b92Lw47T94vg5/svIcNptR7S8LgAAAA=="
+ },
+ "cover-neon-typhoon": {
+  "num": 62,
+  "base": "img/62-cover-neon-typhoon",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 80
+  },
+  "jpg": "img/62-cover-neon-typhoon.jpg",
+  "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBQCdASoYABgAPu1urlIppiQiqAgBMB2JYwCnFA9jSKtSVq8L48r0aVD8/S49ATX+AMAA/uxI4hGQ6Q4UePl/zxVGC8K73/pxlAzwTWNRV5CO5qjG6AjiQHy2a06hS4dpoAFkOUtVm7Bc+39BI5xnLQHSYumJiyU7WtzuMk2iLCEC3O7NllKt+6iNUFk32pK0RVCl2bD1xOuI2Kc8ZonN/wgAAA=="
+ },
+ "cover-natsu-no-tegami": {
+  "num": 63,
+  "base": "img/63-cover-natsu-no-tegami",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 86
+  },
+  "jpg": "img/63-cover-natsu-no-tegami.jpg",
+  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACwBQCdASoYABgAPu1krE+ppSQiMBgIATAdiUATpmMAL/p5QyrVcYMSTGgtsSIXhD5vzOPsUwAA/rLH9A5+wif794u++gbZOCspumfeLb1HLm5Ve6ZclSLlpt+0KXLLmd1bkYYYbCRbuMkfRNKN++n1KY7oyJHx3oQF4qXAowA05cKTk+/dXYPnVWXMOKhz80hylq0rR27Rq8Fs7AA="
+ },
+ "cover-kanransha-radio": {
+  "num": 64,
+  "base": "img/64-cover-kanransha-radio",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 52,
+   "webp": 74
+  },
+  "jpg": "img/64-cover-kanransha-radio.jpg",
+  "lq": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoYABgAPu1wsFKppiSiqAgBMB2JQBOmYwA4nM85q1BFNl5vUQ50rh2OwAD+6qajDPDQvFbZ12pobY6RpylvNerhjhVI8o3UMBekrI+Uyqy4GM1G5hbqOfw5NLvK4i18KGJX3hGcmrxtq5dgaiDl/6HyHsfCUJPGypemC0dIlmR9JQ/LZbkNQ8Bb6FE+OAhlCMbyITwUz0dHJjxErxC0oVsPktKO/XNLZmJuNE0UeAAAAA=="
+ },
+ "cover-montserrat-vespers": {
+  "num": 65,
+  "base": "img/65-cover-montserrat-vespers",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/65-cover-montserrat-vespers.jpg",
+  "lq": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYABgAPt1apU2opSOiN/qoARAbiWUAygAd+oKQI92q+aE23wegAPm3UGYIwC0J2pEei9VMRUuorDIIKHSqUGWQjyFQFGmANJchmGdH9B6uS4o827OOiquJSF8HTyIQc+TwIAAA"
+ },
+ "cover-sonatas-for-a-small-room": {
+  "num": 66,
+  "base": "img/66-cover-sonatas-for-a-small-room",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/66-cover-sonatas-for-a-small-room.jpg",
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoYABgAPu1oqk+ppiOiKA1RMB2JZQC7AAyBmYCTJcWVl9eEHYEoJaV1GY3AAP7jX9sDx63VPq/8TzLRZUZbJETJ6D4uV+Wc5RDEIT653jj5zEMNnRhYkHCefcXtvW+ef1Mni3hyMLWx7QvaPw1+h/yZ70EyxtJVDsMMHk+iJ/37AeG4VgAAAA=="
+ },
+ "cover-goldberg-in-gracia": {
+  "num": 67,
+  "base": "img/67-cover-goldberg-in-gracia",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 72,
+   "webp": 89
+  },
+  "jpg": "img/67-cover-goldberg-in-gracia.jpg",
+  "lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBQCdASoYABgAPu1oqk+ppiOiKA1RMB2JZQCdABEdkfmdm7ppT/mwbVKfwHWbEWHqO389eAAA/hEVDJVw9pbZoy8snz3Fi6Y0WWiF+al33TljCxXKOG2yeceK00EUo7Mm+0vqktaspvmFd/l7yghl/quwYh36cefhRhxzDSzPuhy0hhrVNBmGeahcK9UHg524k1AA"
+ },
+ "cover-cant-dels-ocells-variations": {
+  "num": 68,
+  "base": "img/68-cover-cant-dels-ocells-variations",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 80,
+   "webp": 89
+  },
+  "jpg": "img/68-cover-cant-dels-ocells-variations.jpg",
+  "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwBACdASoYABgAPu1mq08ppaOiKA1RMB2JZwDO7BEc3n/mSW+gc6F1cjX+jwAAAP7oZtwv8fgcmE4b2Kou6UoikbuAfQcm4/U5Dvp+prTmQTeIBzf44DXO1Cl9d1b8plZPXxUNMFasJfUTTdPTQZL+Qst3KuwwrgttStgdGpgAAA=="
+ },
+ "cover-madrigali-per-la-notte": {
+  "num": 69,
+  "base": "img/69-cover-madrigali-per-la-notte",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 68,
+   "webp": 86
+  },
+  "jpg": "img/69-cover-madrigali-per-la-notte.jpg",
+  "lq": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBQCdASoYABgAPuVgpk2pJaOiN/VYASAciUAYOeWAbv9hOfeRLhSzVN9G+XkuBZe5gAAA/vd4BPlVZuURCyIp1Y/01W2RIuyTB8qV5ZflsuaI+Z3Fm2ylNoQdfeagTwQndOmjVYaVpCUQ82HnseExCJfSfDfTzaP8bHql0KZUbBgiI/gAAA=="
+ },
+ "cover-melodies-du-soir": {
+  "num": 70,
+  "base": "img/70-cover-melodies-du-soir",
+  "ratio": "1024/1024",
+  "w": [
+   256,
+   512,
+   1024
+  ],
+  "q": {
+   "avif": 76,
+   "webp": 92
+  },
+  "jpg": "img/70-cover-melodies-du-soir.jpg",
+  "lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoYABgAPu1kqk4ppaQiMAgBMB2JYwC+SB5xLAMI1JRtiZSNuf2pvhLWAAD+6TpWKLGcZwfah/Rz80pVkFSjMvH69FIBVYogT804CXJhg83OBnXW/m3B5uSwfU+wcGemsGiW8GOwVTIP/LJMmJXGbRfFRNvUyDehgDLlljlHNAENII0ibPKACouoCA6peAAA"
+ }
+}

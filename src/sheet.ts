@@ -1,6 +1,8 @@
 import { gsap, ScrollTrigger, env, lenis as pageLenis, splitHeads, reveals, parallax, announce } from './core';
 import { collections, albums, albumBy, services, articles, personBy, type Album } from './data';
 import { ph, jewel, icon, euro, roll, esc } from './ui';
+import { loadAhead } from './ahead';
+import { SHEET_SIZES, SPLIT_SIZES, FIGURE_SIZES, STORY_SIZES } from './sizes';
 import { albumCard } from './render';
 import { tiltCases } from './home';
 
@@ -34,7 +36,7 @@ function collectionPage(slug: string) {
   return {
     title: c.name,
     html: `${bar([['Collections', '#/'], [c.name]])}
-    <header class="sheet-hero" data-hero>${ph(c.img, c.tone, '16/9', { over: true, alt: c.sub })}
+    <header class="sheet-hero" data-hero>${ph(c.img, c.tone, '16/9', { over: true, sizes: SHEET_SIZES, alt: c.sub })}
       <div class="in"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.sub)}. ${esc(c.lead)}</p></div>
     </header>
     <div class="sheet-body wrap"><div class="grid">
@@ -102,7 +104,7 @@ function servicePage(slug: string) {
   return {
     title: s.name,
     html: `${bar([['The house', '#/'], [s.name]])}
-    <header class="sheet-hero" data-hero>${ph(s.img, s.tone, '16/9', { over: true, alt: s.en })}
+    <header class="sheet-hero" data-hero>${ph(s.img, s.tone, '16/9', { over: true, sizes: SHEET_SIZES, alt: s.en })}
       <div class="in"><h1>${esc(s.name)}</h1><p class="sub">${esc(s.en)}. ${esc(s.price)}</p></div>
     </header>
     <div class="sheet-body wrap"><div class="grid">
@@ -112,7 +114,7 @@ function servicePage(slug: string) {
     <ol class="steps" data-r="up" style="margin-top:clamp(56px,9vh,100px)">${s.steps.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
     </div>
     <section class="wrap" style="padding-bottom:clamp(64px,10vh,120px)"><div class="sheet-split">
-      <div class="a" data-r="clipUp">${ph(s.img2, s.tone, '4/5', { over: true, alt: s.en })}</div>
+      <div class="a" data-r="clipUp">${ph(s.img2, s.tone, '4/5', { over: true, sizes: SPLIT_SIZES, alt: s.en })}</div>
       <div class="b">${s.form ? formFor(s.form) : `<div class="form-card"><h3 class="h3">Next sessions</h3><p>See the Thursday line-up on the main page and reserve at the counter or on ${'+34 934 41 72 08'}.</p><a class="btn" href="#" data-close data-goto="sesiones" style="justify-self:start">${roll('See the line-up')}</a></div>`}
         <h3 class="h3" style="margin:48px 0 16px">Also in the house</h3>
         <ul class="facts">${others.map((o) => `<div><a class="link-u" href="#/casa/${o.slug}">${esc(o.name)}</a><span class="muted">${esc(o.en)}</span></div>`).join('')}</ul>
@@ -130,7 +132,7 @@ function articlePage(slug: string) {
   const body = a.body.map((b) => {
     if (typeof b === 'string') { const cls = first ? 'first' : ''; first = false; return `<p class="${cls}" data-r="up">${esc(b)}</p>`; }
     if ('quote' in b) return `<blockquote data-r="up"><p style="font:inherit;margin:0">“${esc(b.quote)}”</p><cite>${esc(b.who)}</cite></blockquote>`;
-    return `<figure data-r="clipUp">${ph(b.img, b.tone, b.ratio, { over: true, alt: b.cap })}<figcaption>${esc(b.cap)}</figcaption></figure>`;
+    return `<figure data-r="clipUp">${ph(b.img, b.tone, b.ratio, { over: true, sizes: FIGURE_SIZES, alt: b.cap })}<figcaption>${esc(b.cap)}</figcaption></figure>`;
   }).join('');
   return {
     title: a.title,
@@ -138,7 +140,7 @@ function articlePage(slug: string) {
     <article class="article wrap">
       <header class="article-head"><h1 data-split>${esc(a.title)}</h1><p class="dek" data-r="up">${esc(a.dek)}</p>
         <div class="meta mono" data-r="up"><span>Pista Oculta, ${esc(a.kind)}</span><span>By ${esc(a.by)}</span><span>${a.date}</span><span>${a.read} read</span></div></header>
-      <div class="article-hero" data-r="clipUp">${ph(a.img, a.tone, '16/9', { over: true, alt: a.title })}</div>
+      <div class="article-hero" data-r="clipUp">${ph(a.img, a.tone, '16/9', { over: true, sizes: STORY_SIZES, alt: a.title })}</div>
       <div class="article-body">${body}</div>
       <a class="next-story" href="#/revista/${next.slug}" data-hold><p class="h3">Next story: ${esc(next.title)}</p><span class="fillbar"></span></a>
     </article>`,
@@ -164,6 +166,7 @@ export function rememberOrigin(el: HTMLElement) {
 
 function mountPage() {
   const root = content();
+  loadAhead(root);
   ctx?.revert();
   ctx = gsap.context(() => {
     splitHeads(root, scroller());

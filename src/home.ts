@@ -1,6 +1,7 @@
 import { gsap, ScrollTrigger, SplitText, Flip, env, lenis } from './core';
 import { shop } from './data';
 import images from 'virtual:images';
+import { bestUrl } from './ahead';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
@@ -333,8 +334,7 @@ export function chrome() {
   // footer: the wordmark is filled with the hero photo when it exists
   const fill = $('#foot-fill');
   fitWord(fill, $('#foot-word'));
-  const src = images['shop-interior-at-dusk'];
-  if (src) fill.style.backgroundImage = `url(${src})`;
+  if (images['shop-interior-at-dusk']) bestUrl('shop-interior-at-dusk', 1600).then((u) => { fill.style.backgroundImage = `url(${u})`; });
   else fill.style.setProperty('--fw', 'var(--accent)');
   if (!env.reduced) {
     gsap.from(fill, { yPercent: 100, duration: 1.4, ease: 'settle', scrollTrigger: { trigger: '#foot', start: 'top 60%', toggleActions: 'play none none reverse' } });
