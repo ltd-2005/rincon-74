@@ -1,16 +1,6 @@
 import { numbersSec } from './charts';
-import { shop, collections, albums, albumBy, heroCases, arrivals, alsoRacked, services, sessions, people, articles, nav } from './data';
+import { shop, collections, albums, albumBy, arrivals, alsoRacked, services, sessions, people, articles, nav } from './data';
 import { ph, jewel, icon, brandMark, euro, roll, splitChars, esc } from './ui';
-
-const heroPos = [
-  { x: 5, y: 13, s: 12.5, rz: -11, front: false, mob: false },
-  { x: 72, y: 10, s: 14.5, rz: 9, front: false, mob: true },
-  { x: 15, y: 47, s: 16.5, rz: 7, front: true, mob: true },
-  { x: 50, y: 22, s: 20, rz: -5, front: false, mob: true },
-  { x: 79, y: 50, s: 14, rz: -13, front: true, mob: true },
-  { x: 37, y: 66, s: 10.5, rz: 14, front: false, mob: false },
-  { x: 60, y: 57, s: 12, rz: -4, front: true, mob: false },
-];
 
 export function header() {
   return `
@@ -32,25 +22,14 @@ export function header() {
 }
 
 export function hero() {
-  const cases = heroCases.map((slug, i) => {
-    const p = heroPos[i];
-    const a = albumBy(slug);
-    return `<div class="hc${p.mob ? '' : ' nomob'}" data-i="${i}" data-depth="${(0.35 + i * 0.11).toFixed(2)}" data-rz="${p.rz}" data-front="${p.front}" style="--x:${p.x}%;--y:${p.y}%;--sz:clamp(${Math.round(p.s * 8.4)}px, ${p.s}vw, ${Math.round(p.s * 22)}px)">
-      <button type="button" data-open="disco/${a.slug}" aria-label="${esc(a.title)} by ${esc(a.artist)}, open album">${jewel(a, { back: false })}</button>
-    </div>`;
-  });
-  const back = cases.filter((_, i) => !heroPos[i].front).join('');
-  const front = cases.filter((_, i) => heroPos[i].front).join('');
   return `
   <section class="hero" id="top" aria-label="Rincón 74">
     <div class="hero-bg" id="hero-bg">${ph('shop-interior-at-dusk', '#4a3a3c', '16/9', { over: true, eager: true, alt: 'Inside Rincón 74 at dusk, racks of CDs under warm lamps' })}</div>
     <div class="hero-light" id="hero-light"></div>
     <div class="hero-stage" id="hero-stage">
-      <div class="hero-cases back">${back}</div>
       <div class="hero-word" id="hero-word">
         <h1 aria-label="Rincón 74">${splitChars('Rincón 74')}</h1>
       </div>
-      <div class="hero-cases front">${front}</div>
     </div>
     <div class="hero-foot">
       <div>

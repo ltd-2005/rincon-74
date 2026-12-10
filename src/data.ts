@@ -198,8 +198,6 @@ export const albums: Album[] = [
 
 export const albumBy = (slug: string) => albums.find((a) => a.slug === slug)!;
 
-// The cases floating in the hero, in depth order (back to front).
-export const heroCases = ['slow-tiles', 'calor-de-agosto', 'luz-de-carburo', 'midnight-expressway', 'montserrat-vespers', 'sea-breeze-telephone', 'carrer-blai-3am'];
 
 // New arrivals for the shop grid.
 export const arrivals = ['bulerias-en-la-azotea', 'platja-del-bogatell-540', 'pool-side-memory', 'carrer-blai-3am', 'goldberg-in-gracia', 'rumba-del-parallel', 'neon-typhoon', 'psalms-for-low-brass', 'melodies-du-soir', 'sargantana'];

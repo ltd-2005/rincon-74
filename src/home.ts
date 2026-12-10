@@ -28,17 +28,16 @@ export function fitWord(el: HTMLElement, box: HTMLElement, share = 1) {
 }
 
 /* ---------------- Hero ---------------- */
+// The floating records are drawn by three.js (hero3d.ts), loaded after first paint.
+const heroShared = { introAt: -1 };
+
 export function heroIntro() {
   const chars = $$('.hero-word h1 .ch');
-  const cases = $$('.hc');
   const tl = gsap.timeline();
-  if (env.reduced) { gsap.set(['.hero-word', '.hero-foot', ...cases], { opacity: 1 }); return tl; }
+  if (env.reduced) { gsap.set(['.hero-word', '.hero-foot'], { opacity: 1 }); heroShared.introAt = 0; return tl; }
   tl.from('#hero-bg', { scale: 1.18, duration: 2.2, ease: 'settle' }, 0)
     .from(chars, { yPercent: 115, rotate: 8, transformOrigin: '0 100%', duration: 1.3, ease: 'settle', stagger: 0.055 }, 0.1)
-    .from(cases, {
-      y: () => innerHeight * 0.9, rotate: () => gsap.utils.random(-40, 40), opacity: 0,
-      duration: 1.6, ease: 'back.out(1.1)', stagger: { each: 0.08, from: 'random' },
-    }, 0.25)
+    .call(() => { heroShared.introAt = performance.now() / 1000; }, [], 0.25)
     .from('.hero-foot > *', { y: 30, opacity: 0, duration: 1.1, ease: 'settle', stagger: 0.1 }, 0.7);
   return tl;
 }
@@ -46,7 +45,6 @@ export function heroIntro() {
 export function hero() {
   const hero = $('.hero');
   const word = $('#hero-word');
-  const cases = $$('.hc');
   const chars = $$('.hero-word h1 .ch');
 
   fitWord(word.querySelector('h1')!, word, innerWidth < 768 ? 1 : 0.94);
@@ -54,42 +52,21 @@ export function hero() {
   // live open status
   $$('[data-status]').forEach((el) => (el.textContent = openStatus().label));
 
+  import('./hero3d')
+    .then((m) => m.mountHeroGL(hero, $('#hero-stage'), heroShared))
+    .catch((err) => console.warn('Hero 3D unavailable', err));
+
   if (env.reduced) return;
 
-  // idle float on each case
-  cases.forEach((c, i) => {
-    const inner = c.querySelector('.case')!;
-    gsap.to(inner, { y: gsap.utils.random(-14, 14), rotate: gsap.utils.random(-3, 3), duration: gsap.utils.random(3.2, 5), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.3 });
-  });
-
-  // scroll: cases scatter upward at their own depth, word sinks, photo grows
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 0px)', () => {
-    const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
-    cases.forEach((c) => {
-      const d = parseFloat(c.dataset.depth!);
-      const front = c.dataset.front === 'true';
-      gsap.to(c, { yPercent: -(front ? 220 : 120) * d, xPercent: (parseFloat(c.style.getPropertyValue('--x')) - 45) * d * 0.9, rotate: parseFloat(c.dataset.rz!) * 3.2, ease: 'none', scrollTrigger: st });
-    });
-    gsap.to(word, { yPercent: 40, scale: 0.9, opacity: 0.25, ease: 'none', scrollTrigger: st });
-    gsap.to('#hero-bg', { yPercent: 12, scale: 1.12, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero-foot', { y: -60, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '40% top' } });
-  });
+  // scroll: word sinks, photo grows (the records drift away in hero3d.ts)
+  const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
+  gsap.to(word, { yPercent: 40, scale: 0.9, opacity: 0.25, ease: 'none', scrollTrigger: st });
+  gsap.to('#hero-bg', { yPercent: 12, scale: 1.12, ease: 'none', scrollTrigger: st });
+  gsap.to('.hero-foot', { y: -60, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '40% top' } });
 
   if (!env.fine) return;
 
-  // pointer: cases lean and drift by depth, light follows, photo drifts against
-  const qs = cases.map((c) => {
-    const b = c.querySelector('button')!;
-    return {
-      d: parseFloat(c.dataset.depth!), el: c,
-      x: gsap.quickTo(b, 'x', { duration: 1.1, ease: 'power3.out' }),
-      y: gsap.quickTo(b, 'y', { duration: 1.1, ease: 'power3.out' }),
-      rx: gsap.quickTo(b, 'rotationX', { duration: 1.2, ease: 'power3.out' }),
-      ry: gsap.quickTo(b, 'rotationY', { duration: 1.2, ease: 'power3.out' }),
-      glare: c.querySelector<HTMLElement>('.glare')!,
-    };
-  });
+  // pointer: warm light follows, photo drifts against, letters duck away from the hand
   const bx = gsap.quickTo('#hero-bg', 'x', { duration: 1.6, ease: 'power3.out' });
   const by = gsap.quickTo('#hero-bg', 'y', { duration: 1.6, ease: 'power3.out' });
   const lx = gsap.quickTo('#hero-light', 'x', { duration: 0.9, ease: 'power3.out' });
@@ -107,29 +84,15 @@ export function hero() {
   hero.addEventListener('pointermove', (e) => {
     if (!inHero) return;
     const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-    qs.forEach((q) => {
-      q.x(nx * 90 * q.d); q.y(ny * 60 * q.d);
-      q.ry(nx * 34); q.rx(-ny * 26);
-      q.glare.style.setProperty('--gx', `${50 + nx * 80}%`);
-    });
     bx(-nx * 36); by(-ny * 24);
     lx(e.clientX); ly(e.clientY);
-    // letters duck away from the hand
     charQ.forEach((c) => {
       const dx = e.clientX - c.cx, dy = e.clientY + scrollY - c.cy;
-      const dist = Math.hypot(dx, dy);
-      const f = Math.max(0, 1 - dist / 380);
-      c.y(-f * 46 * Math.sign(dy || 1) * -1); c.r(f * 7 * Math.sign(dx || 1) * -1);
+      const f = Math.max(0, 1 - Math.hypot(dx, dy) / 380);
+      c.y(f * 46 * Math.sign(dy || 1)); c.r(-f * 7 * Math.sign(dx || 1));
     });
-  });
-  hero.addEventListener('pointerleave', () => { qs.forEach((q) => { q.x(0); q.y(0); q.rx(0); q.ry(0); }); charQ.forEach((c) => { c.y(0); c.r(0); }); });
-
-  // hovering a case lifts it and turns it to face you
-  cases.forEach((c) => {
-    const b = c.querySelector('button')!;
-    b.addEventListener('pointerenter', () => gsap.to(c.querySelector('.case'), { scale: 1.08, duration: 0.6, ease: 'settle', overwrite: 'auto' }));
-    b.addEventListener('pointerleave', () => gsap.to(c.querySelector('.case'), { scale: 1, duration: 0.8, ease: 'settle', overwrite: 'auto' }));
-  });
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => charQ.forEach((c) => { c.y(0); c.r(0); }));
 }
 
 /* ---------------- Manifesto: words light up with scroll ---------------- */
