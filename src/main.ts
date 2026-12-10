@@ -1,3 +1,4 @@
+import { customScrollbar } from './scrollbar';
 import { numbers } from './charts';
 import './styles.css';
 import { gsap, ScrollTrigger, env, startLenis, lenis, lockScroll, unlockScroll, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
@@ -19,6 +20,7 @@ if (saved) root.dataset.theme = saved;
 
 document.getElementById('app')!.innerHTML = page();
 startLenis();
+customScrollbar();
 
 /* ---------------- Grain, baked once ---------------- */
 (() => {
