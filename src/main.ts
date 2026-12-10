@@ -4,6 +4,7 @@ import './styles.css';
 import { gsap, ScrollTrigger, env, startLenis, lenis, lockScroll, unlockScroll, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
 import { page } from './render';
 import * as home from './home';
+import * as fx from './fx';
 import { initSheet, trap } from './sheet';
 import { albumBy } from './data';
 import { ph, icon, euro, coverKey, esc } from './ui';
@@ -196,6 +197,13 @@ function mountHome() {
   home.sessions();
   home.visit();
   home.chrome();
+  fx.moons(main);
+  fx.halftoneIn(main);
+  fx.cursorDepth();
+  fx.peopleDepth();
+  fx.heroStretch();
+  fx.headingLean();
+  fx.footHalftone();
   initSheet((id) => goto(id));
   // records floating around the rest of the page load once the page is idle
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
