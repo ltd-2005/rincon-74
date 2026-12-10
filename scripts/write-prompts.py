@@ -350,7 +350,7 @@ for i, (key, title, used, ratio, size, crops, subject, comp, light, col, people)
     out += ["", f"### {i}. {key}", f"{title}. Used on: {used}. Generate at {ratio} ({size}). Midjourney: add `--ar {ratio.replace('1.91:1', '191:100')} --style raw`.", "", "```text", prompt, "```"]
 
 out += ["", "---", "", "## Part 2: album covers", "",
-        f"{NC} covers for the fictional albums sold on the site. They span 1980 to 2023 and six languages, and each asks for the design language of its own year and country, so they look like they came from different labels and decades rather than one generator.",
+        f"{NC} covers for the fictional albums sold on the site. They span 1980 to 2023 and six languages, and each mixes the design language of its own year and country with one signature effect of its own (neon, foil, embroidery, light painting, double exposure, cyanotype, glitch, collage and more), with the lettering made as part of the artwork rather than typed over it, so they look like they came from different labels and decades rather than one generator.",
         "",
         "| No. | File name | Album | Year | Language |",
         "| --- | --- | --- | --- | --- |"]
