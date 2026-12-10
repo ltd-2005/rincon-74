@@ -5,12 +5,9 @@
  * Hovering a case lifts it 15% and slides its disc out of the top.
  */
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import images from 'virtual:images';
 import { gsap, ScrollTrigger, env } from './core';
-import { albumBy, type Album } from './data';
-
-type Kind = 'case' | 'cd' | 'vinyl';
+import { albumBy } from './data';
+import { CASE_H, fontsReady, litScene, makeKit, makeRenderer, onTexture, type Kind } from './records3d';
 interface Spec {
   kind: Kind; slug: string;
   x: number; y: number; z: number; // x, y: share of the hero (0..1), z: depth in world units (camera at 10)
@@ -39,108 +36,6 @@ const specs: Spec[] = [
 export interface HeroShared { introAt: number }
 
 const FOV = 30, CAM_Z = 10;
-const CASE_W = 1.42, CASE_H = 1.25;
-
-/* ---------------- Canvas textures ---------------- */
-let texLoaded = () => {};
-const fontFace = '"Anybody Variable", "Arial Narrow", sans-serif';
-const bodyFace = '"Hanken Grotesk Variable", "Helvetica Neue", sans-serif';
-
-function canvas(n: number) {
-  const c = document.createElement('canvas');
-  c.width = c.height = n;
-  return [c, c.getContext('2d')!] as const;
-}
-
-function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
-  const words = text.split(' ');
-  const lines: string[] = [];
-  let line = '';
-  for (const w of words) {
-    const t = line ? `${line} ${w}` : w;
-    if (ctx.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-function colorTex(c: HTMLCanvasElement) {
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-// Placeholder cover: the album tone with its title, like the flat placeholders elsewhere.
-function coverTexture(a: Album, aniso: number) {
-  const [c, x] = canvas(512);
-  x.fillStyle = a.tone; x.fillRect(0, 0, 512, 512);
-  const g = x.createLinearGradient(0, 0, 512, 512);
-  g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,.16)');
-  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-  x.fillStyle = a.ink;
-  x.font = `800 58px ${fontFace}`;
-  const lines = wrap(x, a.title, 440);
-  let y = 470 - 34 - (lines.length - 1) * 54;
-  for (const l of lines) { x.fillText(l, 36, y); y += 54; }
-  x.globalAlpha = 0.8; x.font = `600 21px ${bodyFace}`;
-  x.fillText(a.artist.toUpperCase(), 36, 470);
-  const t = colorTex(c); t.anisotropy = aniso;
-  const src = images[`cover-${a.slug}`];
-  if (src) new THREE.TextureLoader().load(src, (img) => { img.colorSpace = THREE.SRGBColorSpace; img.anisotropy = aniso; (t as THREE.Texture).image = img.image; t.needsUpdate = true; texLoaded(); });
-  return t;
-}
-
-// Per-pixel tangential direction for the circular grooves (anisotropy map), strength in blue.
-function grooveDirections(n: number, from: number, to: number) {
-  const [c, x] = canvas(n);
-  const d = x.createImageData(n, n);
-  for (let py = 0; py < n; py++) for (let px = 0; px < n; px++) {
-    const dx = (px + 0.5) / n - 0.5, dy = 0.5 - (py + 0.5) / n;
-    const r = Math.hypot(dx, dy) * 2, l = Math.hypot(dx, dy) || 1;
-    const i = (py * n + px) * 4;
-    d.data[i] = (-dy / l * 0.5 + 0.5) * 255;
-    d.data[i + 1] = (dx / l * 0.5 + 0.5) * 255;
-    d.data[i + 2] = r > from && r < to ? 255 : 0;
-    d.data[i + 3] = 255;
-  }
-  x.putImageData(d, 0, 0);
-  return new THREE.CanvasTexture(c);
-}
-
-function ring(x: CanvasRenderingContext2D, n: number, r0: number, r1: number, fill: string | CanvasGradient) {
-  x.beginPath(); x.arc(n / 2, n / 2, (r1 * n) / 2, 0, Math.PI * 2); x.arc(n / 2, n / 2, (r0 * n) / 2, 0, Math.PI * 2, true);
-  x.fillStyle = fill; x.fill('evenodd');
-}
-
-// Label print, centred, for the CD label side and the record label.
-function labelPrint(x: CanvasRenderingContext2D, n: number, a: Album, r: number, hole: number, big: boolean) {
-  ring(x, n, hole, r, a.tone);
-  x.save();
-  x.fillStyle = a.ink; x.textAlign = 'center';
-  const R = (r * n) / 2;
-  x.font = `800 ${Math.round(R * (big ? 0.2 : 0.17))}px ${fontFace}`;
-  const lines = wrap(x, a.title, R * 1.3);
-  let y = n / 2 - R * 0.42 - (lines.length - 1) * R * 0.18;
-  for (const l of lines) { x.fillText(l, n / 2, y); y += R * 0.19; }
-  x.globalAlpha = 0.75; x.font = `600 ${Math.round(R * 0.075)}px ${bodyFace}`;
-  x.fillText(a.artist.toUpperCase(), n / 2, n / 2 + R * 0.5);
-  x.fillText(`RINCÓN 74 · ${a.year}`, n / 2, n / 2 + R * 0.64);
-  x.restore();
-}
-
-/* ---------------- Geometry ---------------- */
-function discGeometries(hole: number, thick: number) {
-  const top = new THREE.RingGeometry(hole, 1, 128, 1);
-  top.translate(0, 0, thick / 2);
-  const bottom = new THREE.RingGeometry(hole, 1, 128, 1);
-  bottom.rotateY(Math.PI);
-  const uv = bottom.attributes.uv as THREE.BufferAttribute;
-  for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); // so text on the back reads the right way
-  bottom.translate(0, 0, -thick / 2);
-  const rim = new THREE.CylinderGeometry(1, 1, thick, 128, 1, true);
-  rim.rotateX(Math.PI / 2);
-  return { top, bottom, rim };
-}
 
 /* ---------------- Build ---------------- */
 interface Item {
@@ -154,168 +49,28 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
   const small = () => hero.clientWidth < 768;
   const dprCap = env.lowPower || coarse ? 1.5 : 1.75;
 
-  const makeRenderer = (cls: string) => {
-    const r = new THREE.WebGLRenderer({ antialias: !env.lowPower, alpha: true, powerPreference: 'high-performance' });
-    r.outputColorSpace = THREE.SRGBColorSpace;
-    r.toneMapping = THREE.NeutralToneMapping;
-    r.toneMappingExposure = 1;
-    r.setClearColor(0x000000, 0);
-    r.domElement.className = `hero-gl ${cls}`;
-    r.domElement.setAttribute('aria-hidden', 'true');
-    return r;
-  };
-  const back = makeRenderer('back');
-  const front = makeRenderer('front');
+  const back = makeRenderer('hero-gl back', env.lowPower);
+  const front = makeRenderer('hero-gl front', env.lowPower);
   const aniso = Math.min(8, back.capabilities.getMaxAnisotropy());
-  texLoaded = () => { dirty = true; };
+  onTexture(() => { dirty = true; });
+  await fontsReady();
 
-  await Promise.race([
-    Promise.all([document.fonts.load(`800 58px ${fontFace}`), document.fonts.load(`600 21px ${bodyFace}`)]),
-    new Promise((r) => setTimeout(r, 1500)),
-  ]).catch(() => {});
-
-  const scenes = [new THREE.Scene(), new THREE.Scene()];
-  [back, front].forEach((r, i) => {
-    const pm = new THREE.PMREMGenerator(r);
-    scenes[i].environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scenes[i].environmentIntensity = 0.6;
-    pm.dispose();
-  });
-
+  const lit = [litScene(back), litScene(front)];
+  const scenes = lit.map((l) => l.scene);
+  const lamps = lit.map((l) => l.lamp);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
   camera.position.z = CAM_Z;
-
-  // lights: a warm lamp from the upper left and a lamp that follows the pointer
-  const lamps = scenes.map((sc) => {
-    const key = new THREE.DirectionalLight(0xffd8b0, 1.6);
-    key.position.set(-4, 5, 6);
-    const rimL = new THREE.DirectionalLight(0xb9c8ff, 0.5);
-    rimL.position.set(5, -2, 3);
-    const p = new THREE.PointLight(0xfff0dc, 16, 0, 1.6);
-    p.position.set(0, 0, 4);
-    sc.add(key, rimL, p);
-    return p;
-  });
-
-  /* shared geometry and materials */
-  const cdG = discGeometries(0.125, 0.04);
-  const vinylG = discGeometries(0.024, 0.016);
-
-  // CD data side: silver, rainbow film over the data area, grooves stretch the highlight
-  const [cdC, cdX] = canvas(512);
-  cdX.fillStyle = '#c9cbd0'; cdX.fillRect(0, 0, 512, 512);
-  ring(cdX, 512, 0.125, 0.29, '#9fa3a8');
-  ring(cdX, 512, 0.29, 0.38, '#e4e6ea');
-  ring(cdX, 512, 0.975, 1, '#e8e9ec');
-  const cdMap = colorTex(cdC); cdMap.anisotropy = aniso;
-  const [irC, irX] = canvas(256);
-  irX.fillStyle = '#000'; irX.fillRect(0, 0, 256, 256);
-  for (let r = 0.39; r < 0.975; r += 0.006) ring(irX, 256, r, r + 0.006, `rgb(255,${Math.round(80 + 175 * ((r - 0.39) / 0.59) ** 0.8)},0)`);
-  const irMap = new THREE.CanvasTexture(irC);
-  const cdDataMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: cdMap, metalness: 1, roughness: 0.16,
-    iridescence: 1, iridescenceIOR: 1.85, iridescenceThicknessRange: [180, 820], iridescenceMap: irMap, iridescenceThicknessMap: irMap,
-    anisotropy: 0.85, anisotropyMap: grooveDirections(256, 0.38, 0.975),
-  });
-  const cdRimMat = new THREE.MeshStandardMaterial({ color: 0xd8dade, metalness: 0.6, roughness: 0.3 });
-
-  // vinyl: near-black lacquer, fine grooves, matte paper label
-  const [vC, vX] = canvas(1024);
-  vX.fillStyle = '#0c0b0e'; vX.fillRect(0, 0, 1024, 1024);
-  for (let r = 0.36; r < 0.97; r += 0.0035) ring(vX, 1024, r, r + 0.0018, Math.random() > 0.5 ? '#141317' : '#0f0e11');
-  for (const g of [0.47, 0.58, 0.68, 0.79, 0.88]) ring(vX, 1024, g, g + 0.012, '#1b1a1f');
-  ring(vX, 1024, 0.97, 1, '#121115');
-  const vRough = (() => {
-    const [c, x] = canvas(256);
-    x.fillStyle = 'rgb(0,90,0)'; x.fillRect(0, 0, 256, 256); // roughness is the green channel
-    ring(x, 256, 0, 0.345, 'rgb(0,220,0)');
-    return new THREE.CanvasTexture(c);
-  })();
-  const vGrooves = grooveDirections(256, 0.35, 0.99);
-  const vinylRimMat = new THREE.MeshStandardMaterial({ color: 0x0d0c10, roughness: 0.4 });
-
-  const labelMats = new Map<string, THREE.MeshPhysicalMaterial | THREE.MeshStandardMaterial>();
-  const vinylMat = (a: Album) => {
-    const key = `v-${a.slug}`;
-    if (!labelMats.has(key)) {
-      const [c, x] = canvas(1024);
-      x.drawImage(vC, 0, 0);
-      labelPrint(x, 1024, a, 0.34, 0.024, true);
-      const map = colorTex(c); map.anisotropy = aniso;
-      labelMats.set(key, new THREE.MeshPhysicalMaterial({
-        color: 0xffffff, map, roughnessMap: vRough, roughness: 1, metalness: 0,
-        anisotropy: 0.9, anisotropyMap: vGrooves, clearcoat: 0.35, clearcoatRoughness: 0.28, specularIntensity: 1,
-      }));
-    }
-    return labelMats.get(key)!;
-  };
-  const cdLabelMat = (a: Album) => {
-    const key = `c-${a.slug}`;
-    if (!labelMats.has(key)) {
-      const [c, x] = canvas(512);
-      x.fillStyle = '#c9cbd0'; x.fillRect(0, 0, 512, 512);
-      ring(x, 512, 0.125, 0.29, '#b0b3b8');
-      labelPrint(x, 512, a, 0.975, 0.29, false);
-      ring(x, 512, 0.29, 0.31, '#e4e6ea');
-      const map = colorTex(c); map.anisotropy = aniso;
-      labelMats.set(key, new THREE.MeshStandardMaterial({ map, roughness: 0.48, metalness: 0.05 }));
-    }
-    return labelMats.get(key)!;
-  };
-
-  const cd = (a: Album) => {
-    const g = new THREE.Group();
-    g.add(new THREE.Mesh(cdG.top, cdDataMat), new THREE.Mesh(cdG.bottom, cdLabelMat(a)), new THREE.Mesh(cdG.rim, cdRimMat));
-    return g;
-  };
-  const vinyl = (a: Album) => {
-    const g = new THREE.Group();
-    const m = vinylMat(a);
-    g.add(new THREE.Mesh(vinylG.top, m), new THREE.Mesh(vinylG.bottom, m), new THREE.Mesh(vinylG.rim, vinylRimMat));
-    return g;
-  };
-
-  // jewel case: dark tray, cover insert, disc between them, clear lid that only adds reflections
-  const trayG = new THREE.BoxGeometry(CASE_W, CASE_H, 0.05);
-  const coverG = new THREE.PlaneGeometry(1.2, 1.2);
-  const lidG = new THREE.BoxGeometry(CASE_W, CASE_H, 0.014);
-  const hingeG = new THREE.BoxGeometry(0.13, CASE_H, 0.11);
-  const trayMat = new THREE.MeshStandardMaterial({ color: 0x17141b, roughness: 0.42, metalness: 0.15 });
-  const lidMat = new THREE.MeshPhysicalMaterial({
-    color: 0x000000, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02,
-    specularIntensity: 1, envMapIntensity: 1.8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  });
-  const hingeMat = new THREE.MeshPhysicalMaterial({ color: 0xd9dde2, roughness: 0.22, metalness: 0, transparent: true, opacity: 0.42, clearcoat: 1 });
-
-  const jewelCase = (a: Album) => {
-    const g = new THREE.Group();
-    const tray = new THREE.Mesh(trayG, trayMat); tray.position.z = -0.03;
-    const disc = cd(a); disc.scale.setScalar(0.585); disc.rotation.y = Math.PI; disc.position.set(0.09, 0, 0.012);
-    const cover = new THREE.Mesh(coverG, new THREE.MeshStandardMaterial({ map: coverTexture(a, aniso), roughness: 0.8 }));
-    cover.position.set(0.09, 0, 0.04);
-    const lid = new THREE.Mesh(lidG, lidMat); lid.position.z = 0.05; lid.renderOrder = 2;
-    const hinge = new THREE.Mesh(hingeG, hingeMat); hinge.position.set(-CASE_W / 2 + 0.065, 0, 0.002);
-    g.add(tray, disc, cover, hinge, lid);
-    return { g, disc, hit: [tray, lid] };
-  };
+  const kit = makeKit(aniso);
 
   /* place items */
   const items: Item[] = [];
   const active = specs.filter((s) => !small() || s.mob);
   active.forEach((spec, i) => {
-    const a = albumBy(spec.slug);
     const root = new THREE.Group();
     const tilt = new THREE.Group();
     root.add(tilt);
-    let spin: THREE.Object3D, disc: THREE.Object3D | undefined, hit: THREE.Object3D[] | undefined;
-    if (spec.kind === 'case') {
-      const c = jewelCase(a);
-      spin = c.g; disc = c.disc; hit = c.hit;
-      spin.scale.setScalar(spec.s);
-    } else {
-      spin = spec.kind === 'cd' ? cd(a) : vinyl(a);
-      spin.scale.setScalar(spec.s);
-    }
+    const { g: spin, disc, hit } = kit.build(spec.kind, spec.slug);
+    spin.scale.setScalar(spec.s);
     tilt.add(spin);
     scenes[spec.front ? 1 : 0].add(root);
     items.push({

@@ -192,6 +192,10 @@ function mountHome() {
   home.visit();
   home.chrome();
   initSheet((id) => goto(id));
+  // records floating around the rest of the page load once the page is idle
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
+  const floaters = () => idle(() => import('./float3d').then((m) => m.mountFloaters(main)).catch((err) => console.warn('Floating records unavailable', err)));
+  if (document.readyState === 'complete') floaters(); else addEventListener('load', floaters, { once: true });
 }
 
 async function intro() {

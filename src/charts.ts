@@ -87,7 +87,7 @@ function busy() {
 
 export function numbersSec() {
   return `
-  <section class="sec wrap" id="numeros" aria-labelledby="num-h">
+  <section class="sec wrap" id="numeros" aria-labelledby="num-h"><i class="float-spot" aria-hidden="true" data-float="cd solea-para-un-patio-vacio" data-s="8" style="--fx:89%;--fy:calc(var(--pad) + 2.5vw)"></i>
     <div class="num-head">
       <h2 class="display h2" id="num-h" data-split>Thirty years at the <em>till</em></h2>
       <p class="lead" data-r="up">Every sale and every trade-in since 1997 is written in the same ledger behind the counter. This is what it says.</p>

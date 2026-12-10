@@ -703,3 +703,15 @@ body.sheet-flow .site-foot, body.sheet-flow #head { display: none; }
   .ch-cols { height: 170px; }
 }
 .visit-map .tree, .visit-map .plaza { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Floating records around the page (float3d.ts) ---------- */
+:root { --pad: clamp(96px, 14vh, 180px); }
+.float-spot { position: absolute; left: var(--fx); top: var(--fy); width: 0; height: 0; pointer-events: none; }
+.float-gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .9s var(--e-quiet); }
+.float-gl.on { opacity: 1; }
+.float-open { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+body.float-hover { cursor: pointer; }
+@media (max-width: 767px) {
+  .float-spot { left: var(--mx); top: var(--my); }
+  .float-spot:not([data-ms]) { display: none; }
+}
