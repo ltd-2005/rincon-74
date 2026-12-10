@@ -38,8 +38,8 @@ def ppl(s):
 
 # key, title, used on, generate ratio, size, crops, tightest crop note, subject, composition, light, colour (top,bottom), people(None or text)
 S = [
- ("shop-interior-at-dusk", "Shop interior at dusk", "home hero background, full screen and dimmed with text and floating CD cases over it; footer wordmark fill", "16:9", "5760 x 3240",
-  "full-screen 16:9 on desktop and a tall 9:19.5 phone crop that keeps only the middle quarter of the width; the centre third will sit under large text, so keep it calm",
+ ("shop-interior-at-dusk", "Shop interior at dusk", "home hero background, full screen and darkened, with the huge shop name and 3D jewel cases, CDs and vinyl records floating over it; also the photo fill inside the big footer wordmark", "16:9", "5760 x 3240",
+  "full-screen 16:9 on desktop and a tall 9:19.5 phone crop that keeps only the middle quarter of the width; the whole frame sits under very large text and floating 3D jewel cases, CDs and vinyl records, and it zooms in about 12% as you scroll, so keep it calm, with no busy detail in the centre third",
   "The inside of Rincón 74, a narrow CD shop in Poble-sec, Barcelona, at dusk: long wooden racks packed with CDs in jewel cases, a worn patterned hydraulic-tile floor, a high ceiling with a few warm pendant lamps, a glass cabinet glowing at the back, a doorway to a listening room with an amber light inside.",
   "Shot from slightly left of the aisle at standing height, looking diagonally down the shop so the racks recede to the right; the brightest lamp sits just right of centre, an unmade corner with a stack of boxes on the left edge.",
   "Warm tungsten lamps inside, cool blue dusk from the shop window at the far end, deep shadows between racks.",
@@ -88,7 +88,7 @@ S = [
   ("#4d5a3f", "#36402c"), None),
  ("listening-booths-afternoon", "The listening booths in the afternoon", "The house section: tall sticky picture on desktop (about 6:7), full 3:2 picture on phones, and the Sala d'Escolta page header (about 2:1 on desktop, tall 3:5 on phones)", "3:2", "6000 x 4000",
   HOUSE_CROP,
-  "A row of small wooden listening booths along one wall, each with a headphone hook and a little shelf; two customers sit in booths listening with headphones on.",
+  "A run of small wooden listening booths of slightly different widths along one wall, each with a headphone hook and a little shelf, one door half open and one booth light off; two customers sit in booths listening with headphones on.",
   "From behind and to the side down the row, the nearest booth just left of centre, booths uneven and one door half open.",
   "Warm afternoon light with booth lamps glowing.",
   ("#6a4a3a", "#4a3428"), "two customers seen from behind with headphones on, shoulders and the backs of their heads only."),
@@ -112,8 +112,8 @@ S = [
   ("#4a5a62", "#2e3a40"), None),
  ("archive-shelves-with-drives", "Archive shelves and drives", "The house section: tall sticky picture on desktop (about 6:7), full 3:2 picture on phones, and Archivo page header (about 2:1 on desktop, tall 3:5 on phones)", "3:2", "6000 x 4000",
   HOUSE_CROP,
-  "A back-room table with three external CD drives in a row, cables, a laptop turned away from the camera, cardboard boxes of a customer's CDs labelled only with coloured tape.",
-  "From the side at table height, the drives running diagonally, the nearest one left of centre.",
+  "A back-room table with three different external CD drives at uneven spacing (one turned at an angle, one with its tray open), tangled cables, a laptop turned away from the camera, cardboard boxes of a customer's CDs labelled only with coloured tape.",
+  "From the side at table height, the drives running unevenly on a diagonal, the nearest one left of centre.",
   "Cool daylight with one warm desk lamp.",
   ("#4a5a4a", "#323e32"), None),
  ("booklet-scanning-desk", "Scanning a CD booklet", "Archivo page, second picture (4:5)", "4:5", "4000 x 5000",
@@ -124,7 +124,7 @@ S = [
   ("#5a6a5a", "#3a463a"), None),
  ("trade-in-boxes-on-counter", "Trade-in boxes on the counter", "The house section: tall sticky picture on desktop (about 6:7), full 3:2 picture on phones, and Intercambio page header (about 2:1 on desktop, tall 3:5 on phones)", "3:2", "6000 x 4000",
   HOUSE_CROP,
-  "Two cardboard boxes full of used CDs on the shop counter, a few cases fanned out, an old ledger and a pencil, a small handwritten price slip turned face down.",
+  "Two cardboard boxes of different sizes full of used CDs on the shop counter, a few cases fanned out, an old ledger and a pencil, a small handwritten price slip turned face down.",
   "Three-quarter view from the customer side, boxes left of centre and one tilted, the counter edge on a diagonal.",
   "Warm late-morning light.",
   ("#7a6a4a", "#544832"), None),
@@ -151,7 +151,7 @@ S = [
   "A small crowd of about thirty people standing between CD racks pushed against the walls, watching a duo play at the far end of the shop.",
   "From the back of the crowd at shoulder height, the musicians small and right of centre, heads and shoulders of the audience in the foreground.",
   "Warm stage lamps at the far end, the crowd in soft shadow.",
-  ("#2e2430", "#1e1820"), "a crowd seen from behind, backs of heads and shoulders only; the musicians far away and turned to the side."),
+  ("#2e2430", "#1e1820"), "a crowd seen from behind, backs of heads and shoulders only; the musicians far away, seen from the side as dark shapes against the stage lamp, with no facial features visible."),
  ("small-stage-after-show", "The small stage after the show", "Sesiones del Roser page, second picture (4:5)", "4:5", "4000 x 5000",
   "the full 4:5 frame",
   "A tiny corner stage after a concert: a guitar on a stand, a microphone stand, empty folding chairs out of line, a glass of vermut left on a speaker.",
@@ -178,7 +178,7 @@ S = [
   ("#2c3a5c", "#1c2640"), None),
  ("session-listening-club-chairs", "Chairs set out for listening club", "Sessions list, 14 January card (4:3)", "4:3", "5600 x 4200",
   "a 4:3 card in the Thursday sessions list, the same shape on desktop and phones",
-  "Mismatched chairs in a loose arc facing a pair of wooden hi-fi speakers and a CD player on a low table, a few empty glasses on the floor.",
+  "Mismatched chairs in a loose, broken arc facing two wooden hi-fi speakers of different sizes (one on a stand, one on the floor) and a CD player on a low table, a few empty glasses on the floor.",
   "From behind the last chair, the speakers right of centre.",
   "Soft pink-amber lamp light.",
   ("#8a5a6e", "#5a3a48"), None),
@@ -262,7 +262,7 @@ S = [
   ("#7a5a6a", "#4e3a44"), "one woman seen from behind at a distance, hair and shoulders only."),
  ("share-image", "Share image", "the link preview when the site is shared (1200 x 630); name the file 38-share-image.jpg", "1.91:1", "2400 x 1260",
   "the whole 1.91:1 frame; keep the left 40% calm for the shop name added later",
-  "A pair of CD jewel cases leaning against each other on the shop counter with racks softly out of focus behind, one disc lying iridescent side up.",
+  "Two different CD jewel cases on the shop counter, one standing at an angle and one lying flat and slightly crooked, with racks softly out of focus behind, one disc lying iridescent side up.",
   "Low three-quarter view, the cases right of centre, uneven and slightly crooked.",
   "Warm lamp light with a cool window edge.",
   ("#4a3a3c", "#2c2330"), None),
@@ -301,14 +301,14 @@ out = ["# Rincón 74: image prompts", "",
        "`shop-interior-at-dusk.jpg` works too. JPG, WebP, PNG or AVIF are all fine. The covers were numbered 39 to 68 in the first version of this file; any you already saved under those numbers still work, because the site ignores the number. Once a cover is in place, the title printed on the plain coloured case disappears and the cover shows instead.",
        "",
        "## How the pictures are cropped",
-       "- The hero (1) is full screen and darkened, with very large text and floating CD cases over its centre. On phones only the middle quarter of the width shows.",
+       "- The hero (1) is full screen and darkened, with the huge shop name and 3D jewel cases, CDs and vinyl records floating over the whole frame; it zooms in about 12% on scroll. On phones only the middle quarter of the width shows. The same photo fills the letters of the big footer wordmark.",
        "- Pills (2, 3) sit inside the home headline at about 90 pixels wide, so they need one bold, simple subject in the middle band and no people.",
        "- Collection pictures (4-8) show as 4:5 cards on the main page (the middle 53% of the width) and as a page header 78% of the screen tall: about 2:1 on desktop, and a tall 3:5 on phones that keeps only the middle 40% of the width.",
        "- The house pictures (9, 11, 13, 15, 17, 19) show as a tall sticky picture on desktop (about 6:7, the middle 57% of the width), the full 3:2 on phones, and the same page header as the collections. Their second pictures (10, 12, 14, 16, 18, 20) are used whole at 4:5.",
        "- Session pictures (21-24) are 4:3 cards.",
        "- Pista Oculta: the feature (25) is 3:2 on the main page and 16:9 as its story header; the other stories (26-30) only appear as 16:9 story headers; 31, 32, 39 and 40 are 3:2 pictures inside stories.",
        "- The team (33-37) is a row of five 4:5 tiles, about 250 pixels wide each on desktop.",
-       f"- Covers ({FIRST}-{TOTAL}) are square, shown from 54 pixels up to about 500 pixels, with about 5% trimmed from the top and bottom inside the jewel case.",
+       f"- Covers ({FIRST}-{TOTAL}) are square, shown from 54 pixels up to about 500 pixels. Flat on the page they lose about 5% at the top and bottom inside the drawn jewel case; in the hero and the 3D cases floating down the page they are used whole, seen at an angle under a glossy lid with reflections, so they need one strong shape. The CD and vinyl labels are drawn by the site, so they need no images.",
        "",
        "Keep every subject inside the middle 40% of the width, slightly off centre, so even the tight phone headers work.",
        "",
@@ -343,9 +343,9 @@ for i, (key, title, used, ratio, size, crops, subject, comp, light, col, people)
     p = people and ppl(people) or NOPEOPLE
     keep = "the middle 40% of the width" if "40%" in crops else "the middle half of the frame"
     orient = "landscape" if eval(ratio.replace(":", "/")) > 1 else "portrait"
-    prompt = (f"A {ratio} {orient} photograph, {size} pixels. {subject} {comp} COMPOSITION: off-axis, uneven grouping, the main subject sits off the centre line, with small real-life imperfections such as a slightly crooked object, an untidy corner or uneven light. "
+    prompt = (f"A {ratio} {orient} photograph, {size} pixels. {subject} COMPOSITION: {comp} Shoot it from an off-axis angle with uneven grouping, the main subject off the centre line, never a straight-on one-point view, with small real-life imperfections such as a slightly crooked object, an untidy corner or uneven light. "
               f"LIGHT: {light} CROPS: on the site it is shown as {crops}; keep the main subject inside {keep}, slightly off centre, so every crop works. "
-              f"COLOUR: overall from about {col[0]} at the top to {col[1]} at the bottom, muted and warm. {STYLE} {REAL} {QUAL} {p} {EDGE} "
+              f"COLOUR: overall from about {col[0]} at the top to {col[1]} at the bottom, muted and natural, never neon or oversaturated, in keeping with the shop's cosy, textured palette. {STYLE} {REAL} {QUAL} {p} {EDGE} "
               f"Output: aspect ratio {ratio}, {size} pixels, highest quality. {AVOID}")
     out += ["", f"### {i}. {key}", f"{title}. Used on: {used}. Generate at {ratio} ({size}). Midjourney: add `--ar {ratio.replace('1.91:1', '191:100')} --style raw`.", "", "```text", prompt, "```"]
 

@@ -36,10 +36,10 @@ C = {
   "Title \"Rumba del Paral·lel\" in big chunky rounded sans-serif letters stacked on two lines in warm yellow, bottom left; artist \"Los Primos Clotet\" small in white along the top edge, right aligned. The middle dot in Paral·lel must be kept.",
   "two dancers' legs and shoes only, cropped at the knees, moving."),
  'solea-para-un-patio-vacio': (
-  "1987 Spanish traditional flamenco LP-to-CD transfer: sober documentary black-and-white photograph printed on a warm ivory ground, classic heritage label layout.",
+  "1987 Spanish traditional flamenco LP-to-CD transfer: sober documentary black-and-white photograph toned warm ivory, classic heritage label layout.",
   "An empty whitewashed courtyard in Jerez with a single rush-seated chair, a potted geranium, a tiled well and a hard diagonal shadow across the wall.",
-  "Photograph placed as a rectangle in the lower two thirds, offset to the right, the chair left of the photo's centre.",
-  "Title \"Soleá para un patio vacío\" in an upright high-contrast Didone serif in dark brown on the ivory band at the top, artist \"Agustín Moreno «El Brasa»\" below it in small capitals.",
+  "The photograph bleeds off all four edges, with plain pale wall filling the top third for the lettering; the chair sits left of centre in the lower half.",
+  "Title \"Soleá para un patio vacío\" in an upright high-contrast Didone serif in dark brown on the pale wall in the top third, artist \"Agustín Moreno «El Brasa»\" below it in small capitals.",
   None),
  'bulerias-en-la-azotea': (
   "2023 self-released Spanish album: contemporary risograph print look in two inks (warm mustard and deep brown), visible ink grain and slight misregistration.",
@@ -57,7 +57,7 @@ C = {
   "1991 French regional gypsy rumba CD: early-90s colour photography with a warm cast, simple bold typography in a red band, the look of a small Perpignan label.",
   "A narrow street in the Saint-Jacques quarter of Perpignan at night, a guitar leaning on a doorstep under a yellow street lamp, laundry overhead, a scooter parked crookedly.",
   "From down the street, the doorway in the right third, the street lamp flaring softly top left.",
-  "Title \"Nuits de Saint-Jacques\" in a heavy upright slab serif, white, on a red horizontal band across the lower quarter; artist \"Los Gitanos de Sant Jaume\" in small white capitals above the band.",
+  "Title \"Nuits de Saint-Jacques\" in a heavy upright slab serif, white, on a flat red band printed across the full width of the lower quarter, running off both side edges; artist \"Los Gitanos de Sant Jaume\" in small white capitals above the band.",
   "a guitarist sitting on the doorstep seen from behind and the side, head bowed over the guitar, no face visible."),
  'calor-de-agosto': (
   "1999 Barcelona Balearic house CD: late-90s club flyer design, bright heat-haze colour photography, a translucent orange overlay, tiny technical type.",
@@ -105,7 +105,7 @@ C = {
   "1982 Dutch jazz piano CD: overhead photograph turned into a strong graphic pattern, muted colour, sparse modernist typography.",
   "A Barcelona hydraulic cement floor tile pattern in faded teal, grey and cream, one tile cracked, a coffee cup ring and a single piano key lying on it.",
   "Straight down but rotated about 14 degrees so the grid runs diagonally, the cracked tile lower left, the piano key upper right.",
-  "Title \"Slow Tiles\" and artist \"Rosalind Achterberg\" in a small upright geometric sans-serif in dark grey on a cream rectangle placed in the top right corner.",
+  "Title \"Slow Tiles\" and artist \"Rosalind Achterberg\" in a small upright geometric sans-serif in dark grey on a flat printed cream block that runs off the top and right edges.",
   None),
  'le-bleu-de-minuit': (
   "1993 French jazz CD on a small Paris label: grainy black-and-white club photograph tinted midnight blue, elegant French typography.",
@@ -174,10 +174,10 @@ C = {
   "Title \"Montserrat Vespers\" in an upright light classical serif in white, small, top left; artist \"Escolania Nova\" beneath in small capitals.",
   None),
  'sonatas-for-a-small-room': (
-  "2012 intimate classical piano album: warm interior photograph, soft natural light, discreet type on a paper-toned band.",
+  "2012 intimate classical piano album: warm interior photograph, soft natural light, discreet type on a printed paper-toned strip.",
   "An old upright piano in a small Gràcia flat with a cardigan over the stool, a lamp, sheet music with blank pages and a cup of tea, a balcony door half open.",
   "Three-quarter view from a corner, the piano in the left half at an angle, the balcony light from the right.",
-  "Title \"Sonatas for a Small Room\" in an upright old-style serif in dark brown on a narrow paper-toned band along the bottom; artist \"Elisenda Grau\" at the right end of the band.",
+  "Title \"Sonatas for a Small Room\" in an upright old-style serif in dark brown on a narrow paper-toned band printed across the full width of the bottom edge; artist \"Elisenda Grau\" at the right end of the band.",
   None),
  'goldberg-in-gracia': (
   "2020 classical harpsichord album: modern art photography with a muted green grade, quiet lockdown mood, minimal type.",
@@ -238,7 +238,7 @@ def sections(first):
         ppl = (f"PEOPLE: {people} No face is visible at all, not even in profile, and never a blurred face." if people else "PEOPLE: no people anywhere.")
         native = f" (Japanese title {a['native']})" if a['native'] else ""
         prompt = (f"A square 1:1 album cover, 3000 x 3000 pixels, for \"{a['title']}\"{native} by {a['artist']}, released in {a['year']}. "
-                  f"DESIGN LANGUAGE: {era} IMAGE: {image} COMPOSITION: {comp} Off-axis and unevenly balanced, never mirrored, "
+                  f"DESIGN LANGUAGE: {era} IMAGE: {image} COMPOSITION: {comp} Off-axis and unevenly balanced, never mirrored, the main shape off the centre line, "
                   f"with small real imperfections (a crooked object, uneven light, a worn edge). "
                   f"COLOUR: led by {a['tone']} with {a['ink']} for the lettering and highlights; keep the palette to three or four colours. "
                   f"TYPE: {typ} The lettering is crisp, correctly spelt, upright (never italic) and set like professional record-sleeve typography. "
