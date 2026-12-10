@@ -518,10 +518,12 @@ main { position: relative; z-index: 2; isolation: isolate; background: var(--bg)
 .foot-grid h4 { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 16px; }
 .foot-grid li { margin-bottom: 6px; }
 .foot-word { margin-top: clamp(48px, 8vh, 96px); position: relative; overflow: clip; line-height: .76; white-space: nowrap; font-family: var(--f-display); font-weight: 800; font-stretch: 140%; letter-spacing: -.05em; font-size: 20vw; padding-bottom: .02em; }
-.foot-word .fill { display: inline-block; color: transparent; background: var(--fw, #8a5a4a); -webkit-background-clip: text; background-clip: text; background-size: cover; background-position: calc(var(--px, 50) * 1%) 60%; }
-@property --px { syntax: '<number>'; inherits: true; initial-value: 50; }
+.foot-word .fill { display: inline-block; color: var(--on-plum); }
+.foot-strip .ph { aspect-ratio: 5 / 1; border-radius: 0; }
+.foot-strip .ph img { object-position: 50% 62%; }
+@media (max-width: 767px) { .foot-strip .ph { aspect-ratio: 5 / 2; } }
 .foot-word .ch { display: inline-block; }
-.foot-legal { display: flex; justify-content: space-between; gap: 18px; padding: 18px 0 calc(18px + env(safe-area-inset-bottom)); font-size: 13.5px; opacity: .65; flex-wrap: wrap; }
+.foot-legal { display: flex; justify-content: space-between; gap: 18px; padding: 18px 0 22px; font-size: 13.5px; opacity: .65; flex-wrap: wrap; }
 @media (max-width: 767px) { .foot-grid > div, .foot-grid .big { grid-column: 1 / -1; } }
 
 /* ---------- Detail sheet ---------- */

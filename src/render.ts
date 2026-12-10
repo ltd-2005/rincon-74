@@ -299,6 +299,7 @@ export function footer() {
       <div class="foot-word" id="foot-word" aria-hidden="true"><span class="fill" id="foot-fill">Rincón 74</span></div>
       <div class="foot-legal"><span>Rincón 74 S.L., ${shop.area}, Barcelona. Since ${shop.since}.</span><span>Prices include 21% VAT.</span></div>
     </div>
+    <div class="foot-strip">${ph('shop-interior-at-dusk', '#4a3a3c', '16/9', { alt: 'Inside Rincón 74, racks of CDs under warm lamps' })}</div>
   </footer>`;
 }
 

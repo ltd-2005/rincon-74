@@ -1,7 +1,5 @@
 import { gsap, ScrollTrigger, SplitText, Flip, env, lenis } from './core';
 import { shop } from './data';
-import images from 'virtual:images';
-import { bestUrl } from './ahead';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
@@ -331,17 +329,11 @@ export function chrome() {
     if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => s.isActive ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current') });
   });
 
-  // footer: the wordmark is filled with the hero photo when it exists
+  // footer: plain wordmark, the shop photo runs as a strip along the bottom
   const fill = $('#foot-fill');
   fitWord(fill, $('#foot-word'));
-  if (images['shop-interior-at-dusk']) bestUrl('shop-interior-at-dusk', 1600).then((u) => { fill.style.backgroundImage = `url(${u})`; });
-  else fill.style.setProperty('--fw', 'var(--accent)');
   if (!env.reduced) {
     gsap.from(fill, { yPercent: 100, duration: 1.4, ease: 'settle', scrollTrigger: { trigger: '#foot', start: 'top 60%', toggleActions: 'play none none reverse' } });
     gsap.from('.foot-grid > *', { y: 40, opacity: 0, duration: 1, ease: 'settle', stagger: 0.08, scrollTrigger: { trigger: '#foot', start: 'top 85%', once: true } });
-    if (env.fine) {
-      const fx = gsap.quickTo(fill, '--px', { duration: 1.2, ease: 'power3.out' });
-      $('#foot').addEventListener('pointermove', (e) => fx(30 + (e.clientX / innerWidth) * 40));
-    }
   }
 }
