@@ -60,7 +60,7 @@ export async function mountFloaters(main: HTMLElement) {
   // compile and upload everything first, so the first record to come into view never stalls the scroll
   await warmGPU(renderer, scene, camera, items.map((i) => i.root));
 
-  main.querySelector('.invert-bg')!.after(renderer.domElement);
+  main.appendChild(renderer.domElement); // last of the z -1 layers: above the plum wash and the halftone moons
 
   /* sizing */
   let W = 1, H = 1, k = 1;

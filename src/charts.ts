@@ -48,8 +48,14 @@ function lineChart() {
   const grid = [0, 2, 4, 6, 8, 10].map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${P.l - 10}" y="${sy(v) + 4}" text-anchor="end">${v}k</text>`).join('');
   const xl = years.filter((y) => y % 5 === 0 || y === 1997).map((y) => `<text x="${sx(y - 1997)}" y="${H - 10}" text-anchor="middle">${y}</text>`).join('');
   return `<svg class="ch-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart: discs sold new and traded in each year, 1997 to 2026. New sales peaked at 9,800 in 2001, fell to 3,000 in 2013 and are back to 7,400. Trade-ins grew every year to 8,900.">
+    <defs>
+      <pattern id="ht-new" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.45"/></pattern>
+      <pattern id="ht-used" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><circle cx="3" cy="3" r="1.05"/></pattern>
+      <linearGradient id="ht-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+      <mask id="ht-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="${P.t}" width="${W}" height="${H - P.t - P.b}" fill="url(#ht-fade)"/></mask>
+    </defs>
     <g class="grid">${grid}</g><g class="axis">${xl}</g>
-    <path class="ar a-new" d="${area(soldNew)}"/><path class="ar a-used" d="${area(tradedIn)}"/>
+    <path class="ar a-new" d="${area(soldNew)}" mask="url(#ht-m)"/><path class="ar a-used" d="${area(tradedIn)}" mask="url(#ht-m)"/>
     <path class="ln l-new" d="${line(soldNew)}" pathLength="1"/><path class="ln l-used" d="${line(tradedIn)}" pathLength="1"/>
     <g class="guide" opacity="0"><line y1="${P.t}" y2="${H - P.b}"/><circle class="d-new" r="5"/><circle class="d-used" r="5"/></g>
     <rect class="hit" x="${P.l}" y="${P.t}" width="${W - P.l - P.r}" height="${H - P.t - P.b}" fill="transparent"/>
@@ -87,7 +93,7 @@ function busy() {
 
 export function numbersSec() {
   return `
-  <section class="sec wrap" id="numeros" aria-labelledby="num-h"><i class="float-spot" aria-hidden="true" data-float="cd solea-para-un-patio-vacio" data-s="8" style="--fx:89%;--fy:calc(var(--pad) + 2.5vw)"></i>
+  <section class="sec wrap" id="numeros" aria-labelledby="num-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.6" style="--bx:58%;--by:-4%;--bs:min(48vw,680px)"></i><i class="float-spot" aria-hidden="true" data-float="cd solea-para-un-patio-vacio" data-s="8" style="--fx:89%;--fy:calc(var(--pad) + 2.5vw)"></i>
     <div class="num-head">
       <h2 class="display h2" id="num-h" data-split>Thirty years at the <em>till</em></h2>
       <p class="lead" data-r="up">Every sale and every trade-in since 1997 is written in the same ledger behind the counter. This is what it says.</p>

@@ -1,5 +1,6 @@
 import { gsap, ScrollTrigger, SplitText, Flip, env, lenis } from './core';
 import { shop } from './data';
+import { footWave } from './fx';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
@@ -342,7 +343,7 @@ export function chrome() {
 
   // footer: plain wordmark, the shop photo runs as a strip along the bottom
   const fill = $('#foot-fill');
-  fitWord(fill, $('#foot-word'));
+  footWave(() => fitWord(fill, $('#foot-word')));
   if (!env.reduced) {
     gsap.from(fill, { yPercent: 100, duration: 1.4, ease: 'settle', scrollTrigger: { trigger: '#foot', start: 'top 60%', toggleActions: 'play none none reverse' } });
     gsap.from('.foot-grid > *', { y: 40, opacity: 0, duration: 1, ease: 'settle', stagger: 0.08, scrollTrigger: { trigger: '#foot', start: 'top 85%', once: true } });

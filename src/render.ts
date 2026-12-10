@@ -67,7 +67,7 @@ export function collectionsSec() {
       ${collections.map((c, i) => {
         const pos = [[0, 0, 30, 'r'], [64, 6, 17, 'r'], [10, 44, 22, 'r'], [58, 34, 22, 'r'], [42, 80, 30, 'l']][i];
         return `<article class="ci ci-${pos[3]}" style="--x:${pos[0]};--y:${pos[1]};--w:${pos[2]}" data-speed="${[0.6, -0.8, 0.3, -0.5, 0.9][i]}" data-r="up">
-            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" class="frame" aria-label="${esc(c.name)}, ${esc(c.sub)}">
+            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" class="frame" data-ht aria-label="${esc(c.name)}, ${esc(c.sub)}">
               ${ph(c.img, c.tone, '4/5', { over: true, alt: c.sub })}<span class="glare" aria-hidden="true"></span>
             </a>
             <div class="txt">
@@ -120,7 +120,7 @@ export function albumCard(slug: string) {
 
 export function shopSec() {
   return `
-  <section class="sec wrap" id="tienda" aria-labelledby="shop-h"><i class="float-spot" aria-hidden="true" data-float="case copla-de-madrugada" data-s="9" data-ms="18" style="--fx:84%;--fy:calc(var(--pad) + 3vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="cd nuits-de-saint-jacques" data-s="6" style="--fx:68%;--fy:calc(var(--pad) + 7vw)"></i>
+  <section class="sec wrap" id="tienda" aria-labelledby="shop-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.7" style="--bx:60%;--by:-8%;--bs:min(44vw,620px)"></i><i class="float-spot" aria-hidden="true" data-float="case copla-de-madrugada" data-s="9" data-ms="18" style="--fx:84%;--fy:calc(var(--pad) + 3vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="cd nuits-de-saint-jacques" data-s="6" style="--fx:68%;--fy:calc(var(--pad) + 7vw)"></i>
     <div class="shop-head">
       <div><h2 class="display h2" id="shop-h" data-split>New in this <em>week</em></h2>
       <p class="lead" data-r="up" style="margin-top:18px">Used discs are graded, cleaned and play-tested before they reach the racks.</p></div>
@@ -135,13 +135,13 @@ export function shopSec() {
 
 export function sessionsSec() {
   return `
-  <section class="sec wrap sessions" id="sesiones" aria-labelledby="ses-h" data-invert><i class="float-spot" aria-hidden="true" data-float="vinyl second-set-unreleased" data-s="15" data-ms="26" style="--fx:91%;--fy:calc(var(--pad) + 4vw);--mx:90%;--my:calc(var(--pad) - 40px)"></i>
+  <section class="sec wrap sessions" id="sesiones" aria-labelledby="ses-h" data-invert><i class="ht-moon m-accent" aria-hidden="true" data-depth="0.6" style="--bx:-20%;--by:42%;--bs:min(56vw,780px)"></i><i class="float-spot" aria-hidden="true" data-float="vinyl second-set-unreleased" data-s="15" data-ms="26" style="--fx:91%;--fy:calc(var(--pad) + 4vw);--mx:90%;--my:calc(var(--pad) - 40px)"></i>
     <div class="head"><h2 class="display h2" id="ses-h" data-split>On Thursdays the racks move to the <em>walls</em></h2>
     <p class="lead" data-r="up" style="color:inherit">Concerts and listening clubs for about 60 people, between 20:00 and 22:30. Reserve at the counter or by phone.</p></div>
     <ol class="ses-list" id="ses-list">
       ${sessions.map((s) => `<li class="ses-row" data-r="up">
         <div class="date">${s.day}<small>${s.month}, Thursday</small></div>
-        <div class="media">${ph(s.img, s.tone, '4/3', { alt: s.kind })}</div>
+        <div class="media" data-ht>${ph(s.img, s.tone, '4/3', { alt: s.kind })}</div>
         <div class="txt"><h3>${esc(s.title)}</h3><p class="who">${esc(s.who)}</p></div>
         <dl><dt>Format</dt><dd>${esc(s.kind)}</dd><dt>Starts</dt><dd>${s.time}, doors 20:00</dd><dt>Entry</dt><dd>${esc(s.price)}</dd></dl>
       </li>`).join('')}
@@ -156,7 +156,7 @@ export function magazine() {
     <div class="mag-top">
       <div class="mag-title"><h2 class="display h2" id="mag-h" data-split>Pista <em>Oculta</em></h2><p class="muted" data-r="up">The shop magazine, every other Wednesday.</p></div>
       <a class="mag-feature" href="#/revista/${f.slug}" data-open="revista/${f.slug}" data-cursor="Read">
-        <div class="frame" data-r="clipUp">${ph(f.img, f.tone, '3/2', { over: true, alt: f.title })}</div>
+        <div class="frame" data-ht>${ph(f.img, f.tone, '3/2', { over: true, alt: f.title })}</div>
       </a>
       <div class="mag-feature-text">
         <h3>${esc(f.title)}</h3>
@@ -181,7 +181,7 @@ export function peopleSec() {
       ${people.map((p) => {
         const pick = albumBy(p.pick);
         return `<article class="person" data-r="up">
-          <div class="frame">${ph(p.img, p.tone, '4/5', { alt: p.role })}</div>
+          <div class="frame" data-ht>${ph(p.img, p.tone, '4/5', { alt: p.role })}</div>
           <div class="nm">${esc(p.name)}</div>
           <div class="role mono">${esc(p.role)}, since ${p.since}</div>
           <p>${esc(p.bio)}</p>
@@ -194,7 +194,7 @@ export function peopleSec() {
 
 export function visit() {
   return `
-  <section class="sec wrap" id="visita" aria-labelledby="vis-h"><i class="float-spot" aria-hidden="true" data-float="case sonatas-for-a-small-room" data-s="10" data-ms="18" style="--fx:72%;--fy:calc(var(--pad) + 4vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="vinyl goldberg-in-gracia" data-s="12" style="--fx:91%;--fy:calc(var(--pad) + 1vw)"></i>
+  <section class="sec wrap" id="visita" aria-labelledby="vis-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.5" style="--bx:-14%;--by:34%;--bs:min(40vw,560px)"></i><i class="float-spot" aria-hidden="true" data-float="case sonatas-for-a-small-room" data-s="10" data-ms="18" style="--fx:72%;--fy:calc(var(--pad) + 4vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="vinyl goldberg-in-gracia" data-s="12" style="--fx:91%;--fy:calc(var(--pad) + 1vw)"></i>
     <div class="visit">
       <div class="visit-head">
         <h2 class="display h2" id="vis-h" data-split>Find us below <em>Montjuïc</em></h2>
