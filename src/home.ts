@@ -32,6 +32,19 @@ export function fitWord(el: HTMLElement, box: HTMLElement, share = 1) {
 // The floating records are drawn by three.js (hero3d.ts), loaded after first paint.
 const heroShared = { introAt: -1 };
 
+/**
+ * Loads the 3D records and gets their shaders and textures onto the GPU.
+ * Started at boot, while the loader counts, so the intro plays on a warm GPU.
+ * Resolves when ready, or failed: the page never waits on it for long.
+ */
+let heroGL: Promise<void> | null = null;
+export function startHeroGL() {
+  heroGL ??= import('./hero3d')
+    .then((m) => m.mountHeroGL($('.hero'), $('#hero-stage'), heroShared))
+    .catch((err) => console.warn('Hero 3D unavailable', err));
+  return heroGL;
+}
+
 export function heroIntro() {
   const chars = $$('.hero-word h1 .ch');
   const tl = gsap.timeline();
@@ -53,9 +66,7 @@ export function hero() {
   // live open status
   $$('[data-status]').forEach((el) => (el.textContent = openStatus().label));
 
-  import('./hero3d')
-    .then((m) => m.mountHeroGL(hero, $('#hero-stage'), heroShared))
-    .catch((err) => console.warn('Hero 3D unavailable', err));
+  startHeroGL();
 
   if (env.reduced) return;
 
