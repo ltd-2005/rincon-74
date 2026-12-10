@@ -199,30 +199,39 @@ function mountHome() {
   initSheet((id) => goto(id));
   // records floating around the rest of the page load once the page is idle
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
+  // and only once the intro has finished, so their GPU warm-up never lands on the curtain lift
   const floaters = () => idle(() => import('./float3d').then((m) => m.mountFloaters(main)).catch((err) => console.warn('Floating records unavailable', err)));
-  if (document.readyState === 'complete') floaters(); else addEventListener('load', floaters, { once: true });
+  introDone.then(() => { if (document.readyState === 'complete') floaters(); else addEventListener('load', floaters, { once: true }); });
 }
+
+let introEnd: () => void;
+const introDone = new Promise<void>((r) => (introEnd = r));
 
 async function intro() {
   const loader = document.getElementById('loader')!;
-  const seen = sessionStorage.getItem('rincon74-intro');
+  let seen: string | null = null;
+  try { seen = sessionStorage.getItem('rincon74-intro'); sessionStorage.setItem('rincon74-intro', '1'); } catch { /* storage blocked */ }
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
+  // the curtain lifts when fonts, the hero photo and the 3D records are ready, never later than 2.6 s
+  const heroImg = document.querySelector<HTMLImageElement>('#hero-bg img');
+  const heroPhoto = heroImg ? heroImg.decode().catch(() => {}) : Promise.resolve();
+  const ready = Promise.race([Promise.all([fonts, heroPhoto, home.startHeroGL()]), new Promise((r) => setTimeout(r, 2600))]);
   if (env.reduced || seen || location.hash.startsWith('#/')) {
     loader.remove();
     await fonts;
     mountHome();
     home.heroIntro();
     ScrollTrigger.refresh();
+    introEnd();
     return;
   }
-  sessionStorage.setItem('rincon74-intro', '1');
   lockScroll();
   const t = document.getElementById('loader-t')!;
   const prog = { v: 0 };
   const count = gsap.to(prog, { v: 1, duration: 1.3, ease: 'quiet', onUpdate: () => { t.textContent = `Track ${String(Math.max(1, Math.round(prog.v * 12))).padStart(2, '0')}`; gsap.set('#loader-bar', { scaleX: prog.v }); } });
-  await Promise.all([fonts, count]);
+  await Promise.all([ready, count]);
   mountHome();
-  gsap.timeline({ onComplete: () => { loader.remove(); unlockScroll(); ScrollTrigger.refresh(); } })
+  gsap.timeline({ onComplete: () => { loader.remove(); unlockScroll(); ScrollTrigger.refresh(); introEnd(); } })
     .to('.loader-in', { y: -40, opacity: 0, duration: 0.5, ease: 'quiet' })
     .to(loader, { yPercent: -118, duration: 1.15, ease: 'architect' }, 0.25)
     .add(home.heroIntro(), 0.6);

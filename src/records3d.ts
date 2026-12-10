@@ -61,7 +61,15 @@ function coverTexture(a: Album, aniso: number) {
   x.globalAlpha = 0.8; x.font = `600 21px ${bodyFace}`;
   x.fillText(a.artist.toUpperCase(), 36, 470);
   const t = colorTex(c); t.anisotropy = aniso;
-  if (images[`cover-${a.slug}`]) bestUrl(`cover-${a.slug}`, coverTexW).then((src) => src && new THREE.TextureLoader().load(src, (img) => { img.colorSpace = THREE.SRGBColorSpace; img.anisotropy = aniso; (t as THREE.Texture).image = img.image; t.needsUpdate = true; texLoaded(); }));
+  // the photo is decoded off the main thread before it replaces the placeholder,
+  // so its upload never waits on a decode inside a frame
+  if (images[`cover-${a.slug}`]) bestUrl(`cover-${a.slug}`, coverTexW).then(async (src) => {
+    if (!src) return;
+    const img = new Image();
+    img.src = src;
+    try { await img.decode(); } catch { return; }
+    (t as THREE.Texture).image = img; t.needsUpdate = true; texLoaded();
+  });
   return t;
 }
 
@@ -263,4 +271,33 @@ export function makeKit(aniso: number) {
     return { g: kind === 'cd' ? cd(a) : vinyl(a) };
   };
   return { build };
+}
+
+const yieldTask = () => new Promise<void>((r) => setTimeout(r, 0));
+const TEX_SLOTS = ['map', 'roughnessMap', 'anisotropyMap', 'iridescenceMap', 'iridescenceThicknessMap'] as const;
+
+/**
+ * Compiles every shader and uploads every texture before the first visible
+ * frame, so no frame (the intro, a scroll) stalls on them later. Shaders
+ * compile in parallel off the main thread where the browser allows it
+ * (KHR_parallel_shader_compile); textures go up one per task.
+ * Objects must be visible while compiling: three.js skips hidden ones.
+ * Leaves the canvas at 64 px: callers size it afterwards.
+ */
+export async function warmGPU(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, roots: THREE.Object3D[]) {
+  const was = roots.map((o) => o.visible);
+  roots.forEach((o) => (o.visible = true));
+  try { await r.compileAsync(scene, camera); } catch { /* falls back to compiling on first draw */ }
+  const texs = new Set<THREE.Texture>();
+  scene.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+    if (!m) return;
+    for (const k of TEX_SLOTS) { const t = (m as unknown as Record<string, THREE.Texture | null>)[k]; if (t) texs.add(t); }
+  });
+  for (const t of texs) { r.initTexture(t); await yieldTask(); }
+  // one real draw, while the canvas is not on the page yet: drivers finish
+  // linking shaders and laying out textures on first use, not on compile
+  r.setSize(64, 64, false);
+  r.render(scene, camera);
+  roots.forEach((o, i) => (o.visible = was[i]));
 }
