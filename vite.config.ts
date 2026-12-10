@@ -61,8 +61,31 @@ function images(): Plugin {
   };
 }
 
+/**
+ * Starts the critical downloads with the HTML instead of one hop later:
+ * the two Latin font files (the intro waits on them) and the 3D records
+ * (fetched at boot so the intro can play on a warm GPU).
+ */
+function earlyFetch(): Plugin {
+  return {
+    name: 'rincon-early-fetch',
+    apply: 'build',
+    transformIndexHtml(_html, ctx) {
+      if (!ctx.bundle) return [];
+      const out = Object.values(ctx.bundle);
+      const fonts = out.filter((f) => f.type === 'asset' && /\/(anybody-latin-standard|hanken-grotesk-latin-wght)-normal-[^/]*\.woff2$/.test('/' + f.fileName));
+      const hero = out.find((f) => f.type === 'chunk' && f.facadeModuleId?.endsWith('/src/hero3d.ts'));
+      const chunks = hero && hero.type === 'chunk' ? [hero.fileName, ...hero.imports.filter((i) => !(ctx.bundle![i] as { isEntry?: boolean }).isEntry)] : [];
+      return [
+        ...fonts.map((f) => ({ tag: 'link', injectTo: 'head' as const, attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `./${f.fileName}`, crossorigin: '' } })),
+        ...chunks.map((c) => ({ tag: 'link', injectTo: 'head' as const, attrs: { rel: 'modulepreload', href: `./${c}`, fetchpriority: 'low' } })),
+      ];
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [images()],
+  plugins: [images(), earlyFetch()],
   build: { target: 'es2020', assetsInlineLimit: 0 },
 });

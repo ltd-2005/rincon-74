@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { gsap, ScrollTrigger, env } from './core';
 import { albumBy } from './data';
-import { CASE_H, fontsReady, litScene, makeKit, makeRenderer, onTexture, type Kind } from './records3d';
+import { CASE_H, fontsReady, litScene, makeKit, makeRenderer, onTexture, warmGPU, type Kind } from './records3d';
 interface Spec {
   kind: Kind; slug: string;
   x: number; y: number; z: number; // x, y: share of the hero (0..1), z: depth in world units (camera at 10)
@@ -48,6 +48,7 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
   const coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
   const small = () => hero.clientWidth < 768;
   const dprCap = env.lowPower || coarse ? 1.5 : 1.75;
+  let visible = true, dirty = true; // first, since cover photos can arrive while the GPU warms up
 
   const back = makeRenderer('hero-gl back', env.lowPower);
   const front = makeRenderer('hero-gl front', env.lowPower);
@@ -80,6 +81,8 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
     });
   });
 
+  const hitOrder = items.filter((i) => i.hit).sort((a, b) => b.spec.z - a.spec.z); // front layer first
+
   /* screen-reader and keyboard access: one real button per case */
   const picks = document.createElement('div');
   picks.className = 'hero-picks';
@@ -93,6 +96,13 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
     b.addEventListener('blur', () => { if (focused === it) focused = null; });
     picks.appendChild(b);
   });
+
+  // every shader and texture is ready before the intro starts, so the curtain lift never stalls
+  const roots = items.map((i) => i.root);
+  await Promise.all([
+    warmGPU(back, scenes[0], camera, roots.filter((_, i) => !items[i].spec.front)),
+    warmGPU(front, scenes[1], camera, roots.filter((_, i) => items[i].spec.front)),
+  ]);
 
   stage.prepend(back.domElement);
   stage.append(front.domElement, picks);
@@ -150,7 +160,6 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
   ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onUpdate: (s) => { scrollT = s.progress; if (env.reduced) dirty = true; } });
 
   /* visibility */
-  let visible = true, dirty = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '80px' }).observe(hero);
 
   new ResizeObserver(resize).observe(hero);
@@ -167,7 +176,8 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
     const now = performance.now() / 1000;
     const dt = Math.min(0.05, now - last);
     last = now;
-    if (!visible || document.hidden) return;
+    // nothing to draw off screen, in a background tab, or under an open detail page
+    if (!visible || document.hidden || document.body.classList.contains('sheet-flow')) return;
     if (env.reduced && !dirty) return;
     dirty = false;
     const t = now - t0;
@@ -191,8 +201,7 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
     let hit: Item | null = null;
     if (ptr.has && env.fine && scrollT < 0.4) {
       ray.setFromCamera(ptr.ndc, camera);
-      const cand = items.filter((i) => i.hit).sort((a, b) => b.spec.z - a.spec.z);
-      for (const it of cand) { if (ray.intersectObjects(it.hit!, false).length) { hit = it; break; } }
+      for (const it of hitOrder) { if (ray.intersectObjects(it.hit!, false).length) { hit = it; break; } }
     }
     if (hit !== hovered) {
       hovered = hit;

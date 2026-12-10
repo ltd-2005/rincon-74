@@ -7,7 +7,7 @@
  */
 import * as THREE from 'three';
 import { gsap, env } from './core';
-import { CASE_H, CASE_W, fontsReady, litScene, makeKit, makeRenderer, onTexture, type Kind } from './records3d';
+import { CASE_H, CASE_W, fontsReady, litScene, makeKit, makeRenderer, onTexture, warmGPU, type Kind } from './records3d';
 
 const FOV = 30, CAM_Z = 10;
 
@@ -56,6 +56,9 @@ export async function mountFloaters(main: HTMLElement) {
   const opener = document.createElement('button');
   opener.type = 'button'; opener.tabIndex = -1; opener.className = 'float-open'; opener.setAttribute('aria-hidden', 'true');
   main.append(opener);
+
+  // compile and upload everything first, so the first record to come into view never stalls the scroll
+  await warmGPU(renderer, scene, camera, items.map((i) => i.root));
 
   main.appendChild(renderer.domElement); // last of the z -1 layers: above the plum wash and the halftone moons
 
