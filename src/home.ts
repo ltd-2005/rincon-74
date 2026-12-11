@@ -165,8 +165,9 @@ export function marquee() {
   ScrollTrigger.create({ trigger: m, start: 'top bottom', end: 'bottom top', onToggle: (s) => (visible = s.isActive) });
   m.parentElement!.addEventListener('pointerenter', () => gsap.to({ v: slow }, { v: 0.2, duration: 0.6, onUpdate() { slow = this.targets()[0].v; } }));
   m.parentElement!.addEventListener('pointerleave', () => gsap.to({ v: slow }, { v: 1, duration: 0.8, onUpdate() { slow = this.targets()[0].v; } }));
-  gsap.ticker.add((_t, dt) => {
+  gsap.ticker.add((_t, rawDt) => {
     if (!visible || !w) return;
+    const dt = Math.min(rawDt, 50); // lagSmoothing is off, so a tab switch or hitch must not throw the strip sideways
     const v = lenis ? lenis.velocity : 0;
     if (Math.abs(v) > 0.5) dir = v > 0 ? 1 : -1;
     x -= (0.06 * dt * dir + v * 0.6) * slow;
