@@ -68,6 +68,8 @@ function coverTexture(a: Album, aniso: number) {
     const img = new Image();
     img.src = src;
     try { await img.decode(); } catch { return; }
+    // the placeholder was uploaded as 512 px immutable storage; a bigger cover needs fresh storage
+    t.dispose();
     (t as THREE.Texture).image = img; t.needsUpdate = true; texLoaded();
   });
   return t;
