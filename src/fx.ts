@@ -5,7 +5,7 @@
    - scroll parallax: the halftone moons and the team portraits move at their own speeds
    - kinetic type: hero letters stretch as they sink, headings lean with scroll speed,
      the footer wordmark swells in width and weight where the hand (or the scroll) is */
-import { gsap, ScrollTrigger, env } from './core';
+import { gsap, ScrollTrigger, env, rectOf } from './core';
 
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
 
@@ -164,8 +164,9 @@ export function cursorDepth() {
     const my = gsap.quickTo(svg, 'y', { duration: 1.2, ease: 'power3.out' });
     const tx = top.map((el) => gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' }));
     const ty = top.map((el) => gsap.quickTo(el, 'y', { duration: 1, ease: 'power3.out' }));
+    const rect = rectOf(map);
     map.addEventListener('pointermove', (e) => {
-      const r = map.getBoundingClientRect();
+      const r = rect();
       const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
       mx(-nx * r.width * 0.06); my(-ny * r.height * 0.06);
       tx.forEach((f) => f(-nx * 14)); ty.forEach((f) => f(-ny * 10));

@@ -6,8 +6,8 @@
  * the screen. Glare and tilt follow the pointer, cases pop their disc on hover.
  */
 import * as THREE from 'three';
-import { gsap, env } from './core';
-import { CASE_H, CASE_W, fontsReady, litScene, makeKit, makeRenderer, onTexture, warmGPU, type Kind } from './records3d';
+import { gsap, ScrollTrigger, env } from './core';
+import { CASE_H, CASE_W, fontsReady, litScene, makeKit, makeRenderer, onTexture, qualityGovernor, warmGPU, type Kind } from './records3d';
 
 const FOV = 30, CAM_Z = 10;
 
@@ -15,7 +15,7 @@ interface Floater {
   el: HTMLElement; kind: Kind; slug: string;
   root: THREE.Group; tilt: THREE.Group; spin: THREE.Object3D;
   disc?: THREE.Object3D; hit?: THREE.Object3D[];
-  near: boolean; pop: number; ph: number[]; base: [number, number, number];
+  near: boolean; left: number; top: number; pop: number; ph: number[]; base: [number, number, number];
 }
 
 export async function mountFloaters(main: HTMLElement) {
@@ -46,7 +46,7 @@ export async function mountFloaters(main: HTMLElement) {
     scene.add(root);
     const r = (n: number) => (Math.random() - 0.5) * n;
     return {
-      el, kind, slug, root, tilt, spin, disc, hit, near: false, pop: 0,
+      el, kind, slug, root, tilt, spin, disc, hit, near: false, left: 0, top: 0, pop: 0,
       ph: [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, 0.6 + Math.random() * 0.4],
       base: [r(0.6) + (kind === 'case' ? 0 : 0.2), r(0.8), r(0.5)],
     };
@@ -65,9 +65,18 @@ export async function mountFloaters(main: HTMLElement) {
   /* sizing */
   let W = 1, H = 1, k = 1;
   const visH = 2 * CAM_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  let quality = 1;
+  const gov = qualityGovernor((q) => { quality = q; resize(); });
+  // anchors are zero-size and nothing is pinned, so measure each once (page coordinates)
+  // and derive the on-screen position from the scroll offset: no layout reads while drawing
+  const measure = () => {
+    const y = scrollY;
+    const rects = items.map((i) => i.el.getBoundingClientRect()); // read all first
+    items.forEach((i, n) => { i.left = rects[n].left; i.top = rects[n].top + y; });
+  };
   const resize = () => {
     W = innerWidth; H = innerHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap));
+    renderer.setPixelRatio(Math.max(0.75, Math.min(devicePixelRatio || 1, dprCap) * quality));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
@@ -76,6 +85,10 @@ export async function mountFloaters(main: HTMLElement) {
   };
   addEventListener('resize', resize, { passive: true });
   resize();
+  measure();
+  new ResizeObserver(() => { measure(); dirty = true; }).observe(document.body);
+  ScrollTrigger.addEventListener('refresh', measure);
+  document.fonts?.ready.then(measure);
 
   /* which anchors are near the screen */
   let nearCount = 0;
@@ -121,7 +134,8 @@ export async function mountFloaters(main: HTMLElement) {
 
   function frame() {
     const now = performance.now() / 1000;
-    const dt = Math.min(0.05, now - last);
+    const raw = now - last;
+    const dt = Math.min(0.05, raw);
     last = now;
     if (document.hidden) return;
     const off = !nearCount || document.body.classList.contains('sheet-flow');
@@ -143,8 +157,8 @@ export async function mountFloaters(main: HTMLElement) {
     lamp.position.set(ptr.sx * visH * camera.aspect * 0.9, -ptr.sy * visH * 0.9, 7);
     scene.environmentRotation.set(ptr.sy * 0.9, ptr.sx * 1.6, 0);
 
-    // read every anchor first, then move the objects
-    const rects = items.map((i) => (i.near ? i.el.getBoundingClientRect() : null));
+    gov(raw);
+    const sy = scrollY; // one scroll read; anchor positions are cached
 
     let hit: Floater | null = null;
     if (ptr.mouse && env.fine && !env.reduced) {
@@ -156,8 +170,8 @@ export async function mountFloaters(main: HTMLElement) {
     const fl = env.reduced ? 0 : 1;
     const kPop = lerpK(env.reduced ? 1e3 : 4.2, dt);
     items.forEach((it, i) => {
-      const r = rects[i];
-      if (!r) return;
+      if (!it.near) return;
+      const r = { left: it.left, top: it.top - sy };
       const size = (parseFloat((W < 768 ? it.el.dataset.ms : it.el.dataset.s) || '0') / 100) * W * k;
       const cy = r.top - H / 2; // px from the middle of the screen
       const [p1, p2, p3, sp] = it.ph;

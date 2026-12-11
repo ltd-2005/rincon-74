@@ -148,6 +148,25 @@ export function litScene(r: THREE.WebGLRenderer) {
   return { scene, lamp };
 }
 
+/**
+ * Adaptive resolution: watches the real frame time while a renderer is drawing and steps
+ * the pixel ratio down when frames run long (slow phones, busy GPUs), then back up when
+ * there is plenty of headroom. Returns tick(rawDtSeconds); onChange(q) gets a 0.65..1 factor.
+ */
+export function qualityGovernor(onChange: (q: number) => void) {
+  const levels = [1, 0.8, 0.65];
+  let lvl = 0, avg = 1 / 60, slow = 0, fast = 0, cool = 0;
+  return (dt: number) => {
+    if (dt > 0.25) return; // a stall (tab switch, curtain), not a trend
+    avg += (dt - avg) * 0.08;
+    cool -= dt;
+    slow = avg > 0.028 ? slow + 1 : 0;
+    fast = avg < 0.0185 ? fast + 1 : 0;
+    if (slow > 40 && lvl < levels.length - 1) { lvl++; slow = 0; cool = 6; onChange(levels[lvl]); }
+    else if (fast > 360 && cool <= 0 && lvl > 0) { lvl--; fast = 0; cool = 6; onChange(levels[lvl]); }
+  };
+}
+
 export function makeRenderer(cls: string, lowPower: boolean) {
   const r = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true, powerPreference: 'high-performance' });
   r.outputColorSpace = THREE.SRGBColorSpace;
