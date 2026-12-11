@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { gsap, ScrollTrigger, env } from './core';
 import { albumBy } from './data';
-import { CASE_H, fontsReady, litScene, makeKit, makeRenderer, onTexture, warmGPU, type Kind } from './records3d';
+import { CASE_H, fontsReady, litScene, makeKit, makeRenderer, onTexture, qualityGovernor, warmGPU, type Kind } from './records3d';
 interface Spec {
   kind: Kind; slug: string;
   x: number; y: number; z: number; // x, y: share of the hero (0..1), z: depth in world units (camera at 10)
@@ -108,10 +108,11 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
   stage.append(front.domElement, picks);
 
   /* sizing */
-  let W = 1, H = 1, sizeK = 1;
+  let W = 1, H = 1, sizeK = 1, quality = 1;
+  const gov = qualityGovernor((q) => { quality = q; resize(); });
   const resize = () => {
     W = hero.clientWidth; H = hero.clientHeight;
-    const dpr = Math.min(devicePixelRatio || 1, dprCap);
+    const dpr = Math.max(0.75, Math.min(devicePixelRatio || 1, dprCap) * quality);
     [back, front].forEach((r) => { r.setPixelRatio(dpr); r.setSize(W, H, false); });
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
@@ -137,11 +138,12 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
   let focused: Item | null = null, hovered: Item | null = null;
   const ray = new THREE.Raycaster();
   if (!env.reduced) {
+    // the hero sits at the top of the page: its box is W x H and its top edge is -scrollY, so no layout read per move
     hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      ptr.tx = (e.clientX - r.left) / r.width - 0.5;
-      ptr.ty = (e.clientY - r.top) / r.height - 0.5;
-      ptr.ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      const left = hero.offsetLeft, top = -scrollY;
+      ptr.tx = (e.clientX - left) / W - 0.5;
+      ptr.ty = (e.clientY - top) / H - 0.5;
+      ptr.ndc.set(((e.clientX - left) / W) * 2 - 1, -((e.clientY - top) / H) * 2 + 1);
       ptr.has = e.pointerType === 'mouse';
       lastMove = performance.now();
     }, { passive: true });
@@ -174,10 +176,12 @@ export async function mountHeroGL(hero: HTMLElement, stage: HTMLElement, shared:
 
   function frame() {
     const now = performance.now() / 1000;
-    const dt = Math.min(0.05, now - last);
+    const raw = now - last;
+    const dt = Math.min(0.05, raw);
     last = now;
     // nothing to draw off screen, in a background tab, or under an open detail page
     if (!visible || document.hidden || document.body.classList.contains('sheet-flow')) return;
+    gov(raw);
     if (env.reduced && !dirty) return;
     dirty = false;
     const t = now - t0;

@@ -236,7 +236,7 @@ section { position: relative; }
 .hero-bg { position: absolute; inset: -6%; }
 .hero-bg .ph { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
 .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 70%, rgb(30 20 28 / .35), rgb(20 14 20 / .78)), linear-gradient(180deg, rgb(20 16 22 / .5), transparent 30%, rgb(20 16 22 / .65)); }
-.hero-light { position: absolute; width: 60vmax; height: 60vmax; left: 0; top: 0; margin: -30vmax 0 0 -30vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(221 106 53 / .22), transparent); mix-blend-mode: screen; pointer-events: none; }
+.hero-light { position: absolute; width: 60vmax; height: 60vmax; left: 0; top: 0; margin: -30vmax 0 0 -30vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(221 106 53 / .22), transparent); pointer-events: none; }
 .hero-stage { position: absolute; inset: 0; touch-action: pan-y; }
 .hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0; transition: opacity .9s var(--e-quiet); }
 .hero-gl.front { z-index: 3; pointer-events: none; }

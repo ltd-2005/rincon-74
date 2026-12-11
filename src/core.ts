@@ -137,3 +137,13 @@ export function announce(msg: string) {
   const a = document.getElementById('announce');
   if (a) a.textContent = msg;
 }
+
+/** A element's box, measured at most once per scroll or resize: pointer handlers call it
+    every move without forcing layout, and it re-reads only after the page has moved. */
+let rectStamp = 0;
+addEventListener('scroll', () => rectStamp++, { passive: true });
+addEventListener('resize', () => rectStamp++, { passive: true });
+export function rectOf(el: Element) {
+  let r: DOMRect | null = null, at = -1;
+  return () => (r && at === rectStamp ? r : ((at = rectStamp), (r = el.getBoundingClientRect())));
+}

@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, SplitText, Flip, env, lenis, sc } from './core';
+import { gsap, ScrollTrigger, SplitText, Flip, env, lenis, rectOf, sc } from './core';
 import { shop } from './data';
 import { footWave } from './fx';
 
@@ -142,8 +142,9 @@ export function collections() {
     gsap.set(f, { transformPerspective: 1100 });
     const rx = gsap.quickTo(f, 'rotationX', { duration: 0.9, ease: 'power3.out' });
     const ry = gsap.quickTo(f, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    const rect = rectOf(f);
     f.addEventListener('pointermove', (e) => {
-      const r = f.getBoundingClientRect();
+      const r = rect();
       const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
       rx((0.5 - ny) * 7); ry((nx - 0.5) * 9);
       f.style.setProperty('--gx', `${nx * 100}%`); f.style.setProperty('--gy', `${ny * 100}%`);
@@ -232,8 +233,9 @@ export function tiltCases(root: ParentNode) {
     const glare = card.querySelector<HTMLElement>('.glare');
     const rx = gsap.quickTo(body, 'rotationX', { duration: 0.6, ease: 'power3.out' });
     const ry = gsap.quickTo(body, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+    const rect = rectOf(card);
     card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
+      const r = rect();
       const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
       rx(-ny * 18); ry(nx * 22);
       glare?.style.setProperty('--gx', `${50 + nx * 90}%`);
