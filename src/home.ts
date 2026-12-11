@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, SplitText, Flip, env, lenis, rectOf } from './core';
+import { gsap, ScrollTrigger, SplitText, Flip, env, lenis, rectOf, sc } from './core';
 import { shop } from './data';
 import { footWave } from './fx';
 
@@ -98,7 +98,7 @@ export function hero() {
     bx(-nx * 36); by(-ny * 24);
     lx(e.clientX); ly(e.clientY);
     charQ.forEach((c) => {
-      const dx = e.clientX - c.cx, dy = e.clientY + scrollY - c.cy;
+      const dx = e.clientX - c.cx, dy = e.clientY + sc.y - c.cy;
       const f = Math.max(0, 1 - Math.hypot(dx, dy) / 380);
       c.y(f * 46 * Math.sign(dy || 1)); c.r(-f * 7 * Math.sign(dx || 1));
     });

@@ -5,7 +5,7 @@
    - scroll parallax: the halftone moons and the team portraits move at their own speeds
    - kinetic type: hero letters stretch as they sink, headings lean with scroll speed,
      the footer wordmark swells in width and weight where the hand (or the scroll) is */
-import { gsap, ScrollTrigger, env, rectOf } from './core';
+import { gsap, ScrollTrigger, env, rectOf, sc } from './core';
 
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
 
@@ -210,9 +210,9 @@ export function headingLean() {
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target as HTMLElement) : seen.delete(e.target as HTMLElement))));
   heads.forEach((h) => { h.style.transformOrigin = '0 100%'; io.observe(h); });
   const lean = { v: 0 };
-  let lastY = scrollY, cur = 0;
+  let lastY = sc.y, cur = 0;
   gsap.ticker.add((_t, dt) => {
-    const y = scrollY;
+    const y = sc.y;
     const speed = (y - lastY) / Math.max(dt, 1); // px per ms, works for wheel and touch
     lastY = y;
     lean.v = gsap.utils.clamp(-5, 5, -speed * 1.6);
@@ -238,10 +238,14 @@ export function footWave(refit: () => void) {
   const chars = $$('.ch', fill);
   const cur = chars.map(() => ({ w: 140, g: 800 }));
   let centers: number[] = [];
-  const measure = () => (centers = chars.map((c) => { const r = c.getBoundingClientRect(); return r.left + r.width / 2; }));
+  let maxY = 0, footH = 1;
+  const measure = () => {
+    centers = chars.map((c) => { const r = c.getBoundingClientRect(); return r.left + r.width / 2; });
+    maxY = document.documentElement.scrollHeight - innerHeight; footH = foot.offsetHeight;
+  };
   let focus = -1; // viewport x of the swell, -1 for none
   let visible = false, settled = true;
-  ScrollTrigger.create({ trigger: foot, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; if (visible) measure(); } });
+  ScrollTrigger.create({ trigger: foot, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; if (visible) measure(); }, onRefresh: measure });
   addEventListener('resize', () => visible && measure());
 
   if (env.fine) {
@@ -251,10 +255,9 @@ export function footWave(refit: () => void) {
   // touch screens: the swell sweeps left to right while the footer slides into view
   let lastY = -1;
   const sweep = () => {
-    if (env.fine || scrollY === lastY) return;
-    lastY = scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = 1 - (max - scrollY) / Math.max(1, foot.offsetHeight);
+    if (env.fine || sc.y === lastY) return;
+    lastY = sc.y;
+    const p = 1 - (maxY - sc.y) / Math.max(1, footH);
     focus = p > 0.05 && p < 0.97 ? -innerWidth * 0.15 + (p / 0.97) * innerWidth * 1.3 : -1;
     settled = false;
   };

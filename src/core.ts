@@ -6,7 +6,7 @@ import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip, CustomEase);
-gsap.config({ force3D: true });
+gsap.config({ force3D: 'auto' });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 CustomEase.create('architect', '.76,0,.24,1');
@@ -26,6 +26,11 @@ export const env = {
 export { gsap, ScrollTrigger, SplitText, Flip };
 
 export let lenis: Lenis | null = null;
+
+/** Cached scroll position. Reading scrollY inside a ticker, after styles were written, forces a layout flush;
+    the scroll event fires before the frame's work, so it is read once there and shared. */
+export const sc = { y: scrollY };
+addEventListener('scroll', () => { sc.y = scrollY; }, { passive: true });
 
 export function startLenis() {
   if (env.reduced) return null;
