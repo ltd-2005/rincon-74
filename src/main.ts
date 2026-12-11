@@ -171,7 +171,11 @@ if (env.fine && !env.reduced) {
   const cx = gsap.quickTo(cur, 'x', { duration: 0.22, ease: 'power3.out' });
   const cy = gsap.quickTo(cur, 'y', { duration: 0.22, ease: 'power3.out' });
   let ang = 0;
-  addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); ang += 4; cur.style.setProperty('--ang', `${ang}deg`); }, { passive: true });
+  let angQ = false;
+  addEventListener('pointermove', (e) => {
+    cx(e.clientX); cy(e.clientY); ang += 4;
+    if (!angQ) { angQ = true; requestAnimationFrame(() => { angQ = false; cur.style.setProperty('--ang', `${ang}deg`); }); }
+  }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     const t = e.target as HTMLElement;
     const big = t.closest<HTMLElement>('[data-cursor]');
