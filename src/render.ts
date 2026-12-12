@@ -319,7 +319,6 @@ export function page() {
   </aside>
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"><div class="sheet-scroll" id="sheet-scroll"><div id="sheet-content"></div></div></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><div class="dot"></div><div class="disc"><span></span></div></div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="loader" id="loader" aria-hidden="true"><div class="loader-in"><div class="loader-disc"></div><span class="mono" id="loader-t">Track 01</span><div class="loader-bar"><i id="loader-bar"></i></div></div></div>
   <p class="sr" id="announce" aria-live="polite"></p>`;

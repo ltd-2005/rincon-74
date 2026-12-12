@@ -13,7 +13,6 @@ import { loadAhead, warmPages } from './ahead';
 const root = document.documentElement;
 root.classList.add('js');
 if (!env.reduced) root.classList.add('motion');
-if (env.fine && !env.reduced) root.classList.add('has-cursor');
 if (new URLSearchParams(location.search).has('keys')) root.classList.add('show-keys');
 
 // theme: saved choice wins over the system
@@ -164,27 +163,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------------- Cursor ---------------- */
-if (env.fine && !env.reduced) {
-  const cur = document.getElementById('cursor')!;
-  const label = cur.querySelector('.disc span')!;
-  const cx = gsap.quickTo(cur, 'x', { duration: 0.22, ease: 'power3.out' });
-  const cy = gsap.quickTo(cur, 'y', { duration: 0.22, ease: 'power3.out' });
-  let ang = 0;
-  let angQ = false;
-  addEventListener('pointermove', (e) => {
-    cx(e.clientX); cy(e.clientY); ang += 4;
-    if (!angQ) { angQ = true; requestAnimationFrame(() => { angQ = false; cur.style.setProperty('--ang', `${ang}deg`); }); }
-  }, { passive: true });
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target as HTMLElement;
-    const big = t.closest<HTMLElement>('[data-cursor]');
-    cur.classList.toggle('big', !!big);
-    if (big) label.textContent = big.dataset.cursor!;
-    cur.classList.toggle('link', !big && !!t.closest('a, button, [role="button"]'));
-  });
-  document.addEventListener('pointerleave', () => cur.classList.remove('big'));
-}
 /* ---------------- Boot ---------------- */
 function mountHome() {
   const main = document.getElementById('main')!;
