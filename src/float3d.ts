@@ -15,7 +15,7 @@ interface Floater {
   el: HTMLElement; kind: Kind; slug: string;
   root: THREE.Group; tilt: THREE.Group; spin: THREE.Object3D;
   disc?: THREE.Object3D; hit?: THREE.Object3D[];
-  near: boolean; left: number; top: number; pop: number; ph: number[]; base: [number, number, number];
+  near: boolean; hide: boolean; ox: number; oy: number; left: number; top: number; pop: number; ph: number[]; base: [number, number, number];
 }
 
 export async function mountFloaters(main: HTMLElement) {
@@ -46,7 +46,7 @@ export async function mountFloaters(main: HTMLElement) {
     scene.add(root);
     const r = (n: number) => (Math.random() - 0.5) * n;
     return {
-      el, kind, slug, root, tilt, spin, disc, hit, near: false, left: 0, top: 0, pop: 0,
+      el, kind, slug, root, tilt, spin, disc, hit, near: false, hide: false, ox: 0, oy: 0, left: 0, top: 0, pop: 0,
       ph: [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, 0.6 + Math.random() * 0.4],
       base: [r(0.6) + (kind === 'case' ? 0 : 0.2), r(0.8), r(0.5)],
     };
@@ -74,6 +74,88 @@ export async function mountFloaters(main: HTMLElement) {
     const rects = items.map((i) => i.el.getBoundingClientRect()); // read all first
     items.forEach((i, n) => { i.left = rects[n].left; i.top = rects[n].top + y; });
   };
+  /*
+   * Keeping records off text. Records are locked to page coordinates (no parallax),
+   * so a clearance check against the page's text lines and controls is valid at every
+   * scroll position. For each record we take the worst-case radius (hover pop, drift,
+   * lift, tilt, a safety margin), then search outward from its anchor for the nearest
+   * spot where that circle touches no text line, button, pill, link or field. If no
+   * clear spot exists nearby, the record stays hidden at this viewport size.
+   */
+  type Box = [number, number, number, number]; // left, top, right, bottom in page px
+  const SKIP = '.sheet, .drawer, .menu, .loader, .toast, .scrim, .float-spot, script, style, noscript, canvas';
+  const CONTROLS = 'a, button, input, select, textarea, summary, label, [data-open], [role="button"]';
+  const collectObstacles = (): Box[] => {
+    const sx = scrollX, sy = scrollY, out: Box[] = [];
+    const add = (r: DOMRect | DOMRectReadOnly, pad = 0) => {
+      if (r.width < 1 || r.height < 1) return;
+      out.push([r.left + sx - pad, r.top + sy - pad, r.right + sx + pad, r.bottom + sy + pad]);
+    };
+    const strips = new Set<Element>();
+    const range = document.createRange();
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeValue && /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!el || el.closest(SKIP)) continue;
+      const strip = el.closest('.marquee');
+      if (strip) { strips.add(strip.parentElement || strip); continue; } // moving text: the whole strip
+      range.selectNodeContents(n);
+      for (const r of Array.from(range.getClientRects())) add(r);
+    }
+    strips.forEach((el) => add(el.getBoundingClientRect()));
+    main.querySelectorAll<HTMLElement>(CONTROLS).forEach((el) => {
+      if (el.closest(SKIP) || el.classList.contains('float-open')) return;
+      if (el.querySelector('img, picture, video, canvas, svg, figure')) return; // photo cards: the photo may sit over a record
+      const r = el.getBoundingClientRect();
+      if (r.width > innerWidth * 0.6 && r.height > 160) return;
+      add(r);
+    });
+    return out;
+  };
+  let solveTimer = 0, lastSolve = 0;
+  const solve = () => {
+    lastSolve = performance.now(); solveTimer = 0;
+    if (document.body.classList.contains('sheet-flow')) return; // page is frozen behind a detail view; keep the last result
+    const obs = collectObstacles();
+    const MARGIN = W < 768 ? 10 : 16;
+    const maxSearch = Math.max(180, W * 0.3);
+    items.forEach((it) => {
+      const size = (parseFloat((W < 768 ? it.el.dataset.ms : it.el.dataset.s) || '0') / 100) * W;
+      const half = it.kind === 'case' ? 0.5 * size * Math.hypot(1, CASE_H / CASE_W) : 0.5 * size;
+      const R = half * 1.15 * 1.06 + size * 0.14 + MARGIN; // pop, perspective, drift and lift, margin
+      const ax = it.left, ay = it.top;
+      const near = obs.filter((b) => b[2] > ax - maxSearch - R && b[0] < ax + maxSearch + R && b[3] > ay - maxSearch - R && b[1] < ay + maxSearch + R);
+      const clear = (x: number, y: number) => {
+        if (x - R < 2 || x + R > W - 16) return false; // keep fully on screen, clear of the scrollbar
+        for (const b of near) {
+          const dx = Math.max(b[0] - x, 0, x - b[2]), dy = Math.max(b[1] - y, 0, y - b[3]);
+          if (dx * dx + dy * dy < R * R) return false;
+        }
+        return true;
+      };
+      let best: [number, number] | null = clear(ax, ay) ? [0, 0] : null;
+      for (let d = 12; !best && d <= maxSearch; d += 12) {
+        const steps = Math.max(12, Math.round((2 * Math.PI * d) / 14));
+        let bd = Infinity;
+        for (let s = 0; s < steps; s++) {
+          const a = (s / steps) * 2 * Math.PI, ox = Math.cos(a) * d, oy = Math.sin(a) * d;
+          if (clear(ax + ox, ay + oy) && Math.hypot(ox, oy) < bd) { bd = Math.hypot(ox, oy); best = [ox, oy]; }
+        }
+      }
+      it.hide = !best;
+      if (best) { it.ox = best[0]; it.oy = best[1]; }
+      it.root.visible = it.near && !it.hide;
+    });
+    dirty = true;
+  };
+  // layout changes (images, fonts, filters, resize) can move text: re-solve, at most twice a second
+  const schedule = () => {
+    if (solveTimer) return;
+    solveTimer = window.setTimeout(solve, Math.max(60, 500 - (performance.now() - lastSolve)));
+  };
+
   const resize = () => {
     W = innerWidth; H = innerHeight;
     renderer.setPixelRatio(Math.max(0.75, Math.min(devicePixelRatio || 1, dprCap) * quality));
@@ -86,9 +168,12 @@ export async function mountFloaters(main: HTMLElement) {
   addEventListener('resize', resize, { passive: true });
   resize();
   measure();
-  new ResizeObserver(() => { measure(); dirty = true; }).observe(document.body);
-  ScrollTrigger.addEventListener('refresh', measure);
-  document.fonts?.ready.then(measure);
+  solve();
+  addEventListener('resize', schedule, { passive: true });
+  new ResizeObserver(() => { measure(); dirty = true; schedule(); }).observe(document.body);
+  new MutationObserver(schedule).observe(main, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  ScrollTrigger.addEventListener('refresh', () => { measure(); schedule(); });
+  document.fonts?.ready.then(() => { measure(); schedule(); });
 
   /* which anchors are near the screen */
   let nearCount = 0;
@@ -96,7 +181,7 @@ export async function mountFloaters(main: HTMLElement) {
     es.forEach((e) => {
       const it = items.find((i) => i.el === e.target)!;
       it.near = e.isIntersecting && getComputedStyle(it.el).display !== 'none';
-      it.root.visible = it.near;
+      it.root.visible = it.near && !it.hide;
     });
     nearCount = items.filter((i) => i.near).length;
     dirty = true;
@@ -163,15 +248,15 @@ export async function mountFloaters(main: HTMLElement) {
     let hit: Floater | null = null;
     if (ptr.mouse && env.fine && !env.reduced) {
       ray.setFromCamera(ptr.ndc, camera);
-      for (const it of items) if (it.near && it.hit && ray.intersectObjects(it.hit, false).length) { hit = it; break; }
+      for (const it of items) if (it.near && !it.hide && it.hit && ray.intersectObjects(it.hit, false).length) { hit = it; break; }
     }
     if (hit !== hovered) { hovered = hit; document.body.classList.toggle('float-hover', !!hit); }
 
     const fl = env.reduced ? 0 : 1;
     const kPop = lerpK(env.reduced ? 1e3 : 4.2, dt);
     items.forEach((it, i) => {
-      if (!it.near) return;
-      const r = { left: it.left, top: it.top - sy };
+      if (!it.near || it.hide) return;
+      const r = { left: it.left + it.ox, top: it.top + it.oy - sy };
       const size = (parseFloat((W < 768 ? it.el.dataset.ms : it.el.dataset.s) || '0') / 100) * W * k;
       const cy = r.top - H / 2; // px from the middle of the screen
       const [p1, p2, p3, sp] = it.ph;
@@ -183,7 +268,7 @@ export async function mountFloaters(main: HTMLElement) {
       it.root.scale.setScalar(1 + 0.15 * pop);
       it.root.position.set(
         (r.left - W / 2) * k + Math.sin(t * 0.37 * sp + p1) * size * 0.04 * fl,
-        -(cy * (W < 768 ? 1 : 0.94)) * k + Math.sin(t * 0.52 * sp + p2) * size * 0.06 * fl + lift,
+        -cy * k + Math.sin(t * 0.52 * sp + p2) * size * 0.06 * fl + lift,
         Math.sin(t * 0.29 * sp + p3) * 0.15 * fl,
       );
       const scroll = (cy / H) * fl; // turns gently as it passes through the screen
