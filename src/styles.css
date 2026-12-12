@@ -107,6 +107,8 @@ section { position: relative; }
 .ph-in.over { inset: -10%; }
 .ph img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--e-quiet); }
 .ph img.on { opacity: 1; }
+/* printed-in photos: no cross-fade on top of the print (the image is decoded before it starts) */
+[data-ht] .ph img { transition: none; }
 .ph-key { position: absolute; left: 10px; bottom: 8px; z-index: 2; font: 400 10px/1 var(--f-mono); letter-spacing: .04em; color: rgb(255 255 255 / .55); mix-blend-mode: difference; pointer-events: none; opacity: 0; }
 .show-keys .ph-key { opacity: 1; }
 

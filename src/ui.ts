@@ -36,7 +36,7 @@ export function ph(key: string, color: string, ratio = '4/5', opts: { over?: boo
   let img = '';
   if (e) {
     const load = opts.eager ? 'fetchpriority="high"' : 'loading="lazy"';
-    const tag = `<img src="${e.src}" alt="${alt}" ${load} decoding="async" onload="this.classList.add('on')" onerror="this.classList.add('on')">`;
+    const tag = `<img src="${e.src}" alt="${alt}" ${load} decoding="async" onload="var i=this;(i.decode?i.decode():Promise.resolve()).catch(function(){}).then(function(){i.classList.add('on')})" onerror="this.classList.add('on')">`;
     if (e.w) {
       const sz = esc(opts.eager ? opts.sizes ?? '100vw' : capSizes(opts.sizes ?? '100vw')); // the eager hero matches its preload in index.html
       const fixed = opts.sizes ? ' data-sized' : '';

@@ -59,12 +59,18 @@ export function halftoneIn(root: ParentNode) {
   ScrollTrigger.batch(els, {
     start: 'top 88%', once: true,
     onEnter: (batch) => (batch as HTMLElement[]).forEach((el, i) => {
-      // print only once the photo is there, so the dots never screen an empty frame
+      // print only once the photo is loaded AND decoded (it gets .on then), so the dots never screen
+      // an empty frame or a blurred preview that swaps for the sharp file halfway through
       const img = el.querySelector('img');
       let started = false;
-      const go = () => { if (!started) { started = true; print(el, i); } };
-      if (!img || (img.complete && img.naturalWidth)) go();
-      else { img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); setTimeout(go, 1600); }
+      const go = () => { if (!started) { started = true; mo?.disconnect(); print(el, i); } };
+      let mo: MutationObserver | undefined;
+      if (!img || img.classList.contains('on')) go();
+      else {
+        mo = new MutationObserver(() => img.classList.contains('on') && go());
+        mo.observe(img, { attributes: true, attributeFilter: ['class'] });
+        setTimeout(go, 2500);
+      }
     }),
   });
   function print(el: HTMLElement, i: number) {
@@ -73,8 +79,7 @@ export function halftoneIn(root: ParentNode) {
         // dots grow everywhere, while a solid patch spreads up from the bottom edge
         .fromTo(el, { '--dot': '0px' }, { '--dot': `${cell * 0.58}px`, duration: 1.5, ease: 'power2.inOut' }, 0)
         .fromTo(el, { '--fill': '0%' }, { '--fill': '140%', duration: 1.6, ease: 'power2.in' }, 0.1);
-      const inner = el.querySelector('.ph-in');
-      if (inner && !inner.classList.contains('over')) gsap.fromTo(inner, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'settle', delay: i * 0.1 });
+      // (no zoom on the photo here: scaling it under an animated mask re-sampled the image every frame, which shimmered)
   }
 }
 
