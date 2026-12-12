@@ -567,9 +567,10 @@ body.sheet-flow .site-foot, body.sheet-flow #head { display: none; }
 
 /* album page */
 .album-page { padding-top: clamp(28px, 6vh, 64px); padding-bottom: clamp(64px, 10vh, 120px); }
-.album-stage { position: sticky; top: calc(var(--nav-h) + 4vh); }
+/* room above the case for the disc to slide out (~0.75 x case width) without hitting the sticky bar */
+.album-stage { --rise: min(26vw, 380px); position: sticky; top: calc(var(--nav-h) + 4vh - var(--rise)); padding-top: var(--rise); }
 .album-stage .case { width: min(74%, 500px); margin-left: auto; margin-right: 4%; perspective: 2800px; }
-@media (max-width: 1023px) { .album-stage { position: relative; top: 0; } .album-stage .case { width: 70%; margin: 0 6% 0 auto; } }
+@media (max-width: 1023px) { .album-stage { --rise: 48vw; position: relative; top: 0; } .album-stage .case { width: 70%; margin: 0 6% 0 auto; } }
 .album-page h1 { font-family: var(--f-display); font-weight: 720; font-stretch: 104%; overflow-wrap: anywhere; font-size: clamp(40px, 4.8vw, 88px); line-height: .9; letter-spacing: -.045em; margin: 14px 0 12px; }
 .album-page .native { font-size: clamp(20px, 2vw, 30px); font-weight: 600; margin: -4px 0 10px; color: var(--ink-2); }
 .album-page .by { font-size: 20px; color: var(--ink-2); }
