@@ -1,11 +1,12 @@
 /* Acoustic interface sounds, synthesised with WebAudio (no audio files).
    Nylon-string plucks (Karplus-Strong) for hover, wooden taps and a soft disc click for presses.
-   The AudioContext is only created after the first user gesture, hover sounds are mouse-only and
+   Entering a section (scroll into view) plays a soft guitar phrase, opening or closing a detail page a
+   paper sweep and a chord. The AudioContext is only created after the first user gesture, hover sounds are mouse-only and
    rate limited, and the choice to mute is remembered. */
 import { env } from './core';
 
 const KEY = 'rincon74-sound';
-const HOVER = '.btn, .icon-btn, .nav-links a, .brand, .chip, .add, .case, .pill, .menu nav a';
+const HOVER = '.btn, .icon-btn, .nav-links a, .brand, .chip, .add, .case, .pill, .menu nav a, [data-open], .footer a';
 const ICON_ON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M155.5 24.8a8 8 0 0 0-8.4.9L77.3 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.3l69.8 54.3A8 8 0 0 0 160 224V32a8 8 0 0 0-4.5-7.2ZM144 207.6 85.9 162.4a8 8 0 0 0-4.9-1.7H32V96h49a8 8 0 0 0 4.9-1.7L144 48.4Zm58.3-117.9a8 8 0 0 1 11.3-.3 56 56 0 0 1 0 77.2 8 8 0 1 1-11.8-10.8 40 40 0 0 0 0-55.6 8 8 0 0 1 .5-10.5Z"/></svg>';
 const ICON_OFF = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M155.5 24.8a8 8 0 0 0-8.4.9L77.3 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.3l69.8 54.3A8 8 0 0 0 160 224V32a8 8 0 0 0-4.5-7.2ZM144 207.6 85.9 162.4a8 8 0 0 0-4.9-1.7H32V96h49a8 8 0 0 0 4.9-1.7L144 48.4Zm69.7-81.3 18.4-18.3a8 8 0 0 0-11.4-11.4L202.3 115l-18.3-18.4a8 8 0 0 0-11.4 11.4l18.4 18.3-18.4 18.3a8 8 0 0 0 11.4 11.4l18.3-18.4 18.4 18.4a8 8 0 0 0 11.4-11.4Z"/></svg>';
 
@@ -95,6 +96,36 @@ function snap(vol: number) {
   pluck(110, vol * 1.4, 0.03);
 }
 
+/** Paper / vinyl sleeve sweep: band-passed noise whose centre glides, for page turns. */
+function sweep(vol: number, up: boolean, dur = 0.32) {
+  if (!ctx || !out || !noise) return;
+  const t = ctx.currentTime;
+  const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  n.buffer = noise; n.loop = true;
+  f.type = 'bandpass'; f.Q.value = 0.8;
+  f.frequency.setValueAtTime(up ? 700 : 2600, t);
+  f.frequency.exponentialRampToValueAtTime(up ? 2600 : 600, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.35);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out);
+  n.start(t); n.stop(t + dur + 0.02);
+}
+
+// Section phrases (A minor pentatonic), one per section so the page has a quiet melody as you scroll
+const PHRASES: number[][] = [
+  [220, 329.63, 440], [261.63, 392, 523.25], [293.66, 440, 587.33], [196, 293.66, 392],
+  [329.63, 440, 523.25], [220, 261.63, 392],
+];
+let phrase = 0;
+function enter(id: string) {
+  const arp = PHRASES[(id ? [...id].reduce((a, c) => a + c.charCodeAt(0), 0) : phrase++) % PHRASES.length];
+  arp.forEach((f, i) => pluck(f, 0.075 - i * 0.012, i * 0.075));
+  tap(0.1, 180, 0.01);
+}
+const pageOpen = () => { sweep(0.16, true); pluck(196, 0.14, 0.12); pluck(293.66, 0.12, 0.2); pluck(392, 0.1, 0.28); };
+const pageClose = () => { sweep(0.12, false, 0.28); pluck(392, 0.1, 0.02); pluck(261.63, 0.12, 0.1); tap(0.14, 200, 0.2); };
+
 // A minor pentatonic, one octave of nylon-string notes
 const SCALE = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
 let last = -1;
@@ -134,6 +165,33 @@ export function initSound() {
     lastHover = now;
     hover();
   }, { passive: true });
+
+  // Section entry: one observer, no scroll handler. Quiet while jumping fast, once per visit to a section.
+  let lastEnter = 0, pageOn = false;
+  const seen = new Set<Element>();
+  const io = new IntersectionObserver((list) => {
+    for (const en of list) {
+      if (!en.isIntersecting) { seen.delete(en.target); continue; }
+      if (seen.has(en.target)) continue;
+      seen.add(en.target);
+      const now = performance.now();
+      if (!on || !ctx || env.reduced || pageOn || document.hidden || now - lastEnter < 1400) continue;
+      lastEnter = now;
+      enter((en.target as HTMLElement).id);
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll('main section.sec, main section.band, section.sec').forEach((el) => io.observe(el));
+
+  // Detail pages open and close via the hash route
+  const isPage = () => /^#\/./.test(location.hash);
+  pageOn = isPage();
+  addEventListener('hashchange', () => {
+    const now = isPage();
+    if (now === pageOn) { return; }
+    pageOn = now;
+    if (!on || !ctx || env.reduced) return;
+    now ? pageOpen() : pageClose();
+  });
 
   document.addEventListener('click', (e) => {
     const t = e.target as Element | null;
