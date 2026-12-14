@@ -8,6 +8,7 @@ import * as fx from './fx';
 import { initSheet, trap } from './sheet';
 import { albumBy } from './data';
 import { ph, icon, euro, coverKey, esc } from './ui';
+import { initSound } from './sound';
 import { loadAhead, warmPages } from './ahead';
 
 const root = document.documentElement;
@@ -187,6 +188,7 @@ function mountHome() {
   fx.headingLean();
   fx.footHalftone();
   initSheet((id) => goto(id));
+  initSound();
   // records floating around the rest of the page load once the page is idle
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
   // and only once the intro has finished, so their GPU warm-up never lands on the curtain lift

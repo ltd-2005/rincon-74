@@ -10,6 +10,7 @@ export function header() {
     <a class="brand" href="#top" data-jump="top" aria-label="Rincón 74, back to top">${brandMark}<span>Rincón 74</span></a>
     <nav class="nav-links" aria-label="Sections">${nav.map((n) => `<a href="#${n.id}" data-jump="${n.id}">${n.label}</a>`).join('')}</nav>
     <div class="head-tools">
+      <button class="icon-btn" id="sound" aria-label="Mute site sounds" aria-pressed="true"></button>
       <button class="icon-btn" id="theme" aria-label="Switch to dark theme">${icon.moon}</button>
       <button class="icon-btn" id="bag-btn" aria-label="Open bag, 0 items" aria-haspopup="dialog">${icon.bag}<span class="bag-count" id="bag-count">0</span></button>
       <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">${icon.list}</button>
