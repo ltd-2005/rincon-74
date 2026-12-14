@@ -97,7 +97,9 @@ export function reveals(root: ParentNode, scroller?: Element) {
     onEnter: (batch) => {
       (batch as HTMLElement[]).forEach((el, i) => {
         const kind = el.dataset.r;
-        const d = i * 0.09;
+        const hasImg = !!el.querySelector('img');
+        // photos reveal together (no per-item stagger) and never under a blur filter, which re-rasterizes them every frame
+        const d = hasImg ? 0 : Math.min(i, 4) * 0.07;
         gsap.set(el, { visibility: 'visible' });
         if (kind === 'clipUp') {
           gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'architect', delay: d, clearProps: 'clipPath' });
@@ -108,7 +110,7 @@ export function reveals(root: ParentNode, scroller?: Element) {
         } else if (kind === 'grow') {
           gsap.from(el, { scale: 0.86, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
         } else {
-          gsap.from(el, { y: 44, opacity: 0, filter: env.lowPower ? 'none' : 'blur(6px)', duration: 1.05, ease: 'settle', delay: d, clearProps: 'filter' });
+          gsap.from(el, { y: 44, opacity: 0, filter: env.lowPower || hasImg ? 'none' : 'blur(6px)', duration: 1.05, ease: 'settle', delay: d, clearProps: 'filter' });
         }
       });
     },
