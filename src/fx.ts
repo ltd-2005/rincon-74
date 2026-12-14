@@ -56,30 +56,34 @@ export function halftoneIn(root: ParentNode) {
     el.style.setProperty('--cell', `${cell}px`);
     el.classList.add('ht');
   });
+  const ready = (el: HTMLElement) => new Promise<void>((res) => {
+    // resolves once the photo is loaded AND decoded (it gets .on then), so the print never screens an empty
+    // frame or a blurred preview that swaps for the sharp file halfway through
+    const img = el.querySelector('img');
+    if (!img || img.classList.contains('on')) return res();
+    const mo = new MutationObserver(() => { if (img.classList.contains('on')) { mo.disconnect(); res(); } });
+    mo.observe(img, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(() => { mo.disconnect(); res(); }, 4000);
+  });
   ScrollTrigger.batch(els, {
     start: 'top 88%', once: true,
-    onEnter: (batch) => (batch as HTMLElement[]).forEach((el, i) => {
-      // print only once the photo is loaded AND decoded (it gets .on then), so the dots never screen
-      // an empty frame or a blurred preview that swaps for the sharp file halfway through
-      const img = el.querySelector('img');
-      let started = false;
-      const go = () => { if (!started) { started = true; mo?.disconnect(); print(el, i); } };
-      let mo: MutationObserver | undefined;
-      if (!img || img.classList.contains('on')) go();
-      else {
-        mo = new MutationObserver(() => img.classList.contains('on') && go());
-        mo.observe(img, { attributes: true, attributeFilter: ['class'] });
-        setTimeout(go, 2500);
-      }
-    }),
+    onEnter: (batch) => {
+      // every photo that scrolls in together is printed together: wait (at most 700 ms) for the slowest, then
+      // print them all in the same frame; a late straggler prints alone when it is ready
+      const group = batch as HTMLElement[];
+      const jobs = group.map((el) => ready(el).then(() => el));
+      const done = new Set<HTMLElement>();
+      const go = (list: HTMLElement[]) => requestAnimationFrame(() => list.filter((e) => !done.has(e)).forEach((e) => { done.add(e); print(e); }));
+      Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 700))]).then(() => {
+        go(group.filter((e) => { const i = e.querySelector('img'); return !i || i.classList.contains('on'); }));
+        jobs.forEach((j) => j.then((e) => go([e])));
+      });
+    },
   });
-  function print(el: HTMLElement, i: number) {
-      const cell = parseFloat(el.style.getPropertyValue('--cell'));
-      gsap.timeline({ delay: i * 0.1, onComplete: () => el.classList.remove('ht') })
-        // dots grow everywhere, while a solid patch spreads up from the bottom edge
-        .fromTo(el, { '--dot': '0px' }, { '--dot': `${cell * 0.58}px`, duration: 1.5, ease: 'power2.inOut' }, 0)
-        .fromTo(el, { '--fill': '0%' }, { '--fill': '140%', duration: 1.6, ease: 'power2.in' }, 0.1);
-      // (no zoom on the photo here: scaling it under an animated mask re-sampled the image every frame, which shimmered)
+  function print(el: HTMLElement) {
+    // one uniform reveal for the whole batch: CSS opacity animations only (see .ht in styles.css)
+    el.classList.add('run');
+    setTimeout(() => el.classList.remove('ht', 'run'), 1600);
   }
 }
 

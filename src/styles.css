@@ -721,18 +721,20 @@ body.float-hover { cursor: pointer; }
 @media (hover: none), (pointer: coarse) { .sbar { pointer-events: none; width: 6px; } .sbar-thumb { width: 4px; right: 1px; } }
 
 /* ---------- Halftone ---------- */
-/* photos print in: two offset dot grids grow until they join, while a solid patch rises from below */
-.ht {
-  --dot: 0px; --fill: 0%;
-  -webkit-mask-image: radial-gradient(farthest-corner at 50% 112%, #000 calc(var(--fill) - 34%), transparent var(--fill)), radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .7px)), radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .7px));
-  mask-image: radial-gradient(farthest-corner at 50% 112%, #000 calc(var(--fill) - 34%), transparent var(--fill)), radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .7px)), radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .7px));
-  -webkit-mask-size: 100% 100%, var(--cell) var(--cell), var(--cell) var(--cell);
-  mask-size: 100% 100%, var(--cell) var(--cell), var(--cell) var(--cell);
-  -webkit-mask-position: 0 0, 0 0, calc(var(--cell) / 2) calc(var(--cell) / 2);
-  mask-position: 0 0, 0 0, calc(var(--cell) / 2) calc(var(--cell) / 2);
-  -webkit-mask-repeat: no-repeat, repeat, repeat;
-  mask-repeat: no-repeat, repeat, repeat;
+/* photos print in: the tone block resolves into the photo through a static dot screen.
+   Only opacity moves (img and the screen layer), so it runs on the compositor and the photo is never
+   re-masked or re-sampled while it appears. The dot screen is painted once, in the tone colour. */
+.ht { --cell: 9px; }
+.ht .ph img, .ht .ph img.on { opacity: 0; transition: none; }
+.ht .ph::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background-image: radial-gradient(circle, var(--c) 56%, transparent calc(56% + 1px)), radial-gradient(circle, var(--c) 56%, transparent calc(56% + 1px));
+  background-size: var(--cell) var(--cell); background-position: 0 0, calc(var(--cell) / 2) calc(var(--cell) / 2);
 }
+.ht.run .ph img.on { opacity: 1; animation: ht-img .9s cubic-bezier(.4, 0, .2, 1) both; will-change: opacity; }
+.ht.run .ph::after { animation: ht-dots 1.5s cubic-bezier(.4, 0, .2, 1) both; will-change: opacity; }
+@keyframes ht-img { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ht-dots { 0% { opacity: 1; } 30% { opacity: 1; } 100% { opacity: 0; } }
 /* halftone moons: a dot gradient behind a section, on its own slower layer */
 .ht-moon { position: absolute; z-index: -1; left: var(--bx); top: var(--by); width: var(--bs); aspect-ratio: 1; pointer-events: none; background: var(--mc); opacity: var(--mo);
   -webkit-mask: var(--moon) center / contain no-repeat; mask: var(--moon) center / contain no-repeat; will-change: transform; }
