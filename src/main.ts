@@ -8,8 +8,9 @@ import * as fx from './fx';
 import { initSheet, trap } from './sheet';
 import { albumBy } from './data';
 import { ph, icon, euro, coverKey, esc } from './ui';
-import { initSound } from './sound';
-import { loadAhead, warmPages } from './ahead';
+import { loadAhead, warmPages, preloadImages } from './ahead';
+import { progress, warmScroll, frames } from './preload';
+import { initSound, warmSound } from './sound';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -22,7 +23,6 @@ if (saved) root.dataset.theme = saved;
 
 document.getElementById('app')!.innerHTML = page();
 loadAhead(document.getElementById('app')!);
-warmPages();
 startLenis();
 customScrollbar();
 
@@ -189,41 +189,82 @@ function mountHome() {
   fx.footHalftone();
   initSheet((id) => goto(id));
   initSound();
-  // records floating around the rest of the page load once the page is idle
-  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 600));
-  // and only once the intro has finished, so their GPU warm-up never lands on the curtain lift
-  const floaters = () => idle(() => import('./float3d').then((m) => m.mountFloaters(main)).catch((err) => console.warn('Floating records unavailable', err)));
-  introDone.then(() => { if (document.readyState === 'complete') floaters(); else addEventListener('load', floaters, { once: true }); });
 }
 
-let introEnd: () => void;
-const introDone = new Promise<void>((r) => (introEnd = r));
+/** Floating records around the page: mounted behind the welcome screen, shaders compiled and textures uploaded. */
+const mountFloaters = () => import('./float3d').then((m) => m.mountFloaters(document.getElementById('main')!)).catch((err) => console.warn('Floating records unavailable', err));
+
+/** Longest the welcome screen ever stalls, so a dead connection cannot hold the site shut. */
+const STALL_CAP = 30000;
 
 async function intro() {
   const loader = document.getElementById('loader')!;
   let seen: string | null = null;
   try { seen = sessionStorage.getItem('rincon74-intro'); sessionStorage.setItem('rincon74-intro', '1'); } catch { /* storage blocked */ }
-  const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
-  // the curtain lifts when fonts, the hero photo and the 3D records are ready, never later than 2.6 s
-  const heroImg = document.querySelector<HTMLImageElement>('#hero-bg img');
-  const heroPhoto = heroImg ? heroImg.decode().catch(() => {}) : Promise.resolve();
-  const ready = Promise.race([Promise.all([fonts, heroPhoto, home.startHeroGL()]), new Promise((r) => setTimeout(r, 2600))]);
-  if (env.reduced || seen || location.hash.startsWith('#/')) {
+  const deep = location.hash.startsWith('#/');
+  lockScroll();
+
+  const t = document.getElementById('loader-t')!;
+  const bar = document.getElementById('loader-bar')!;
+  const shown = { v: 0 };
+  let real = 0, finished = false, mounted = false;
+  const paint = () => {
+    t.textContent = `Track ${String(Math.max(1, Math.min(12, Math.ceil(shown.v * 12)))).padStart(2, '0')} · ${Math.round(shown.v * 100)}%`;
+    bar.style.transform = `scaleX(${shown.v})`;
+  };
+  // the bar glides toward the real progress and only reaches 100% when everything is done
+  const glide = () => {
+    const target = finished ? 1 : Math.min(real, 0.995);
+    shown.v += (target - shown.v) * 0.12;
+    if (Math.abs(target - shown.v) < 0.0015) shown.v = target;
+    paint();
+  };
+  gsap.ticker.add(glide);
+  const pr = progress((p) => (real = p));
+  const photoTicks = { n: 0, total: 1 }, pageTicks = { n: 0, total: 1 };
+  const t0 = performance.now();
+
+  const work = (async () => {
+    // fonts the page and the 3D covers use, all weights, before anything is measured
+    const fontsOK = Promise.race([
+      Promise.all([document.fonts.load('800 1em "Anybody Variable"'), document.fonts.load('400 1em "Anybody Variable"'), document.fonts.load('400 1em "Hanken Grotesk Variable"'), document.fonts.load('600 1em "Hanken Grotesk Variable"'), document.fonts.ready]),
+      new Promise((r) => setTimeout(r, 6000)),
+    ]).then(() => pr.done('fonts'));
+    const sound = warmSound().then(() => pr.done('sound'));
+    const hero = home.startHeroGL().then(() => pr.done('hero'));
+    const photos = preloadImages(document.getElementById('app')!, () => pr.set('photos', ++photoTicks.n / photoTicks.total));
+    photoTicks.total = photos.total || 1;
+    const pages = warmPages(() => pr.set('pages', ++pageTicks.n / pageTicks.total));
+    pageTicks.total = pages.total || 1;
+    await Promise.all([fontsOK, sound, hero, photos.done.then(() => pr.done('photos')), pages.done.then(() => pr.done('pages'))]);
+
+    // layout is final: build every scroll effect, then the floating records, then walk the page once
+    if (!mounted) { mounted = true; mountHome(); }
+    await mountFloaters();
+    pr.done('floaters');
+    if (!deep) await warmScroll((f) => pr.set('pass', f));
+    pr.done('pass');
+  })();
+
+  const capped = await Promise.race([work.then(() => false), new Promise<boolean>((r) => setTimeout(() => r(true), STALL_CAP))]);
+  if (capped) { // something never arrived: show what there is
+    console.warn('Welcome screen gave up waiting after', STALL_CAP, 'ms');
+    if (!mounted) { mounted = true; mountHome(); }
+  }
+  if (!seen && !env.reduced && !deep) await new Promise((r) => setTimeout(r, Math.max(0, 1300 - (performance.now() - t0)))); // never a flash
+  finished = true;
+  await new Promise<void>((r) => { const w = () => (shown.v >= 0.999 ? r() : requestAnimationFrame(w)); w(); });
+  gsap.ticker.remove(glide);
+  await frames(2);
+
+  if (env.reduced) {
     loader.remove();
-    await fonts;
-    mountHome();
     home.heroIntro();
+    unlockScroll();
     ScrollTrigger.refresh();
-    introEnd();
     return;
   }
-  lockScroll();
-  const t = document.getElementById('loader-t')!;
-  const prog = { v: 0 };
-  const count = gsap.to(prog, { v: 1, duration: 1.3, ease: 'quiet', onUpdate: () => { t.textContent = `Track ${String(Math.max(1, Math.round(prog.v * 12))).padStart(2, '0')}`; gsap.set('#loader-bar', { scaleX: prog.v }); } });
-  await Promise.all([ready, count]);
-  mountHome();
-  gsap.timeline({ onComplete: () => { loader.remove(); unlockScroll(); ScrollTrigger.refresh(); introEnd(); } })
+  gsap.timeline({ onComplete: () => { loader.remove(); unlockScroll(); ScrollTrigger.refresh(); } })
     .to('.loader-in', { y: -40, opacity: 0, duration: 0.5, ease: 'quiet' })
     .to(loader, { yPercent: -118, duration: 1.15, ease: 'architect' }, 0.25)
     .add(home.heroIntro(), 0.6);

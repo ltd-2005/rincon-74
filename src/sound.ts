@@ -15,8 +15,17 @@ try { on = localStorage.getItem(KEY) !== 'off'; } catch { /* storage blocked */ 
 
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
-let noise: AudioBuffer | null = null;
+const SR = 44100; // buffers are made without a context, so they can be ready before the first click; the context resamples
+let noiseBuf: AudioBuffer | null = null;
 const plucks = new Map<number, AudioBuffer>();
+const makeBuf = (n: number) => new AudioBuffer({ numberOfChannels: 1, length: n, sampleRate: SR });
+function noiseBuffer() {
+  if (noiseBuf) return noiseBuf;
+  noiseBuf = makeBuf(Math.floor(SR * 0.12));
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return noiseBuf;
+}
 
 function boot() {
   if (ctx) { if (ctx.state === 'suspended') void ctx.resume(); return; }
@@ -27,17 +36,14 @@ function boot() {
   out = ctx.createGain();
   out.gain.value = 0.55;
   out.connect(comp).connect(ctx.destination);
-  noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.12), ctx.sampleRate);
-  const d = noise.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
 
 /** Karplus-Strong string, a low-passed noise burst circulating in a delay line; built once per pitch. */
 function pluckBuf(freq: number) {
   let b = plucks.get(freq);
   if (b) return b;
-  const sr = ctx!.sampleRate, n = Math.floor(sr * 0.9);
-  b = ctx!.createBuffer(1, n, sr);
+  const sr = SR, n = Math.floor(sr * 0.9);
+  b = makeBuf(n);
   const d = b.getChannelData(0), len = Math.max(2, Math.round(sr / freq));
   const line = new Float32Array(len);
   let seed = Math.round(freq * 97);
@@ -54,6 +60,14 @@ function pluckBuf(freq: number) {
   return b;
 }
 
+/** Synthesises every note and the noise burst up front (one per task), so the first hover or section entry costs nothing. */
+export async function warmSound(onTick?: () => void) {
+  if (typeof AudioBuffer === 'undefined') return;
+  const notes = [...new Set([...PHRASES.flat(), ...SCALE, 110, 196, 261.63, 293.66, 329.63, 392, 493.88, 587.33])];
+  noiseBuffer();
+  for (const f of notes) { pluckBuf(f); onTick?.(); await new Promise<void>((r) => setTimeout(r, 0)); }
+}
+
 function pluck(freq: number, vol: number, when = 0) {
   if (!ctx || !out) return;
   const t = ctx.currentTime + when;
@@ -66,10 +80,10 @@ function pluck(freq: number, vol: number, when = 0) {
 
 /** Wooden tap: a short band-passed noise knock over a low sine body. */
 function tap(vol: number, pitch = 220, when = 0) {
-  if (!ctx || !out || !noise) return;
+  if (!ctx || !out) return;
   const t = ctx.currentTime + when;
   const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-  n.buffer = noise;
+  n.buffer = noiseBuffer();
   f.type = 'bandpass'; f.frequency.value = pitch * 5; f.Q.value = 1.4;
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
   n.connect(f).connect(g).connect(out);
@@ -83,11 +97,11 @@ function tap(vol: number, pitch = 220, when = 0) {
 
 /** Jewel case snap: two tiny plastic-on-wood ticks, then a soft low string. */
 function snap(vol: number) {
-  if (!ctx || !out || !noise) return;
+  if (!ctx || !out) return;
   const t = ctx.currentTime;
   for (const [dt, fq] of [[0, 3200], [0.05, 2400]] as const) {
     const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    n.buffer = noise;
+    n.buffer = noiseBuffer();
     f.type = 'highpass'; f.frequency.value = fq;
     g.gain.setValueAtTime(vol * 0.5, t + dt); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.025);
     n.connect(f).connect(g).connect(out);
@@ -98,10 +112,10 @@ function snap(vol: number) {
 
 /** Paper / vinyl sleeve sweep: band-passed noise whose centre glides, for page turns. */
 function sweep(vol: number, up: boolean, dur = 0.32) {
-  if (!ctx || !out || !noise) return;
+  if (!ctx || !out) return;
   const t = ctx.currentTime;
   const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-  n.buffer = noise; n.loop = true;
+  n.buffer = noiseBuffer(); n.loop = true;
   f.type = 'bandpass'; f.Q.value = 0.8;
   f.frequency.setValueAtTime(up ? 700 : 2600, t);
   f.frequency.exponentialRampToValueAtTime(up ? 2600 : 600, t + dur);

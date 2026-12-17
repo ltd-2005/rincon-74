@@ -40,11 +40,12 @@ MOCKUP = {45: (123, 123, 901, 901), 59: (125, 126, 899, 900)}
 
 
 def widths_for(w, h, num):
+    # every width is 20% smaller than the first build (less to download, decode and upload to the GPU)
     if num >= 41:
-        return [256, 512, 1024]
+        return [205, 410, 820]
     if w / h < 1:
-        return [480, 800, 1200, 1800]
-    return [640, 1024, 1600, 2400]
+        return [384, 640, 960, 1440]
+    return [512, 820, 1280, 1920]
 
 
 def unmark(im):
