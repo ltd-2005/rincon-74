@@ -6,7 +6,7 @@
  * the screen. Glare and tilt follow the pointer, cases pop their disc on hover.
  */
 import * as THREE from 'three';
-import { gsap, ScrollTrigger, env } from './core';
+import { gsap, ScrollTrigger, env, sc } from './core';
 import { CASE_H, CASE_W, fontsReady, litScene, makeKit, makeRenderer, onTexture, qualityGovernor, warmGPU, type Kind } from './records3d';
 
 const FOV = 30, CAM_Z = 10;
@@ -243,7 +243,7 @@ export async function mountFloaters(main: HTMLElement) {
     scene.environmentRotation.set(ptr.sy * 0.9, ptr.sx * 1.6, 0);
 
     gov(raw);
-    const sy = scrollY; // one scroll read; anchor positions are cached
+    const sy = sc.y; // cached by the scroll event: no layout flush while drawing
 
     let hit: Floater | null = null;
     if (ptr.mouse && env.fine && !env.reduced) {

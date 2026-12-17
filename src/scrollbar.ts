@@ -1,4 +1,4 @@
-import { lenis } from './core';
+import { lenis, sc } from './core';
 
 /* The site draws its own scrollbar. The browser's is hidden for good, so it can never
    appear or vanish and nudge the layout, whatever opens, closes or animates. */
@@ -21,16 +21,11 @@ export function customScrollbar() {
   };
   const paint = () => {
     const max = Math.max(1, docH - viewH);
-    const p = Math.min(1, Math.max(0, scrollY / max));
+    const p = Math.min(1, Math.max(0, sc.y / max)); // cached by the scroll event: reading scrollY here, after other writes, forced a layout every frame
     thumb.style.transform = `translate3d(0, ${p * (trackH - thumbH)}px, 0)`;
   };
-  let queued = false;
-  const onScroll = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; paint(); });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
+  // the scroll event runs before the frame's work, so layout is clean and sc.y is fresh: paint right here
+  addEventListener('scroll', paint, { passive: true });
   addEventListener('resize', measure);
   new ResizeObserver(measure).observe(document.body);
   measure();

@@ -36,7 +36,7 @@ export function startLenis() {
   if (env.reduced) return null;
   lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis?.raf(t * 1000));
+  gsap.ticker.add((t) => lenis?.raf(t * 1000), false, true); // prioritised: Lenis moves the page first, before any tween has dirtied styles, so its scroll write and ScrollTrigger's read find layout clean
   gsap.ticker.lagSmoothing(0);
   return lenis;
 }
