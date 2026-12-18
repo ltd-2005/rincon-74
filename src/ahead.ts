@@ -104,8 +104,36 @@ function warm(key: string, sizes: string, avif: boolean) {
   return settle(i);
 }
 
-export function warmPages() {
-  if (slowNet) return;
+/**
+ * Every photo that is on the page, loaded and decoded, for the welcome screen to wait on.
+ * Returns the number of photos and a promise that resolves when all of them are in;
+ * onTick fires once per photo. Hidden slots (other breakpoint) are left alone.
+ */
+export function preloadImages(root: ParentNode, onTick: () => void) {
+  sizeSlots(root);
+  const imgs = [...root.querySelectorAll<HTMLImageElement>('img')].filter((i) => i.closest('picture')?.parentElement?.getBoundingClientRect().width);
+  // the nearest-first order matters little behind a curtain, but the first screen should still arrive first
+  const mid = innerHeight / 2;
+  const order = imgs.map((img) => ({ img, d: Math.abs(img.getBoundingClientRect().top - mid) })).sort((a, b) => a.d - b.d);
+  let next = 0, running = 0, left = order.length;
+  return {
+    total: order.length,
+    done: new Promise<void>((res) => {
+      if (!left) return res();
+      const pump = () => {
+        while (running < 6 && next < order.length) {
+          const { img } = order[next++];
+          running++;
+          fetchNow(img).then(() => { running--; left--; onTick(); left ? pump() : res(); });
+        }
+      };
+      pump();
+    }),
+  };
+}
+
+export function warmPages(onTick?: () => void): { total: number; done: Promise<void> } {
+  if (slowNet) return { total: 0, done: Promise.resolve() };
   const jobs: [string, string][] = [];
   collections.forEach((c) => jobs.push([c.img, SHEET_SIZES]));
   services.forEach((s) => { jobs.push([s.img, SHEET_SIZES]); jobs.push([s.img2, SPLIT_SIZES]); });
@@ -113,8 +141,16 @@ export function warmPages() {
     jobs.push([a.img, STORY_SIZES]);
     a.body.forEach((b) => { if (typeof b === 'object' && 'img' in b) jobs.push([b.img, FIGURE_SIZES]); });
   });
-  Promise.all([queueDone, avifOK]).then(([, avif]) => {
-    const next = () => { const j = jobs.shift(); if (j) warm(j[0], j[1], avif).then(() => setTimeout(next, 30)); };
-    for (let k = 0; k < 3; k++) next();
-  });
+  const total = jobs.length;
+  const done = avifOK.then((avif) => new Promise<void>((res) => {
+    let left = total;
+    if (!left) return res();
+    const next = () => {
+      const j = jobs.shift();
+      if (!j) return;
+      warm(j[0], j[1], avif).then(() => { onTick?.(); --left ? next() : res(); });
+    };
+    for (let k = 0; k < 4; k++) next();
+  }));
+  return { total, done };
 }

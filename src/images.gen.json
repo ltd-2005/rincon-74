@@ -4,10 +4,10 @@
   "base": "img/1-shop-interior-at-dusk",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 72,
@@ -21,10 +21,10 @@
   "base": "img/2-storefront-carrer-del-roser",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 72,
@@ -38,10 +38,10 @@
   "base": "img/3-open-jewel-case-on-counter",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 80,
@@ -55,14 +55,14 @@
   "base": "img/4-duende-rack-by-the-door",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
-   "webp": 86
+   "webp": 83
   },
   "jpg": "img/4-duende-rack-by-the-door.jpg",
   "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUABp0kHsbwYBwTy5w4AA/rtelyDAbwyQRsc1m3e9V1P58YhrHXmQMB+EnyTIAycjb1G25UpgqcXD58iRxbwrxSHRt0y1wjMAzndBz05b68iM6JTfw5JD8zFacgNmktdwcMAAAA=="
@@ -72,13 +72,13 @@
   "base": "img/5-nit-electrica-booth-at-night",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/5-nit-electrica-booth-at-night.jpg",
@@ -89,10 +89,10 @@
   "base": "img/6-hora-azul-back-wall-racks",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 64,
@@ -106,13 +106,13 @@
   "base": "img/7-importacion-glass-cabinet",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 68,
+   "avif": 72,
    "webp": 89
   },
   "jpg": "img/7-importacion-glass-cabinet.jpg",
@@ -123,14 +123,14 @@
   "base": "img/8-camara-quiet-room-upstairs",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 76,
-   "webp": 89
+   "avif": 80,
+   "webp": 92
   },
   "jpg": "img/8-camara-quiet-room-upstairs.jpg",
   "lq": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdABxuAvRSe0rcqch4sAD9ZWyasrK7aXnKnuNUuhII9VWcKlsFpDvsSKP/tkFFR0M22fK3P4XvxvO2p3kU8R+rrIqxE/WDUgi8dir4if3bSFvQAA=="
@@ -140,10 +140,10 @@
   "base": "img/9-listening-booths-afternoon",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
@@ -157,13 +157,13 @@
   "base": "img/10-cafe-counter-cortado",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/10-cafe-counter-cortado.jpg",
@@ -174,10 +174,10 @@
   "base": "img/11-repair-bench-open-player",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
@@ -191,13 +191,13 @@
   "base": "img/12-disc-resurfacing-machine",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 80,
+   "avif": 84,
    "webp": 92
   },
   "jpg": "img/12-disc-resurfacing-machine.jpg",
@@ -208,10 +208,10 @@
   "base": "img/13-archive-shelves-with-drives",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
@@ -225,13 +225,13 @@
   "base": "img/14-booklet-scanning-desk",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/14-booklet-scanning-desk.jpg",
@@ -242,13 +242,13 @@
   "base": "img/15-trade-in-boxes-on-counter",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/15-trade-in-boxes-on-counter.jpg",
@@ -259,10 +259,10 @@
   "base": "img/16-sorting-used-discs",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
    "avif": 76,
@@ -276,13 +276,13 @@
   "base": "img/17-monthly-box-wrapped",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 68,
+   "avif": 72,
    "webp": 89
   },
   "jpg": "img/17-monthly-box-wrapped.jpg",
@@ -293,13 +293,13 @@
   "base": "img/18-handwritten-cards-on-table",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/18-handwritten-cards-on-table.jpg",
@@ -310,13 +310,13 @@
   "base": "img/19-thursday-session-crowd",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 89
   },
   "jpg": "img/19-thursday-session-crowd.jpg",
@@ -327,14 +327,14 @@
   "base": "img/20-small-stage-after-show",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 72,
-   "webp": 92
+   "avif": 76,
+   "webp": 89
   },
   "jpg": "img/20-small-stage-after-show.jpg",
   "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQBACdASoYAB4APt1ao02opSMiN/qoARAbiWMAAFtq33QVHd1LYrobjgJtTUmRAAD+8p4pYQyQc/y4lYP0FrgKnUDVReK0bNvAIUS9H3aWYcfASuJ0D4T35/JkbQf3cLVeVh4Fax4Db8I2UJ42fYMLSahlTEvvNnRwAAAA"
@@ -344,10 +344,10 @@
   "base": "img/21-session-flamenco-trio-between-racks",
   "ratio": "2336/1752",
   "w": [
-   640,
-   1024,
-   1600,
-   2336
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
@@ -361,14 +361,14 @@
   "base": "img/22-session-ambient-set-low-light",
   "ratio": "2336/1752",
   "w": [
-   640,
-   1024,
-   1600,
-   2336
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
-   "webp": 89
+   "webp": 92
   },
   "jpg": "img/22-session-ambient-set-low-light.jpg",
   "lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoYABIAPu1cqk4ppKQiMBgMATAdiWUAuwARSj/FnYu9q6T2K4jtwMJArPWZnAAA/u8+iibYM8xoHBhlp1ZvbuLGad6ccf584sanHo5huWWejlJqSXfBqCFyKNfWWoWXCn+y85CzOI6vj0PIDOAAAA=="
@@ -378,14 +378,14 @@
   "base": "img/23-session-piano-trio-upright",
   "ratio": "2336/1752",
   "w": [
-   640,
-   1024,
-   1600,
-   2336
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
-   "webp": 86
+   "webp": 83
   },
   "jpg": "img/23-session-piano-trio-upright.jpg",
   "lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBACdASoYABIAPu1srVCppaQiqAqpMB2JZQC2yApsHxRu5j0HKjA/fjjAAAD+nwjk0QiCjFCzqz9si6qfqkiNvH1SrNDIQmf11IWLpvBawB/l3BnK/XB5BDb/zYHWRco0VnWRgG990dhviivJMgxeAAA="
@@ -395,14 +395,14 @@
   "base": "img/24-session-listening-club-chairs",
   "ratio": "2336/1752",
   "w": [
-   640,
-   1024,
-   1600,
-   2336
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
-   "webp": 86
+   "webp": 83
   },
   "jpg": "img/24-session-listening-club-chairs.jpg",
   "lq": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwBACdASoYABIAPu1kqk+ppSOiMBgIATAdiWUAACES41AIkPLZcldxmh8UQAD+oMwKItzdJF2R+5Vn2KIlk+th5XMgFYgQdfuT9L32yd6OK30USI4i6m+I8ULU/OkfsQbZbnzLfLjUvl7bubuykZgAAAA="
@@ -412,10 +412,10 @@
   "base": "img/25-feature-laia-bench-from-street",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
@@ -429,10 +429,10 @@
   "base": "img/26-hidden-tracks-stack-of-discs",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 80,
@@ -446,13 +446,13 @@
   "base": "img/27-obi-strips-fanned-out",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 72,
+   "avif": 76,
    "webp": 89
   },
   "jpg": "img/27-obi-strips-fanned-out.jpg",
@@ -463,10 +463,10 @@
   "base": "img/28-poble-sec-street-evening",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 76,
@@ -480,14 +480,14 @@
   "base": "img/29-cleaning-a-disc-microfibre",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
-   "webp": 89
+   "webp": 86
   },
   "jpg": "img/29-cleaning-a-disc-microfibre.jpg",
   "lq": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JYwCdABWkslZ0S4bVaBIAAPukWES4wC2XY6URRiqQkrB5meygyHIobMJQ98azTtyfPAR07KWDRto5OfqS8Y5v6PWP2LocSV8zQOHtwGLj1DTXnxiaIOcmDJq2lmNLCoAAAA=="
@@ -497,10 +497,10 @@
   "base": "img/30-bogatell-beach-dawn",
   "ratio": "2720/1530",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 80,
@@ -514,10 +514,10 @@
   "base": "img/31-feature-drawers-of-salvaged-parts",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 72,
@@ -531,13 +531,13 @@
   "base": "img/32-obi-strip-detail-on-spine",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
-   "avif": 80,
+   "avif": 84,
    "webp": 92
   },
   "jpg": "img/32-obi-strip-detail-on-spine.jpg",
@@ -548,10 +548,10 @@
   "base": "img/33-montse-jazz-wall-with-ladder",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
    "avif": 68,
@@ -565,14 +565,14 @@
   "base": "img/34-quim-counter-with-ledger",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
    "avif": 76,
-   "webp": 89
+   "webp": 92
   },
   "jpg": "img/34-quim-counter-with-ledger.jpg",
   "lq": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASoYAB4APu1epk2ppKMiMAgBMB2JYwCsB3rAiwwWknV30WGUYsqjBEsag0MC5g7AAP0lZoPXLzHVYpQlWlx5AjO2oS/VDb0xujGQcEw4Z8s4PT4cNBv45WK+s/7JNWCX/C4BbtYgP8G+J8igh2LOMx4l77yF65W2vq7bMt2NRtNv+7PQZjQg+z4LbRGmE/yGsmQQjGGYWU+qW+ncBhLnNlTbqxk3pFnZfovDEixLE+d1L7eWnoQzS/PGd6H8MAAA"
@@ -582,13 +582,13 @@
   "base": "img/35-laia-soldering-at-bench",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/35-laia-soldering-at-bench.jpg",
@@ -599,14 +599,14 @@
   "base": "img/36-bruno-espresso-machine-morning",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
    "avif": 80,
-   "webp": 89
+   "webp": 92
   },
   "jpg": "img/36-bruno-espresso-machine-morning.jpg",
   "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoYAB4APu1iqlAppSOisBgIATAdiWMAp0eOxPggh5C7I9r97erARYOtbyPdfgAA/tKXYHtnEQY1IZYe2myitXfqh9EVlDvDuEUevkbBS7UefTuSz0aRtQuv7CuuyNfhgFky39fsXxpPR7RKsKCVaTM/aeuAnKmhhFsSyjZnl9QLCzeeNhZLspnZd5jerDzmdVRVDBPXYc23kh5uxnUJQM4IwAA="
@@ -616,13 +616,13 @@
   "base": "img/37-ines-writing-at-long-table",
   "ratio": "1817/2272",
   "w": [
-   480,
-   800,
-   1200,
-   1800
+   384,
+   640,
+   960,
+   1440
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/37-ines-writing-at-long-table.jpg",
@@ -641,10 +641,10 @@
   "base": "img/39-roser-balcony-guitar-and-laundry",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 72,
@@ -658,10 +658,10 @@
   "base": "img/40-nuria-recording-at-the-waterline",
   "ratio": "2496/1664",
   "w": [
-   640,
-   1024,
-   1600,
-   2400
+   512,
+   820,
+   1280,
+   1920
   ],
   "q": {
    "avif": 68,
@@ -675,9 +675,9 @@
   "base": "img/41-cover-luz-de-carburo",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
@@ -691,13 +691,13 @@
   "base": "img/42-cover-rumba-del-parallel",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
-   "webp": 86
+   "webp": 83
   },
   "jpg": "img/42-cover-rumba-del-parallel.jpg",
   "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABQBgCdASoYABgAPu1urlIppiQiqAgBMB2JZACdMzQ5j+WYABPRU1a4KQ7U8wbnbUjT7mCkYalCUB+sAADghQ4+GFPOd5nKOFYKi5He3lDOfHlKnNBXgcOUSHE7TVKidJr9l0wO4c91Pna/ENAobdGhnHVcVJTHZY4XR8IE+ARlODkoNYDfSZPBMmQyP1YMYyGV6qNaugt/jpLZfL6csaJ6nCr37NHJEpJYWP+phNNfcg0znIXBFQ748lhI/aB8KgmOWtG7jOrOu4AAAAA="
@@ -707,9 +707,9 @@
   "base": "img/43-cover-solea-para-un-patio-vacio",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 76,
@@ -723,9 +723,9 @@
   "base": "img/44-cover-bulerias-en-la-azotea",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 76,
@@ -739,8 +739,8 @@
   "base": "img/45-cover-copla-de-madrugada",
   "ratio": "778/778",
   "w": [
-   256,
-   512,
+   205,
+   410,
    778
   ],
   "q": {
@@ -755,9 +755,9 @@
   "base": "img/46-cover-nuits-de-saint-jacques",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
@@ -771,9 +771,9 @@
   "base": "img/47-cover-calor-de-agosto",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 64,
@@ -787,9 +787,9 @@
   "base": "img/48-cover-platja-del-bogatell-540",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 68,
@@ -803,9 +803,9 @@
   "base": "img/49-cover-spiaggia-elettrica",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 76,
@@ -819,12 +819,12 @@
   "base": "img/50-cover-sargantana",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 60,
+   "avif": 52,
    "webp": 74
   },
   "jpg": "img/50-cover-sargantana.jpg",
@@ -835,9 +835,9 @@
   "base": "img/51-cover-tarde-larga-en-formentera",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 68,
@@ -851,12 +851,12 @@
   "base": "img/52-cover-aire-acondicionado",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 72,
+   "avif": 76,
    "webp": 89
   },
   "jpg": "img/52-cover-aire-acondicionado.jpg",
@@ -867,12 +867,12 @@
   "base": "img/53-cover-night-ferry-to-palma",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 72,
+   "avif": 68,
    "webp": 86
   },
   "jpg": "img/53-cover-night-ferry-to-palma.jpg",
@@ -883,12 +883,12 @@
   "base": "img/54-cover-slow-tiles",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 89
   },
   "jpg": "img/54-cover-slow-tiles.jpg",
@@ -899,12 +899,12 @@
   "base": "img/55-cover-le-bleu-de-minuit",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/55-cover-le-bleu-de-minuit.jpg",
@@ -915,13 +915,13 @@
   "base": "img/56-cover-carrer-blai-3am",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
-   "webp": 89
+   "webp": 86
   },
   "jpg": "img/56-cover-carrer-blai-3am.jpg",
   "lq": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoYABgAPu1qrFEppaQiqAqpMB2JYwDKAA9P2hGAAigRJAgL8cJdT11xSRAGHgAA/uv7gOei9Vve/alMj8gSPOV9NkQ7Yql4UEKQ3Q25TQinlKjIog3lENFpQSeFB1hXbsleK0SFf9785YLMrxV0sRJHaEuTc0Wak8eSkECfkat4bTdiU4Lo0+0U6tZVNGCXXjwAAA=="
@@ -931,12 +931,12 @@
   "base": "img/57-cover-psalms-for-low-brass",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 89
   },
   "jpg": "img/57-cover-psalms-for-low-brass.jpg",
@@ -947,9 +947,9 @@
   "base": "img/58-cover-second-set-unreleased",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 80,
@@ -963,8 +963,8 @@
   "base": "img/59-cover-midnight-expressway",
   "ratio": "774/774",
   "w": [
-   256,
-   512,
+   205,
+   410,
    774
   ],
   "q": {
@@ -979,12 +979,12 @@
   "base": "img/60-cover-sea-breeze-telephone",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 72,
+   "avif": 68,
    "webp": 89
   },
   "jpg": "img/60-cover-sea-breeze-telephone.jpg",
@@ -995,13 +995,13 @@
   "base": "img/61-cover-pool-side-memory",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 68,
-   "webp": 86
+   "webp": 83
   },
   "jpg": "img/61-cover-pool-side-memory.jpg",
   "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASoYABgAPu1gq1AppKOisBgIATAdiWYAsR6AAcUHdfn3qdLggtDbpvmxOoL1W8wAAP6PbhlTo7lDbA7+ckyV7cPKuop8gldBTQOVNIlQrliFUOMVESiAFxw2YS8wleAKaUBXaoMrL4OPHvVE6roSsriXjgqWopgv6jy1QNA+PJIIqyaZZkMyUh0b92Lw47T94vg5/svIcNptR7S8LgAAAA=="
@@ -1011,12 +1011,12 @@
   "base": "img/62-cover-neon-typhoon",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 68,
+   "avif": 64,
    "webp": 80
   },
   "jpg": "img/62-cover-neon-typhoon.jpg",
@@ -1027,12 +1027,12 @@
   "base": "img/63-cover-natsu-no-tegami",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 72,
+   "avif": 68,
    "webp": 86
   },
   "jpg": "img/63-cover-natsu-no-tegami.jpg",
@@ -1043,9 +1043,9 @@
   "base": "img/64-cover-kanransha-radio",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 52,
@@ -1059,12 +1059,12 @@
   "base": "img/65-cover-montserrat-vespers",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
-   "avif": 76,
+   "avif": 80,
    "webp": 92
   },
   "jpg": "img/65-cover-montserrat-vespers.jpg",
@@ -1075,9 +1075,9 @@
   "base": "img/66-cover-sonatas-for-a-small-room",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
@@ -1091,9 +1091,9 @@
   "base": "img/67-cover-goldberg-in-gracia",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 72,
@@ -1107,9 +1107,9 @@
   "base": "img/68-cover-cant-dels-ocells-variations",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 80,
@@ -1123,9 +1123,9 @@
   "base": "img/69-cover-madrigali-per-la-notte",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 68,
@@ -1139,9 +1139,9 @@
   "base": "img/70-cover-melodies-du-soir",
   "ratio": "1024/1024",
   "w": [
-   256,
-   512,
-   1024
+   205,
+   410,
+   820
   ],
   "q": {
    "avif": 76,

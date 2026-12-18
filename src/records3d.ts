@@ -19,6 +19,9 @@ export const onTexture = (f: () => void) => texWaiters.add(f);
 const fontFace = '"Anybody Variable", "Arial Narrow", sans-serif';
 const bodyFace = '"Hanken Grotesk Variable", "Helvetica Neue", sans-serif';
 
+/** Every canvas texture is 20% smaller per side than the first build: less to upload, same look at these sizes. */
+export const TEX = 0.8;
+const px = (n: number) => Math.round(n * TEX);
 function canvas(n: number) {
   const c = document.createElement('canvas');
   c.width = c.height = n;
@@ -44,11 +47,16 @@ function colorTex(c: HTMLCanvasElement) {
 }
 
 // Cases can fill a third of a big screen, so sharp screens get the 1024 px cover.
-const coverTexW = innerWidth * Math.min(devicePixelRatio, 2) > 2000 ? 1024 : 512;
+const coverTexW = innerWidth * Math.min(devicePixelRatio, 2) > 2000 ? 820 : 410;
+
+/** Cover photos still on their way to a texture; the GPU warm-up waits for them so it uploads the real ones. */
+const coverJobs: Promise<unknown>[] = [];
+export const coversLoaded = async () => { for (let n = 0; n < coverJobs.length; ) { n = coverJobs.length; await Promise.all(coverJobs); } };
 
 // Placeholder cover: the album tone with its title, like the flat placeholders elsewhere.
 function coverTexture(a: Album, aniso: number) {
-  const [c, x] = canvas(512);
+  const [c, x] = canvas(px(512));
+  x.scale(TEX, TEX); // drawn in a 512 grid
   x.fillStyle = a.tone; x.fillRect(0, 0, 512, 512);
   const g = x.createLinearGradient(0, 0, 512, 512);
   g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(0,0,0,.16)');
@@ -63,7 +71,7 @@ function coverTexture(a: Album, aniso: number) {
   const t = colorTex(c); t.anisotropy = aniso;
   // the photo is decoded off the main thread before it replaces the placeholder,
   // so its upload never waits on a decode inside a frame
-  if (images[`cover-${a.slug}`]) bestUrl(`cover-${a.slug}`, coverTexW).then(async (src) => {
+  if (images[`cover-${a.slug}`]) coverJobs.push(bestUrl(`cover-${a.slug}`, coverTexW).then(async (src) => {
     if (!src) return;
     const img = new Image();
     img.src = src;
@@ -71,7 +79,7 @@ function coverTexture(a: Album, aniso: number) {
     // the placeholder was uploaded as 512 px immutable storage; a bigger cover needs fresh storage
     t.dispose();
     (t as THREE.Texture).image = img; t.needsUpdate = true; texLoaded();
-  });
+  }));
   return t;
 }
 
@@ -189,45 +197,46 @@ export function makeKit(aniso: number) {
   const vinylG = discGeometries(0.024, 0.016);
 
   // CD data side: silver, rainbow film over the data area, grooves stretch the highlight
-  const [cdC, cdX] = canvas(512);
-  cdX.fillStyle = '#c9cbd0'; cdX.fillRect(0, 0, 512, 512);
-  ring(cdX, 512, 0.125, 0.29, '#9fa3a8');
-  ring(cdX, 512, 0.29, 0.38, '#e4e6ea');
-  ring(cdX, 512, 0.975, 1, '#e8e9ec');
+  const N5 = px(512), N2 = px(256), N10 = px(1024);
+  const [cdC, cdX] = canvas(N5);
+  cdX.fillStyle = '#c9cbd0'; cdX.fillRect(0, 0, N5, N5);
+  ring(cdX, N5, 0.125, 0.29, '#9fa3a8');
+  ring(cdX, N5, 0.29, 0.38, '#e4e6ea');
+  ring(cdX, N5, 0.975, 1, '#e8e9ec');
   const cdMap = colorTex(cdC); cdMap.anisotropy = aniso;
-  const [irC, irX] = canvas(256);
-  irX.fillStyle = '#000'; irX.fillRect(0, 0, 256, 256);
-  for (let r = 0.39; r < 0.975; r += 0.006) ring(irX, 256, r, r + 0.006, `rgb(255,${Math.round(80 + 175 * ((r - 0.39) / 0.59) ** 0.8)},0)`);
+  const [irC, irX] = canvas(N2);
+  irX.fillStyle = '#000'; irX.fillRect(0, 0, N2, N2);
+  for (let r = 0.39; r < 0.975; r += 0.006) ring(irX, N2, r, r + 0.006, `rgb(255,${Math.round(80 + 175 * ((r - 0.39) / 0.59) ** 0.8)},0)`);
   const irMap = new THREE.CanvasTexture(irC);
   const cdDataMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, map: cdMap, metalness: 1, roughness: 0.16,
     iridescence: 1, iridescenceIOR: 1.85, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 820, iridescenceMap: irMap, iridescenceThicknessMap: irMap,
-    anisotropy: 0.85, anisotropyMap: grooveDirections(256, 0.38, 0.975),
+    anisotropy: 0.85, anisotropyMap: grooveDirections(N2, 0.38, 0.975),
   });
   const cdRimMat = new THREE.MeshStandardMaterial({ color: 0xd8dade, metalness: 0.6, roughness: 0.3 });
 
   // vinyl: near-black lacquer, fine grooves, matte paper label
-  const [vC, vX] = canvas(1024);
-  vX.fillStyle = '#0c0b0e'; vX.fillRect(0, 0, 1024, 1024);
-  for (let r = 0.36; r < 0.97; r += 0.0035) ring(vX, 1024, r, r + 0.0018, Math.random() > 0.5 ? '#141317' : '#0f0e11');
-  for (const g of [0.47, 0.58, 0.68, 0.79, 0.88]) ring(vX, 1024, g, g + 0.012, '#1b1a1f');
-  ring(vX, 1024, 0.97, 1, '#121115');
+  const [vC, vX] = canvas(N10);
+  vX.fillStyle = '#0c0b0e'; vX.fillRect(0, 0, N10, N10);
+  for (let r = 0.36; r < 0.97; r += 0.0035) ring(vX, N10, r, r + 0.0018, Math.random() > 0.5 ? '#141317' : '#0f0e11');
+  for (const g of [0.47, 0.58, 0.68, 0.79, 0.88]) ring(vX, N10, g, g + 0.012, '#1b1a1f');
+  ring(vX, N10, 0.97, 1, '#121115');
   const vRough = (() => {
-    const [c, x] = canvas(256);
-    x.fillStyle = 'rgb(0,90,0)'; x.fillRect(0, 0, 256, 256); // roughness is the green channel
-    ring(x, 256, 0, 0.345, 'rgb(0,220,0)');
+    const [c, x] = canvas(N2);
+    x.fillStyle = 'rgb(0,90,0)'; x.fillRect(0, 0, N2, N2); // roughness is the green channel
+    ring(x, N2, 0, 0.345, 'rgb(0,220,0)');
     return new THREE.CanvasTexture(c);
   })();
-  const vGrooves = grooveDirections(256, 0.35, 0.99);
+  const vGrooves = grooveDirections(N2, 0.35, 0.99);
   const vinylRimMat = new THREE.MeshStandardMaterial({ color: 0x0d0c10, roughness: 0.4 });
 
   const labelMats = new Map<string, THREE.MeshPhysicalMaterial | THREE.MeshStandardMaterial>();
   const vinylMat = (a: Album) => {
     const key = `v-${a.slug}`;
     if (!labelMats.has(key)) {
-      const [c, x] = canvas(1024);
+      const [c, x] = canvas(N10);
       x.drawImage(vC, 0, 0);
-      labelPrint(x, 1024, a, 0.34, 0.024, true);
+      labelPrint(x, N10, a, 0.34, 0.024, true);
       const map = colorTex(c); map.anisotropy = aniso;
       labelMats.set(key, new THREE.MeshPhysicalMaterial({
         color: 0xffffff, map, roughnessMap: vRough, roughness: 1, metalness: 0,
@@ -239,11 +248,11 @@ export function makeKit(aniso: number) {
   const cdLabelMat = (a: Album) => {
     const key = `c-${a.slug}`;
     if (!labelMats.has(key)) {
-      const [c, x] = canvas(512);
-      x.fillStyle = '#c9cbd0'; x.fillRect(0, 0, 512, 512);
-      ring(x, 512, 0.125, 0.29, '#b0b3b8');
-      labelPrint(x, 512, a, 0.975, 0.29, false);
-      ring(x, 512, 0.29, 0.31, '#e4e6ea');
+      const [c, x] = canvas(N5);
+      x.fillStyle = '#c9cbd0'; x.fillRect(0, 0, N5, N5);
+      ring(x, N5, 0.125, 0.29, '#b0b3b8');
+      labelPrint(x, N5, a, 0.975, 0.29, false);
+      ring(x, N5, 0.29, 0.31, '#e4e6ea');
       const map = colorTex(c); map.anisotropy = aniso;
       labelMats.set(key, new THREE.MeshStandardMaterial({ map, roughness: 0.48, metalness: 0.05 }));
     }
@@ -306,6 +315,7 @@ const TEX_SLOTS = ['map', 'roughnessMap', 'anisotropyMap', 'iridescenceMap', 'ir
  * Leaves the canvas at 64 px: callers size it afterwards.
  */
 export async function warmGPU(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, roots: THREE.Object3D[]) {
+  await coversLoaded();
   const was = roots.map((o) => o.visible);
   roots.forEach((o) => (o.visible = true));
   try { await r.compileAsync(scene, camera); } catch { /* falls back to compiling on first draw */ }

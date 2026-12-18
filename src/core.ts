@@ -44,7 +44,9 @@ export function startLenis() {
 /* Scroll lock that never hides the scrollbar: the page keeps its scrollbar, wheel and touch
    on the page are ignored, and any other scroll (keys, dragging the bar) is put back. */
 let locks = 0, lockY = 0;
-const holdScroll = () => { if (locks && Math.abs(scrollY - lockY) > 0.5) scrollTo(0, lockY); };
+/** The welcome screen scrolls the whole page once, out of sight, to warm it: the hold steps aside for that. */
+export const warmPass = { on: false };
+const holdScroll = () => { if (locks && !warmPass.on && Math.abs(scrollY - lockY) > 0.5) scrollTo(0, lockY); };
 const blockScroll = (e: Event) => {
   if (!locks) return;
   const t = e.target as HTMLElement | null;
