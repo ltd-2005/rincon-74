@@ -67,11 +67,11 @@ export function collectionsSec() {
     <div class="wrap"><div class="coll-field" id="coll-field">
       ${collections.map((c, i) => {
         const pos = [[0, 0, 30, 'r'], [64, 6, 17, 'r'], [10, 44, 22, 'r'], [58, 34, 22, 'r'], [42, 80, 30, 'l']][i];
-        return `<article class="ci ci-${pos[3]}" style="--x:${pos[0]};--y:${pos[1]};--w:${pos[2]}" data-speed="${[0.6, -0.8, 0.3, -0.5, 0.9][i]}" data-r="up">
-            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" class="frame" data-ht aria-label="${esc(c.name)}, ${esc(c.sub)}">
+        return `<article class="ci ci-${pos[3]}" style="--x:${pos[0]};--y:${pos[1]};--w:${pos[2]}" data-speed="${[0.6, -0.8, 0.3, -0.5, 0.9][i]}">
+            <a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}" class="frame" data-r="fade" data-ht aria-label="${esc(c.name)}, ${esc(c.sub)}">
               ${ph(c.img, c.tone, '4/5', { over: true, alt: c.sub })}<span class="glare" aria-hidden="true"></span>
             </a>
-            <div class="txt">
+            <div class="txt" data-r="up">
               <h3 class="h3"><a href="#/coleccion/${c.slug}" data-open="coleccion/${c.slug}">${esc(c.name)}</a></h3>
               <p>${esc(c.lead)}</p>
               <p class="meta">${esc(c.genres)}<br>${c.titles.toLocaleString('en')} titles, ${esc(c.rack.split(',')[0].toLowerCase())}</p>

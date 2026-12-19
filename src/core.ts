@@ -107,6 +107,9 @@ export function reveals(root: ParentNode, scroller?: Element) {
           gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'architect', delay: d, clearProps: 'clipPath' });
         } else if (kind === 'left' || kind === 'right') {
           gsap.from(el, { x: kind === 'left' ? -60 : 60, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
+        } else if (kind === 'fade') {
+          // opacity only: the element is already moved by scroll drift and tilt, so no y tween may fight them
+          gsap.from(el, { opacity: 0, duration: 0.9, ease: 'power2.out', delay: d });
         } else if (kind === 'grow') {
           gsap.from(el, { scale: 0.86, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
         } else {
@@ -121,7 +124,7 @@ export function reveals(root: ParentNode, scroller?: Element) {
 export function parallax(root: ParentNode, scroller?: Element) {
   if (env.reduced) return;
   root.querySelectorAll<HTMLElement>('.ph-in.over').forEach((el) => {
-    if (el.closest('.hero-bg, .house-media, .mag-float, .stack-card')) return;
+    if (el.closest('.hero-bg, .house-media, .mag-float, .stack-card, .ci')) return;
     gsap.fromTo(el, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, scroller } });
   });
 }
