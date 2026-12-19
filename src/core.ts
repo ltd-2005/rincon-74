@@ -84,7 +84,7 @@ export function splitHeads(root: ParentNode, scroller?: Element) {
     const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
     gsap.set(el, { visibility: 'visible' });
     gsap.from(s.lines, {
-      yPercent: 115, rotate: 3, transformOrigin: '0 100%', duration: 1.15, ease: 'settle', stagger: 0.09,
+      yPercent: 115, rotate: 3, transformOrigin: '0 100%', duration: 1.15, ease: 'settle', // every line (and so every accent word) moves as one: no stagger
       scrollTrigger: { trigger: el, start: 'top 88%', once: true, scroller },
     });
   });
