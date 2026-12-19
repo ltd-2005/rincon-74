@@ -192,7 +192,7 @@ export function house() {
     gsap.set(s, { zIndex: z });
     if (env.reduced) { shots.forEach((x, k) => x.classList.toggle('on', k === i)); gsap.set(s, { clipPath: 'inset(0% 0% 0% 0%)' }); active = i; return; }
     gsap.fromTo(s, { clipPath: dirUp ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'architect' });
-    gsap.fromTo(s.querySelector('.ph-in'), { scale: 1.25, yPercent: dirUp ? 6 : -6 }, { scale: 1, yPercent: 0, duration: 1.5, ease: 'settle' });
+    gsap.fromTo(s.querySelector('.ph-in'), { yPercent: dirUp ? 6 : -6 }, { yPercent: 0, duration: 1.5, ease: 'settle' });
     active = i;
   };
   const mm = gsap.matchMedia();
