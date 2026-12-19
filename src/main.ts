@@ -45,7 +45,10 @@ const paintThemeBtn = () => { themeBtn.innerHTML = isDark() ? icon.sun : icon.mo
 paintThemeBtn();
 themeBtn.addEventListener('click', () => {
   const next = isDark() ? 'light' : 'dark';
+  root.classList.add('theme-swap');
   root.dataset.theme = next;
+  void root.offsetWidth; // flush the instant restyle while transitions are off
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-swap')));
   localStorage.setItem('rincon74-theme', next);
   paintThemeBtn();
   if (!env.reduced) gsap.fromTo(themeBtn.firstElementChild, { rotate: -90, scale: 0.5 }, { rotate: 0, scale: 1, duration: 0.6, ease: 'back.out(2)' });

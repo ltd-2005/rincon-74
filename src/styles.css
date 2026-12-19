@@ -60,8 +60,10 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 clamp(16px, 1.05vw + 8px, 18px)/1.62 var(--f-body);
   font-style: normal; overflow-x: clip;
-  transition: color .6s var(--e-quiet);
 }
+/* theme switch: one instant repaint. Without this every colour/background transition on the page
+   (and the inherited body colour fade) restyles thousands of nodes per frame for ~.6s */
+html.theme-swap *, html.theme-swap *::before, html.theme-swap *::after { transition: none !important; }
 em, i, cite, address { font-style: normal; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
