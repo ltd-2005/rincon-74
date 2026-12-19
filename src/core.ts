@@ -105,8 +105,6 @@ export function reveals(root: ParentNode, scroller?: Element) {
         gsap.set(el, { visibility: 'visible' });
         if (kind === 'clipUp') {
           gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'architect', delay: d, clearProps: 'clipPath' });
-          const inner = el.querySelector('.ph-in');
-          if (inner) gsap.fromTo(inner, { scale: 1.3 }, { scale: 1, duration: 1.7, ease: 'settle', delay: d });
         } else if (kind === 'left' || kind === 'right') {
           gsap.from(el, { x: kind === 'left' ? -60 : 60, opacity: 0, duration: 1.1, ease: 'settle', delay: d });
         } else if (kind === 'grow') {
