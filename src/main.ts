@@ -1,5 +1,4 @@
 import { customScrollbar } from './scrollbar';
-import { numbers } from './charts';
 import './styles.css';
 import { gsap, ScrollTrigger, env, startLenis, lenis, lockScroll, unlockScroll, scrollToTarget, splitHeads, reveals, parallax, toast } from './core';
 import { page } from './render';
@@ -179,7 +178,6 @@ function mountHome() {
   home.marquee();
   home.house();
   home.shopGrid();
-  numbers();
   home.sessions();
   home.visit();
   home.chrome();

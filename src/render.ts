@@ -1,4 +1,3 @@
-import { numbersSec } from './charts';
 import { HERO_SIZES } from './sizes';
 import { shop, collections, albums, albumBy, arrivals, alsoRacked, services, sessions, people, articles, nav } from './data';
 import { ph, jewel, icon, brandMark, euro, roll, splitChars, esc } from './ui';
@@ -307,7 +306,7 @@ export function footer() {
 export function page() {
   return `${header()}
   <main id="main" tabindex="-1"><div class="invert-bg" aria-hidden="true"></div>
-    ${hero()}${manifesto()}${collectionsSec()}${house()}${shopSec()}${numbersSec()}${sessionsSec()}${magazine()}${peopleSec()}${visit()}
+    ${hero()}${manifesto()}${collectionsSec()}${house()}${shopSec()}${sessionsSec()}${magazine()}${peopleSec()}${visit()}
   </main>
   ${footer()}
   <div class="scrim" id="scrim"></div>
