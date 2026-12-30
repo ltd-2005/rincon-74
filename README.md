@@ -20,7 +20,7 @@ The workflow in `.github/workflows/deploy.yml` builds on every push to `main` an
 
 ## Adding photos
 
-Every photo slot is a single-colour block at its final shape until its image exists. The prompts for all 70 images, the 40 site photos (1-40) and the 30 album covers (41-70), are in one file, [`docs/image-prompts.md`](docs/image-prompts.md), written by `python3 scripts/write-prompts.py`.
+Every photo slot is a single-colour block at its final shape until its image exists. The prompts for all 50 images, the 30 site photos (1-30) and the 20 album covers (31-50), are in one file, [`docs/image-prompts.md`](docs/image-prompts.md), written by `python3 scripts/write-prompts.py`.
 
 The photos in `public/img/` are built from the generator originals (kept outside the repo, in the project's `rincon.zip`) by:
 
