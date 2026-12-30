@@ -17,7 +17,7 @@ EDGE = ("EDGE TO EDGE: the artwork fills the whole square canvas to all four edg
         "jewel case, CD, vinyl sleeve or mock-up around it, no photo of a printed cover, no watermark or corner logo.")
 AVOID = ("Avoid: ANY text, letters, numerals, words, captions, logos, signs, stamps, labels, barcodes, pseudo-letters or letter-like marks anywhere, "
          "a plain template layout, mirrored or perfectly symmetrical layouts, a subject dead centre, matching pairs, tidy rows, stock-photo gloss, "
-         "the teal-and-orange AI look, plastic CGI skin, extra fingers, record label logos, parental advisory badges, faces, portraits, photographed people.")
+         "the teal-and-orange AI look, plastic CGI skin, extra fingers, record label logos, warning badges, faces, portraits, photographed people.")
 
 # slug: (style, signature effect, image, composition, silhouette people or None). No cover carries any text.
 C = {
@@ -35,7 +35,7 @@ C = {
   "one flat cut-paper dancer silhouette, entirely black, no face or detail."),
  'solea-para-un-patio-vacio': (
   "Classic 1987 Spanish heritage flamenco reissue: sober, dignified, black-and-white documentary photography on heavy warm ivory paper.",
-  "In-camera double exposure: the dark round sound hole and rosette of a flamenco guitar is layered over an empty sunlit courtyard, so the courtyard appears inside the circle and fades out around it; a blind-embossed ornamental border-less relief in the paper catches raking light.",
+  "In-camera double exposure: the dark round sound hole and rosette of a flamenco guitar is layered over an empty sunlit courtyard, so the courtyard appears inside the circle and fades out around it. Raking light picks out the tooth of the heavy paper.",
   "An empty whitewashed courtyard in Jerez with a single rush-seated chair, a potted geranium, a tiled well and a hard diagonal shadow across the wall, seen through the guitar's sound hole.",
   "The sound-hole circle sits low and left of centre and is cut by the bottom edge; pale ivory paper texture fills the top third.",
   None),
@@ -71,10 +71,10 @@ C = {
   None),
  'night-ferry-to-palma': (
   "Classic 1988 European jazz label: cool, atmospheric night photography, deep blue and silver.",
-  "Long exposure from the moving ferry: the wake is a smooth silver trail and the distant lights of Palma stretch into soft streaks; the steel hull is weathered white paint with rust streaks running through it, like a stencilled sign that has lost all its letters.",
+  "Long exposure from the moving ferry: the wake is a smooth silver trail and the distant lights of Palma stretch into soft streaks; the steel hull is weathered white paint with rust streaks running down it, completely unmarked.",
   "The side of a night ferry's steel hull and rail at an angle, the curving white wake below, a distant coastline of lights, a lifebuoy hanging crooked.",
   "The hull running diagonally from the lower left to the upper right, the wake curving off the right edge, the lifebuoy in the lower left third.",
-  "one tiny dark deck-officer silhouette far along the rail, a flat shape with no detail."),
+  None),
  'le-bleu-de-minuit': (
   "Classic 1993 French jazz: a deep cyanotype print, the real sun-print process, in Prussian blue and white.",
   "Cyanotype with hand-brushed emulsion covering the whole sheet, brush streaks and uneven exposure visible, objects printed as white silhouettes with soft edges.",
@@ -113,7 +113,7 @@ C = {
   "a few umbrellas crossing in motion blur as dark abstract silhouettes, no heads or faces visible."),
  'natsu-no-tegami': (
   "Classic 1980 Japanese folk-pop: soft watercolour on cream cold-pressed paper, gentle and nostalgic.",
-  "Watercolour blooms and granulation with a real pressed sunflower petal and a blank postage stamp collaged onto the paper.",
+  "Watercolour blooms and granulation with a real pressed sunflower petal and a scrap of plain coloured washi paper collaged onto the sheet.",
   "A watercolour of an open window with a lace curtain lifting in a breeze, a sunflower in a glass bottle on the sill, a blank envelope on the sill, sea glimpsed outside.",
   "The window frame cut by the left and top edges, the bottle right of centre, the envelope tilted at the lower left.",
   None),
@@ -131,9 +131,9 @@ C = {
   None),
  'madrigali-per-la-notte': (
   "Classic 2014 Italian early-music album: candlelit chiaroscuro still life in the manner of an old master painting.",
-  "Candlelight on real gold leaf: an ornamental gilded vine and a large illuminated initial-like flourish (pure ornament, no letter shapes) glow on the page of an open part-book where the flame catches it; deep velvet blacks with a fine craquelure-like texture.",
-  "A single candle burning on a dark wooden table beside an open part-book with blank staves, a lute lying on velvet, a glass of red wine catching the flame.",
-  "Candle in the right third, the part-book angled toward the lower left with the gilded ornament, darkness filling the top half.",
+  "Candlelight on real gold leaf: a gilded vine of leaves and berries winds across the page of an open book where the flame catches it; deep velvet blacks with a fine craquelure-like texture.",
+  "A single candle burning on a dark wooden table beside an open book whose pages hold only the gilded vine, a lute lying on velvet, a glass of red wine catching the flame.",
+  "Candle in the right third, the book angled toward the lower left with the gilded ornament, darkness filling the top half.",
   None),
  'melodies-du-soir': (
   "Modern 2018 French art-song album: soft dusk photography, mauve and violet, elegant.",
@@ -174,7 +174,7 @@ def sections(first):
     for i, slug in enumerate(order(), first):
         a = ALB[slug]
         style, effect, image, comp, people = C[slug]
-        ppl = (f"PEOPLE: only {people} It is drawn abstractly as a silhouette, never a photographed person, with no face and no full-body figure." if people else "PEOPLE: no people anywhere, not even as silhouettes.")
+        ppl = (f"PEOPLE: only {people} It is drawn abstractly as a silhouette, never a photographed person, with no face and no facial features." if people else "PEOPLE: no people anywhere, not even as silhouettes.")
         native = f" (Japanese title {a['native']})" if a['native'] else ""
         prompt = (f"A square 1:1 album cover artwork, 3000 x 3000 pixels, for an album called \"{a['title']}\"{native} by {a['artist']}, released in {a['year']} (the names are only for your understanding; do not write them on the image). "
                   f"An artistic, one-of-a-kind cover with a special treatment, not a template, and with no text at all. STYLE: {style} SIGNATURE EFFECT: {effect} "

@@ -8,7 +8,7 @@ covers may sit in a covers/ subfolder). For each image this script:
 1. removes the Gemini sparkle in the bottom-right corner by reversing its alpha
    blend (the sparkle is white at about 30% opacity, mapped in gemini-sparkle.png),
    so nothing is cropped and every slot keeps its exact aspect ratio;
-2. crops the two covers that came back as a mock-up on a backdrop (MOCKUP);
+2. crops the old cover that came back as a mock-up on a backdrop (MOCKUP);
 3. writes AVIF and WebP at several widths, choosing for each file the lowest
    quality whose SSIM against the resized original is at least TARGET;
 4. writes one JPG fallback (N-slug.jpg) and a tiny blurred preview;
@@ -36,12 +36,13 @@ SPARK = np.asarray(Image.open(os.path.join(HERE, 'gemini-sparkle.png'))).astype(
 SPARK_N, SPARK_OFF = 64, 88
 
 # Covers delivered as a framed mock-up on a plain backdrop: keep only the artwork (l, t, r, b).
-MOCKUP = {45: (123, 123, 901, 901), 59: (125, 126, 899, 900)}
+# 59 is midnight-expressway in the first, 70-image set; the current set stops at 50, so nothing new is cropped.
+MOCKUP = {59: (125, 126, 899, 900)}
 
 
-def widths_for(w, h, num):
+def widths_for(w, h, slug):
     # every width is 20% smaller than the first build (less to download, decode and upload to the GPU)
-    if num >= 41:
+    if slug.startswith('cover-'):
         return [205, 410, 820]
     if w / h < 1:
         return [384, 640, 960, 1440]
@@ -106,8 +107,8 @@ def build(job):
         im.resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, base + '.jpg'), quality=JPG_Q, optimize=True, progressive=True)
         res['jpg'] = 'img/' + base + '.jpg'
         return res
-    ws = [w for w in widths_for(W, H, num) if w <= W] or [W]
-    if ws[-1] < W and ws[-1] < widths_for(W, H, num)[-1]:
+    ws = [w for w in widths_for(W, H, slug) if w <= W] or [W]
+    if ws[-1] < W and ws[-1] < widths_for(W, H, slug)[-1]:
         ws.append(W)
     big = ws[-1]
     q = {}
