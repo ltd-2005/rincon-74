@@ -1,4 +1,4 @@
-"""Writes docs/image-prompts.md: the site photos from the slot table below, then the album covers from covers.py.
+"""Writes docs/image-prompts.md: the 30 site photos (batches below), then the 20 album covers from covers.py. 50 images in all.
 Run: python3 scripts/write-prompts.py"""
 import sys
 from pathlib import Path
@@ -33,8 +33,8 @@ QUAL = ("QUALITY: high resolution, tack sharp where focused, fine detail that ho
 NOPEOPLE = "PEOPLE: no people anywhere in the frame."
 
 def ppl(s):
-    return ("PEOPLE: " + s + " Nobody faces the camera and no face is visible at all, not even in profile close up and never blurred; "
-            "people are seen from behind, from the side at a distance, or cropped at the shoulders.")
+    return ("PEOPLE: " + s + " Nobody faces the camera and no face is visible at all, not even in profile and never blurred; the person is seen from behind, "
+            "cropped at the chest or shoulders, and never in a full-body shot.")
 
 # key, title, used on, generate ratio, size, crops, tightest crop note, subject, composition, light, colour (top,bottom), people(None or text)
 S = [
@@ -280,83 +280,189 @@ S = [
   ("#8fa3ae", "#b8b4a8"), "one woman seen from behind at a few metres, the back of her head, headphones and shoulders only.")
 ]
 
+
+# ---- Revision of 2026-12-30: exactly 50 images (30 photos + 20 covers), only 3 photos with people. ----
+# Photos kept, in batch order; some slots now reuse a photo that already exists (extra "used on" and crop text below).
+BATCHES = [
+ ("The shop front and the hero", "Same shop, same warm tungsten lamps against cool dusk. Make the hero first and use it as the reference for the rest.",
+  ["shop-interior-at-dusk", "storefront-carrer-del-roser", "open-jewel-case-on-counter", "share-image"]),
+ ("The five collections", "Same racks, floor tiles and wood as the hero; each room has its own light colour.",
+  ["duende-rack-by-the-door", "nit-electrica-booth-at-night", "hora-azul-back-wall-racks", "importacion-glass-cabinet", "camara-quiet-room-upstairs"]),
+ ("The house services", "Same shop interior and counter wood, daytime to evening light.",
+  ["listening-booths-afternoon", "repair-bench-open-player", "archive-shelves-with-drives", "trade-in-boxes-on-counter", "monthly-box-wrapped", "thursday-session-room"]),
+ ("The team", "Five tall tiles that read at 250 pixels wide, one clear subject each, same shop and same grain.",
+  ["montse-jazz-wall-with-ladder", "quim-counter-with-ledger", "laia-soldering-at-bench", "bruno-espresso-machine-morning", "ines-writing-at-long-table"]),
+ ("Pista Oculta: things on tables", "Close, quiet tabletop and bench pictures with the same raking daylight.",
+  ["feature-laia-bench-from-street", "feature-drawers-of-salvaged-parts", "hidden-tracks-stack-of-discs", "obi-strips-fanned-out", "obi-strip-detail-on-spine", "cleaning-a-disc-microfibre"]),
+ ("Pista Oculta: out in Barcelona", "Street and shore, no people, warm evening and pale dawn light.",
+  ["poble-sec-street-evening", "roser-balcony-guitar-and-laundry", "bogatell-beach-dawn", "nuria-recording-at-the-waterline"]),
+]
+KEEP = [k for b in BATCHES for k in b[2]]
+assert len(KEEP) == 30 and len(set(KEEP)) == 30
+EXTRA = {  # key: (more places it is used, more crops it gets)
+ "open-jewel-case-on-counter": ("also the second picture on the Intercambio page (4:5)", "and, on the Intercambio page, a 4:5 picture keeping the middle 53% of the width"),
+ "nit-electrica-booth-at-night": ("also the second picture on the Sala d'Escolta page (4:5) and the 17 December session card (4:3)", "and a 4:5 picture and a 4:3 card, so keep the subject inside the middle half"),
+ "hora-azul-back-wall-racks": ("also the second picture on the Sesiones page (4:5) and the 7 January session card (4:3)", "and a 4:5 picture and a 4:3 card, so keep the subject inside the middle half"),
+ "duende-rack-by-the-door": ("also the 10 December session card (4:3)", "and a 4:3 card"),
+ "camara-quiet-room-upstairs": ("also the 14 January session card (4:3)", "and a 4:3 card"),
+ "feature-drawers-of-salvaged-parts": ("also the second picture on the El Taller page (4:5)", "and a 4:5 picture keeping the middle 53% of the width"),
+ "hidden-tracks-stack-of-discs": ("also the second picture on the Archivo page (4:5)", "and a 4:5 picture keeping the middle 45% of the width"),
+ "obi-strips-fanned-out": ("also the second picture on the La Caja page (4:5)", "and a 4:5 picture keeping the middle 45% of the width"),
+}
+OVER = {  # key: field overrides (index into the slot tuple)
+ "share-image": {2: "the link preview when the site is shared (1200 x 630)"},
+ "listening-booths-afternoon": {10: "two customers seen from behind in two booths, headphones on, only the backs of their heads and shoulders, cropped at the chest."},
+ "thursday-session-room": {
+   0: "thursday-session-room", 1: "The room before a Thursday session",
+   6: "The shop floor before a Thursday concert: racks pushed against the walls, about twenty mismatched chairs set out in uneven rows, a guitar on a stand and a microphone on a small low stage at the far end, a few empty glasses, nobody in the room.",
+   7: "From the back of the room at shoulder height, the stage small and right of centre, the chair rows uneven and slightly diagonal.",
+   8: "Warm stage lamps at the far end, the room in soft shadow.", 10: None},
+ "feature-laia-bench-from-street": {
+   6: "Looking in through the shop window from the pavement at an empty repair bench with a magnifying lamp left on and a CD player opened up, a stool pushed back at an angle, nobody there.", 10: None},
+ "poble-sec-street-evening": {
+   6: "A narrow sloping street in Poble-sec, Barcelona: balconies with plants and laundry, a bar's terrace with a few empty tables and chairs, Montjuïc's trees at the top of the hill, nobody in the street.", 10: None},
+ "nuria-recording-at-the-waterline": {
+   6: "Bogatell beach in Barcelona before sunrise, the sand empty: a small stereo pair of microphones on a low stand, big closed-back headphones lying on a canvas bag, a steel coffee flask, a thick jumper folded on the sand, calm sea.", 
+   7: "From a few metres away, low near the sand, the microphones slightly left of centre, the horizon a little above the middle and not tilted.", 10: None},
+ "laia-soldering-at-bench": {10: "one woman seen from behind over her shoulder, cropped at the chest, the back of her head and her shoulder only."},
+ "ines-writing-at-long-table": {
+   7: "From behind and slightly above, close, her shoulder and the notebook in the middle third, the cup and the CDs beside her.",
+   10: "one woman seen from behind, cropped at the upper back and shoulders, her hair and the notebook in front of her."},
+}
+bykey = {x[0]: list(x) for x in S}
+bykey["thursday-session-room"] = bykey.pop("thursday-session-crowd")
+S2 = []
+for k in KEEP:
+    x = bykey[k]
+    for idx, v in OVER.get(k, {}).items():
+        x[idx] = v
+    S2.append(x)
+S = [tuple(x) for x in S2]
+for x in S:  # the crowd and street prompts mention people elsewhere; make sure no stale text is left
+    assert (x[-1] is None) or x[0] in ("listening-booths-afternoon", "laia-soldering-at-bench", "ines-writing-at-long-table"), x[0]
 PEOPLE = [i for i, x in enumerate(S, 1) if x[-1]]
 N = len(S)
 FIRST = N + 1
 NC = len(covers.order())
 TOTAL = N + NC
-assert FIRST == covers.FIRST, 'update FIRST in covers.py'
+assert (N, NC, TOTAL) == (30, 20, 50) and FIRST == covers.FIRST, 'update FIRST in covers.py'
+num = {x[0]: i for i, x in enumerate(S, 1)}
+rng = []  # (name, note, first, last)
+n0 = 1
+for name, note, keys in BATCHES:
+    rng.append((name, note, n0, n0 + len(keys) - 1)); n0 += len(keys)
+CBAT = [("Duende covers", "Warm, earthy, hand-made; the flamenco and rumba sleeves."), ("Nit Elèctrica covers", "Sun, sea and screens; the electronic sleeves."),
+        ("Hora Azul covers", "Blue, silver and night; the jazz sleeves."), ("Importación covers", "Japanese pressings: neon, pastel and gloss."),
+        ("Cámara covers", "Quiet and luminous; the classical sleeves.")]
+for j, (name, note) in enumerate(CBAT):
+    rng.append((name, note, FIRST + 4 * j, FIRST + 4 * j + 3))
+bat_of = {}
+for bn, (name, note, a, b) in enumerate(rng, 1):
+    for i in range(a, b + 1):
+        bat_of[i] = (bn, name, note, a, b)
+
+def rng_s(a, b): return f"{a} to {b}"
 out = ["# Rincón 74: image prompts", "",
-       f"Everything the site needs, in one file: {N} photographs (1 to {N}) and the {NC} album covers ({FIRST} to {TOTAL}), {TOTAL} images in all.",
+       f"Everything the site uses, in one file: exactly {TOTAL} images. {N} photographs (1 to {N}) and {NC} album covers ({FIRST} to {TOTAL}). The site has no other images.",
        "",
        "Every prompt stands alone. Each one already carries its aspect ratio and pixel size, the shared photographic style, the realism and quality "
        "requirements, the crop notes, the people rule, the edge-to-edge rule and the full Avoid list, so you can paste any single prompt into an image "
-       "generator without anything else from this file. The sections below are only a guide for you; the generator does not need them.",
+       "generator without anything else from this file. The sections below are only a guide for you.",
        "",
-       "Each heading matches the slot name on the site: the placeholder block for each photo carries the same key (add `?keys` to the site address to see the keys on the page).",
-       "",
+       "## Batches",
+       "Generate each batch in one sitting, with the same tool and the same settings, so the light, the materials and the grain match inside it. Numbers run in batch order with no gaps.",
+       ""]
+for bn, (name, note, a, b) in enumerate(rng, 1):
+    out.append(f"- Batch {bn}: {name}, images {rng_s(a, b)}. {note}")
+out += ["",
        "## File names",
        f"Save each file in `public/img/` as its number, a hyphen and its slot key, for example `1-shop-interior-at-dusk.jpg` or `{FIRST}-cover-luz-de-carburo.jpg`. "
-       f"Numbers run 1 to {TOTAL} with no gaps, in the order of this file, so you can tick them off as you go. The site ignores the number, so "
-       "`shop-interior-at-dusk.jpg` works too. JPG, WebP, PNG or AVIF are all fine. The covers were numbered 39 to 68 in the first version of this file; any you already saved under those numbers still work, because the site ignores the number. Once a cover is in place, the title printed on the plain coloured case disappears and the cover shows instead.",
+       f"Numbers run 1 to {TOTAL} with no gaps, in the order of this file. The site ignores the number, so `shop-interior-at-dusk.jpg` works too. "
+       "JPG, WebP, PNG or AVIF are all fine. This file renumbered everything (the earlier version had 70 images): the keys after the number did not change, except `thursday-session-crowd`, which is now `thursday-session-room` (the picture no longer has a crowd). "
+       "Rebuild with `scripts/make-images.py` once the files are saved.",
+       "",
+       "## What changed in this version",
+       "- 50 images instead of 70: 30 photographs and 20 covers (four per collection).",
+       "- Removed photos: the second pictures of the six services and the four session cards now reuse photos that already exist, so they need no pictures of their own.",
+       "- Removed covers (10): Copla de madrugada, Nuits de Saint-Jacques, Spiaggia Elettrica, Tarde larga en Formentera, Slow Tiles, Psalms for Low Brass, Sea Breeze Telephone, Kanransha Radio, Sonatas for a Small Room, Cant dels Ocells, Variations. They are gone from the shop too.",
+       f"- Only {len(PEOPLE)} photos have people (numbers {', '.join(str(i) for i in PEOPLE)}), all seen from behind and cropped at the chest or shoulders, never a full body.",
+       f"- No cover has any text. No cover has people either, except abstract flat silhouettes in {covers.people_count()} of them.",
        "",
        "## How the pictures are cropped",
-       "- The hero (1) is full screen and darkened, with the huge shop name and 3D jewel cases, CDs and vinyl records floating over the whole frame; it zooms in about 12% on scroll. On phones only the middle quarter of the width shows. The same photo fills the letters of the big footer wordmark.",
+       "- The hero is full screen and darkened, with the huge shop name and floating 3D cases over it; it zooms in about 12% on scroll. On phones only the middle quarter of the width shows. The same photo fills the footer wordmark.",
        "- Pills (2, 3) sit inside the home headline at about 90 pixels wide, so they need one bold, simple subject in the middle band and no people.",
-       "- Collection pictures (4-8) show as 4:5 cards on the main page (the middle 53% of the width) and as a page header 78% of the screen tall: about 2:1 on desktop, and a tall 3:5 on phones that keeps only the middle 40% of the width.",
-       "- The house pictures (9, 11, 13, 15, 17, 19) show as a tall sticky picture on desktop (about 6:7, the middle 57% of the width), the full 3:2 on phones, and the same page header as the collections. Their second pictures (10, 12, 14, 16, 18, 20) are used whole at 4:5.",
-       "- Session pictures (21-24) are 4:3 cards.",
-       "- Pista Oculta: the feature (25) is 3:2 on the main page and 16:9 as its story header; the other stories (26-30) only appear as 16:9 story headers; 31, 32, 39 and 40 are 3:2 pictures inside stories.",
-       "- The team (33-37) is a row of five 4:5 tiles, about 250 pixels wide each on desktop.",
-       f"- Covers ({FIRST}-{TOTAL}) are square, shown from 54 pixels up to about 500 pixels. Flat on the page they lose about 5% at the top and bottom inside the drawn jewel case; in the hero and the 3D cases floating down the page they are used whole, seen at an angle under a glossy lid with reflections, so they need one strong shape. The CD and vinyl labels are drawn by the site, so they need no images.",
+       "- Collection pictures show as 4:5 cards (the middle 53% of the width) and as a page header: about 2:1 on desktop, and a tall 3:5 on phones that keeps only the middle 40% of the width.",
+       "- House pictures show as a tall sticky picture on desktop (about 6:7, the middle 57% of the width), the full 3:2 on phones, and the same page header. Some photos are reused as second pictures (4:5) and session cards (4:3); each prompt lists every place it appears.",
+       "- Pista Oculta: one 3:2 on the main page and 16:9 as the story header (the bench), the other story photos are 16:9 headers or 3:2 pictures inside stories.",
+       "- The team is a row of five 4:5 tiles, about 250 pixels wide each on desktop.",
+       f"- Covers ({FIRST}-{TOTAL}) are square, shown from 54 pixels up to about 500 pixels, and as textures on the 3D cases and discs.",
        "",
        "Keep every subject inside the middle 40% of the width, slightly off centre, so even the tight phone headers work.",
        "",
        "## Rules for the edges",
-       "Every image must fill the canvas to all four edges. No borders, frames, mats, rounded corners, shadows, letterbox bars, watermarks or corner logos, and never a photo of a printed photo or a cover mock-up on a CD case. A generator's own corner watermark cannot be removed by a prompt: regenerate or switch tool, and do not save that file. If you want a safety net, the photo script can be made to trim a plain border automatically.",
+       "Every image must fill the canvas to all four edges. No borders, frames, mats, rounded corners, shadows, letterbox bars, watermarks or corner logos, and never a photo of a printed photo or a cover mock-up on a CD case. A generator's own corner watermark or sparkle cannot be removed by a prompt: regenerate or switch tool and do not save that file (the image script also removes the Gemini sparkle).",
        "",
        "## People",
-       f"{len(PEOPLE) + covers.people_count()} of the {TOTAL} images include people: photos {', '.join(map(str, PEOPLE))} and {covers.people_count()} of the covers. "
-       "Always from behind, cropped or at a distance, never with a visible face, and never a blurred face. All the others have no people.",
+       f"Only {len(PEOPLE)} of the {TOTAL} images include people: photos {', '.join(map(str, PEOPLE))}. They are always seen from behind, cropped at the chest or shoulders, never a full body, never with a visible or blurred face. No cover has people, except {covers.people_count()} with an abstract flat silhouette.",
        "",
-       "## Lettering on covers",
-       "Real covers carry their title, so every cover prompt includes exact lettering, always upright (never italic). Text models such as Ideogram, Imagen, Flux and Midjourney v7 usually spell it right; check every letter, accent, the Catalan middle dot (l·l) and the Japanese characters before saving. " + covers.NOTEXT + " The site photos must carry no readable text at all.",
+       "## No text on covers",
+       "No album cover carries any lettering: no title, no artist name, no numerals. The website prints the title and artist next to the picture. If your tool adds letters anyway, regenerate.",
        "",
        "## How to get a realistic, consistent set",
-       "- Generate picture 1 first and use it as a reference image for the other shop interiors (4-9, 11, 19-24), so the floor tiles, racks and lamps stay the same; text alone will not keep a room consistent.",
-       "- Use a new seed for every image, and make two to four variations of each, then keep the one with the fewest tells (warped jewel cases, extra fingers, mushy text, impossible reflections).",
+       "- Generate image 1 first and use it as a reference image for the other shop interiors (5 to 15), so the floor tiles, racks and lamps stay the same; text alone will not keep a room consistent.",
+       "- Use a new seed for every image, and make two to four variations of each, then keep the one with the fewest tells (warped jewel cases, extra fingers, impossible reflections).",
        "- Generate at the size given, or as large as your tool allows and upscale once with a photo-faithful upscaler, then downscale to the size given. Never sharpen afterwards.",
-       "- Midjourney: add the `--ar` and `--style raw` given under each heading, plus `--q 2` if you have it. Flux, Imagen and Ideogram: set the aspect ratio in the tool rather than relying on the text.",
+       "- Midjourney: add the `--ar` and `--style raw` given under each heading. Flux, Imagen and Ideogram: set the aspect ratio in the tool rather than relying on the text.",
        "- Turn off any \"beautify\", \"enhance\" or \"magic prompt\" option: it brings back the glossy AI look.",
        "",
-       "Make these first: 1, 4, 9, 11, 25, then one cover (the hero and one of each kind of picture).",
+       "Make these first: 1, 5, 10, 11, then one cover.",
        "",
        "## Part 1: site photographs",
        "",
-       "| No. | File name | Where | Generate at |",
-       "| --- | --- | --- | --- |"]
+       "| No. | Batch | File name | Where | Generate at |",
+       "| --- | --- | --- | --- | --- |"]
+def used_of(x):
+    e = EXTRA.get(x[0])
+    return x[2] + (f"; {e[0]}" if e else "")
 for i, s in enumerate(S, 1):
-    out.append(f"| {i} | `{i}-{s[0]}.jpg` | {s[2]} | {s[3]}, {s[4]} |")
-out.append("")
-out.append("---")
-for i, (key, title, used, ratio, size, crops, subject, comp, light, col, people) in enumerate(S, 1):
+    out.append(f"| {i} | {bat_of[i][0]} | `{i}-{s[0]}.jpg` | {used_of(s)} | {s[3]}, {s[4]} |")
+out += ["", "---"]
+last = 0
+for i, x in enumerate(S, 1):
+    key, title, used, ratio, size, crops, subject, comp, light, col, people = x
+    if bat_of[i][0] != last:
+        last = bat_of[i][0]; b = bat_of[i]
+        out += ["", f"# Batch {b[0]}: {b[1]} (images {rng_s(b[3], b[4])})", f"{b[2]} Generate the whole batch in one sitting with the same tool and settings."]
+    e = EXTRA.get(key)
+    if e:
+        crops = crops + "; " + e[1]
+    used = used_of(x)
     p = people and ppl(people) or NOPEOPLE
-    keep = "the middle 40% of the width" if "40%" in crops else "the middle half of the frame"
+    keep = "the middle 40% of the width" if ("40%" in crops or e) else "the middle half of the frame"
     orient = "landscape" if eval(ratio.replace(":", "/")) > 1 else "portrait"
-    prompt = (f"A {ratio} {orient} photograph, {size} pixels. {subject} COMPOSITION: {comp} Shoot it from an off-axis angle with uneven grouping, the main subject off the centre line, never a straight-on one-point view, with small real-life imperfections such as a slightly crooked object, an untidy corner or uneven light. "
+    prompt = (f"A {ratio} {orient} photograph, {size} pixels. {subject} COMPOSITION: {comp} Shoot it from an off-axis angle with uneven grouping, the main subject off the centre line, never a straight-on one-point view, with small real-life imperfections such as a slightly crooked object, an unmade corner or uneven light. "
               f"LIGHT: {light} CROPS: on the site it is shown as {crops}; keep the main subject inside {keep}, slightly off centre, so every crop works. "
               f"COLOUR: overall from about {col[0]} at the top to {col[1]} at the bottom, muted and natural, never neon or oversaturated, in keeping with the shop's cosy, textured palette. {STYLE} {REAL} {QUAL} {p} {EDGE} "
               f"Output: aspect ratio {ratio}, {size} pixels, highest quality. {AVOID}")
     out += ["", f"### {i}. {key}", f"{title}. Used on: {used}. Generate at {ratio} ({size}). Midjourney: add `--ar {ratio.replace('1.91:1', '191:100')} --style raw`.", "", "```text", prompt, "```"]
 
 out += ["", "---", "", "## Part 2: album covers", "",
-        f"{NC} covers for the fictional albums sold on the site. They span 1980 to 2023 and six languages, and each mixes the design language of its own year and country with one signature effect of its own (neon, foil, embroidery, light painting, double exposure, cyanotype, glitch, collage and more), with the lettering made as part of the artwork rather than typed over it, so they look like they came from different labels and decades rather than one generator.",
+        f"{NC} covers for the fictional albums sold on the site, from 1980 to 2023 and six languages. Each mixes the design language of its own year and country with one signature effect (neon, foil, embroidery, light painting, double exposure, collage, glitch and more). None has any text.",
         "",
-        "| No. | File name | Album | Year | Language |",
-        "| --- | --- | --- | --- | --- |"]
-out += covers.table_rows(FIRST)
+        "| No. | Batch | File name | Album | Year | Language |",
+        "| --- | --- | --- | --- | --- | --- |"]
+for r in covers.table_rows(FIRST):
+    n = int(r.split("|")[1]); parts = r.split("|")
+    out.append(f"| {n} | {bat_of[n][0]} |" + "|".join(parts[2:]))
 out += ["", "---"]
-out += covers.sections(FIRST)
+cs = covers.sections(FIRST)
+j = 0
+for line in cs:
+    if line.startswith("### "):
+        n = int(line.split(".")[0][4:]); b = bat_of[n]
+        if b[0] != last:
+            last = b[0]; out += ["", f"# Batch {b[0]}: {b[1]} (images {rng_s(b[3], b[4])})", f"{b[2]} Generate the whole batch in one sitting with the same tool and settings."]
+    out.append(line)
 out.append("")
 dst = Path(__file__).resolve().parent.parent / 'docs' / 'image-prompts.md'
 dst.parent.mkdir(exist_ok=True)

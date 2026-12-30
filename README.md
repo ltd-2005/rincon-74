@@ -20,16 +20,16 @@ The workflow in `.github/workflows/deploy.yml` builds on every push to `main` an
 
 ## Adding photos
 
-Every photo slot is a single-colour block at its final shape until its image exists. The prompts for all 70 images, the 40 site photos (1-40) and the 30 album covers (41-70), are in one file, [`docs/image-prompts.md`](docs/image-prompts.md), written by `python3 scripts/write-prompts.py`.
+Every photo slot is a single-colour block at its final shape until its image exists. The prompts for all 50 images, the 30 site photos (1-30) and the 20 album covers (31-50), are in one file, [`docs/image-prompts.md`](docs/image-prompts.md), written by `python3 scripts/write-prompts.py`.
 
 The photos in `public/img/` are built from the generator originals (kept outside the repo, in the project's `rincon.zip`) by:
 
 ```bash
 python3 scripts/make-images.py <folder with originals>        # all of them
-python3 scripts/make-images.py <folder with originals> 4 41   # just these numbers
+python3 scripts/make-images.py <folder with originals> 4 31   # just these numbers
 ```
 
-It removes the Gemini sparkle from the bottom-right corner by reversing its overlay (nothing is cropped, so every ratio stays exact), crops the two covers that came back as mock-ups (45, 59), and writes AVIF and WebP at 3-4 widths with the quality picked per image (lowest that keeps SSIM >= 0.965), a JPG fallback and a tiny blurred preview. It lists everything in `src/images.gen.json`, which the site reads to build `<picture>` tags. Needs Pillow 11.3+ and numpy.
+It removes the Gemini sparkle from the bottom-right corner by reversing its overlay (nothing is cropped, so every ratio stays exact), crops the old cover that came back as a mock-up (59 in the first set), and writes AVIF and WebP at 3-4 widths with the quality picked per image (lowest that keeps SSIM >= 0.965), a JPG fallback and a tiny blurred preview. It lists everything in `src/images.gen.json`, which the site reads to build `<picture>` tags. Needs Pillow 11.3+ and numpy.
 
 3D records: the hero's records start loading with the HTML (`modulepreload`) and get every shader and texture onto the GPU while the loader counts (`warmGPU()` in `src/records3d.ts`); the curtain lifts once fonts, the hero photo and the records are ready, or after 2.6 s at most. The records around the rest of the page warm up the same way, after the intro. Cover photos are decoded before they replace the placeholder covers.
 

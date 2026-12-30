@@ -58,7 +58,7 @@ export function manifesto() {
 
 export function collectionsSec() {
   return `
-  <section class="sec" id="colecciones" aria-labelledby="coll-h" style="padding-bottom:0"><i class="float-spot" aria-hidden="true" data-float="cd aire-acondicionado" data-s="8" data-ms="16" style="--fx:92%;--fy:calc(var(--pad) + 2.5vw);--mx:86%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="case natsu-no-tegami" data-s="8" style="--fx:50%;--fy:19%"></i><i class="float-spot" aria-hidden="true" data-float="vinyl tarde-larga-en-formentera" data-s="20" style="--fx:88%;--fy:82%"></i>
+  <section class="sec" id="colecciones" aria-labelledby="coll-h" style="padding-bottom:0"><i class="float-spot" aria-hidden="true" data-float="cd aire-acondicionado" data-s="8" data-ms="16" style="--fx:92%;--fy:calc(var(--pad) + 2.5vw);--mx:86%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="case natsu-no-tegami" data-s="8" style="--fx:50%;--fy:19%"></i><i class="float-spot" aria-hidden="true" data-float="vinyl natsu-no-tegami" data-s="20" style="--fx:88%;--fy:82%"></i>
     <div class="wrap coll-head">
       <h2 class="display h2" id="coll-h" data-split>Five rooms we know <em>best</em></h2>
       <p class="lead" data-r="up">About 31,000 discs fill the shop, across every genre we can find. These five are where we go deepest, with a curator for each.</p>
@@ -86,7 +86,7 @@ export function collectionsSec() {
 
 export function house() {
   return `
-  <section class="sec wrap" id="la-casa" aria-labelledby="house-h"><i class="float-spot" aria-hidden="true" data-float="vinyl spiaggia-elettrica" data-s="22" data-ms="30" style="--fx:76%;--fy:calc(var(--pad) + 4vw);--mx:90%;--my:calc(var(--pad) - 40px)"></i><i class="float-spot" aria-hidden="true" data-float="cd sargantana" data-s="7" style="--fx:55%;--fy:calc(var(--pad) + 1vw)"></i>
+  <section class="sec wrap" id="la-casa" aria-labelledby="house-h"><i class="float-spot" aria-hidden="true" data-float="vinyl calor-de-agosto" data-s="22" data-ms="30" style="--fx:76%;--fy:calc(var(--pad) + 4vw);--mx:90%;--my:calc(var(--pad) - 40px)"></i><i class="float-spot" aria-hidden="true" data-float="cd sargantana" data-s="7" style="--fx:55%;--fy:calc(var(--pad) + 1vw)"></i>
     <div class="house">
       <div class="house-head"><h2 class="display h2" id="house-h" data-split>What else happens at <em>number 31</em></h2></div>
       <div class="house-media" aria-hidden="true"><div class="sticky">
@@ -120,7 +120,7 @@ export function albumCard(slug: string) {
 
 export function shopSec() {
   return `
-  <section class="sec wrap" id="tienda" aria-labelledby="shop-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.7" style="--bx:60%;--by:-8%;--bs:min(44vw,620px)"></i><i class="float-spot" aria-hidden="true" data-float="case copla-de-madrugada" data-s="9" data-ms="18" style="--fx:84%;--fy:calc(var(--pad) + 3vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="cd nuits-de-saint-jacques" data-s="6" style="--fx:68%;--fy:calc(var(--pad) + 7vw)"></i>
+  <section class="sec wrap" id="tienda" aria-labelledby="shop-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.7" style="--bx:60%;--by:-8%;--bs:min(44vw,620px)"></i><i class="float-spot" aria-hidden="true" data-float="case luz-de-carburo" data-s="9" data-ms="18" style="--fx:84%;--fy:calc(var(--pad) + 3vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="cd sargantana" data-s="6" style="--fx:68%;--fy:calc(var(--pad) + 7vw)"></i>
     <div class="shop-head">
       <div><h2 class="display h2" id="shop-h" data-split>New in this <em>week</em></h2>
       <p class="lead" data-r="up" style="margin-top:18px">Used discs are graded, cleaned and play-tested before they reach the racks.</p></div>
@@ -194,7 +194,7 @@ export function peopleSec() {
 
 export function visit() {
   return `
-  <section class="sec wrap" id="visita" aria-labelledby="vis-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.5" style="--bx:-14%;--by:34%;--bs:min(40vw,560px)"></i><i class="float-spot" aria-hidden="true" data-float="case sonatas-for-a-small-room" data-s="10" data-ms="18" style="--fx:72%;--fy:calc(var(--pad) + 4vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="vinyl goldberg-in-gracia" data-s="12" style="--fx:91%;--fy:calc(var(--pad) + 1vw)"></i>
+  <section class="sec wrap" id="visita" aria-labelledby="vis-h"><i class="ht-moon m-sage" aria-hidden="true" data-depth="0.5" style="--bx:-14%;--by:34%;--bs:min(40vw,560px)"></i><i class="float-spot" aria-hidden="true" data-float="case goldberg-in-gracia" data-s="10" data-ms="18" style="--fx:72%;--fy:calc(var(--pad) + 4vw);--mx:84%;--my:calc(var(--pad) - 44px)"></i><i class="float-spot" aria-hidden="true" data-float="vinyl goldberg-in-gracia" data-s="12" style="--fx:91%;--fy:calc(var(--pad) + 1vw)"></i>
     <div class="visit">
       <div class="visit-head">
         <h2 class="display h2" id="vis-h" data-split>Find us below <em>Montjuïc</em></h2>
