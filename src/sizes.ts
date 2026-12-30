@@ -13,7 +13,7 @@ export const STORY_SIZES = '120vw';
  * pixels cost a lot of download for a difference nobody can see. Scales every
  * length in a sizes string by min(dpr, 2) / dpr.
  */
-export const DENSITY = typeof devicePixelRatio === 'number' ? Math.min(devicePixelRatio, 2) / Math.max(devicePixelRatio, 1) : 1;
+export const DENSITY = typeof devicePixelRatio === 'number' ? Math.min(devicePixelRatio, 1.5) / Math.max(devicePixelRatio, 1) : 1;
 const scale = (len: string) => len.replace(/(\d+(?:\.\d+)?)(vw|vh|px)/g, (_m, n, u) => `${Math.ceil(+n * DENSITY)}${u}`);
 // only the lengths, never the media conditions in brackets
 export const capSizes = (s: string) => (DENSITY === 1 ? s : s.split(',').map((part) => {
