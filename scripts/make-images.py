@@ -45,7 +45,7 @@ def widths_for(w, h, num):
         return [205, 410, 820]
     if w / h < 1:
         return [384, 640, 960, 1440]
-    return [512, 820, 1280, 1920]
+    return [512, 820, 1280]
 
 
 def unmark(im):

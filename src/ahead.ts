@@ -3,9 +3,8 @@
  *
  * 1. sizeSlots(): every photo whose width is not fixed up front gets `sizes`
  *    set to its measured box, so a 250 px tile never fetches a 2400 px file.
- * 2. loadAhead(): anything within two screens loads and decodes now; after
- *    the page has loaded, everything else follows, nearest first, three at a
- *    time. Save-Data and 2G only get the near part.
+ * 2. loadAhead() / preloadImages(): every photo is fetched and decoded up
+ *    front, behind the welcome screen. Nothing waits for the scroll.
  * 3. warmPages(): photos of the detail pages, which are not in the page yet,
  *    are fetched last in the exact file the page will pick, so opening a
  *    collection, house page or story shows its photos at once.
@@ -58,37 +57,25 @@ export function sizeSlots(root: ParentNode) {
   });
 }
 
-const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 50));
-const afterLoad = (f: () => void) => (document.readyState === 'complete' ? idle(f) : addEventListener('load', () => idle(f), { once: true }));
-
-let near: IntersectionObserver | null = null;
-let queueDone: Promise<void> = Promise.resolve();
-
-/** Near-screen photos now, the rest after load. Call again for content added later. */
+/**
+ * No photo waits for the scroll. Everything that is rendered at this screen size is fetched now
+ * (the welcome screen waits on it through preloadImages). Slots hidden at this size are picked
+ * up the moment a resize or rotation makes them visible. Call again for content added later.
+ */
+let resizeHook = false;
 export function loadAhead(root: ParentNode) {
-  sizeSlots(root);
-  const lazy = [...root.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')];
-  near ??= new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { near!.unobserve(e.target); fetchNow(e.target as HTMLImageElement); }
-  }), { rootMargin: '200% 200% 200% 200%' });
-  lazy.forEach((img) => near!.observe(img));
-  if (slowNet) return;
-  queueDone = new Promise((done) => afterLoad(() => {
-    const mid = innerHeight / 2;
-    const q = lazy
-      .map((img) => { const r = img.getBoundingClientRect(); return { img, hidden: !r.width, d: Math.abs(r.top + r.height / 2 - mid) }; })
-      .filter((j) => !j.hidden)
-      .sort((a, b) => a.d - b.d);
-    let running = 0;
-    const next = () => {
-      const j = q.shift();
-      if (!j) { if (!running) done(); return; }
-      running++;
-      fetchNow(j.img).then(() => { running--; next(); });
-    };
-    if (!q.length) done();
-    for (let k = 0; k < 3; k++) next();
-  }));
+  const pass = () => {
+    sizeSlots(root);
+    root.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+      if (img.closest('picture')?.parentElement?.getBoundingClientRect().width) fetchNow(img);
+    });
+  };
+  pass();
+  if (!resizeHook) {
+    resizeHook = true;
+    let t = 0;
+    addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(pass, 150); }, { passive: true });
+  }
 }
 
 /* ---------------- Detail pages, warmed last ---------------- */
@@ -133,7 +120,6 @@ export function preloadImages(root: ParentNode, onTick: () => void) {
 }
 
 export function warmPages(onTick?: () => void): { total: number; done: Promise<void> } {
-  if (slowNet) return { total: 0, done: Promise.resolve() };
   const jobs: [string, string][] = [];
   collections.forEach((c) => jobs.push([c.img, SHEET_SIZES]));
   services.forEach((s) => { jobs.push([s.img, SHEET_SIZES]); jobs.push([s.img2, SPLIT_SIZES]); });

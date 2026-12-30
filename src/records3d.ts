@@ -19,8 +19,8 @@ export const onTexture = (f: () => void) => texWaiters.add(f);
 const fontFace = '"Anybody Variable", "Arial Narrow", sans-serif';
 const bodyFace = '"Hanken Grotesk Variable", "Helvetica Neue", sans-serif';
 
-/** Every canvas texture is 20% smaller per side than the first build: less to upload, same look at these sizes. */
-export const TEX = 0.8;
+/** Every canvas texture is 35% smaller per side than the first build: less to upload, same look at these sizes. */
+export const TEX = 0.65;
 const px = (n: number) => Math.round(n * TEX);
 function canvas(n: number) {
   const c = document.createElement('canvas');
@@ -46,8 +46,8 @@ function colorTex(c: HTMLCanvasElement) {
   return t;
 }
 
-// Cases can fill a third of a big screen, so sharp screens get the 1024 px cover.
-const coverTexW = innerWidth * Math.min(devicePixelRatio, 2) > 2000 ? 820 : 410;
+// Covers are textures on small 3D cases: the 410 px file is plenty and uploads far faster.
+const coverTexW = 410;
 
 /** Cover photos still on their way to a texture; the GPU warm-up waits for them so it uploads the real ones. */
 const coverJobs: Promise<unknown>[] = [];
