@@ -8,7 +8,7 @@ covers may sit in a covers/ subfolder). For each image this script:
 1. removes the Gemini sparkle in the bottom-right corner by reversing its alpha
    blend (the sparkle is white at about 30% opacity, mapped in gemini-sparkle.png),
    so nothing is cropped and every slot keeps its exact aspect ratio;
-2. crops the old cover that came back as a mock-up on a backdrop (MOCKUP);
+2. trims the white paper border off the covers listed in TRIM;
 3. writes AVIF and WebP at several widths, choosing for each file the lowest
    quality whose SSIM against the resized original is at least TARGET;
 4. writes one JPG fallback (N-slug.jpg) and a tiny blurred preview;
@@ -35,9 +35,8 @@ JPG_Q = 86
 SPARK = np.asarray(Image.open(os.path.join(HERE, 'gemini-sparkle.png'))).astype(np.float64) / 10000
 SPARK_N, SPARK_OFF = 64, 88
 
-# Covers delivered as a framed mock-up on a plain backdrop: keep only the artwork (l, t, r, b).
-# 59 is midnight-expressway in the first, 70-image set; the current set stops at 50, so nothing new is cropped.
-MOCKUP = {59: (125, 126, 899, 900)}
+# Covers that came back with a white paper border: keep only the artwork (l, t, r, b).
+TRIM = {'cover-le-bleu-de-minuit': (48, 48, 976, 976), 'cover-natsu-no-tegami': (30, 30, 992, 992)}
 
 
 def widths_for(w, h, slug):
@@ -98,10 +97,13 @@ def build(job):
     im = Image.open(path).convert('RGB')
     if path.lower().endswith('.png'):  # the PNGs are straight from Gemini and all carry the sparkle
         im = unmark(im)
-    if num in MOCKUP:
-        im = im.crop(MOCKUP[num])
+    if slug in TRIM:
+        im = im.crop(TRIM[slug])
     W, H = im.size
     base = f'{num}-{slug}'
+    for old in os.listdir(OUT):  # drop the previous picture for this slot, whatever its number or widths
+        if re.fullmatch(r'\d+-' + re.escape(slug) + r'(-\d{3,4})?\.(jpg|avif|webp)', old):
+            os.remove(os.path.join(OUT, old))
     res = {'key': slug, 'num': num, 'base': 'img/' + base, 'ratio': f'{W}/{H}', 'w': [], 'q': {}}
     if slug == 'share-image':  # only used as the link preview
         im.resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, base + '.jpg'), quality=JPG_Q, optimize=True, progressive=True)
